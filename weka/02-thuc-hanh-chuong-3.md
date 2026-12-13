@@ -2,7 +2,7 @@
 
 Mục này trình bày trọn vẹn bài thực hành khai phá luật kết hợp trên WEKA Explorer, tương ứng với phần thực hành của Chương 3 của giáo trình. Thân chương thực hiện bài này bằng Python với thư viện mlxtend (Mục 3.4 của giáo trình); Mục này là bản làm bằng giao diện đồ họa, đọc được độc lập và không cần đọc trước Mục 3.4 của giáo trình.
 
-Dữ liệu: tệp supermarket.arff có sẵn trong thư mục data của WEKA (bảng các tập dữ liệu có sẵn trong [01-su-dung-weka.md](01-su-dung-weka.md)), gồm 4 627 giao dịch của một chuỗi siêu thị New Zealand và 217 thuộc tính, trong đó 216 thuộc tính là sản phẩm và một thuộc tính total cho biết giỏ hàng thuộc nhóm giá trị thấp hay cao. Mỗi giao dịch được biểu diễn dưới dạng nhị phân: với mỗi sản phẩm, ô mang giá trị t nếu sản phẩm có trong giao dịch và để trống nếu không.
+Dữ liệu: tệp supermarket.arff có sẵn trong thư mục data của WEKA (bảng các tập dữ liệu có sẵn trong [01-su-dung-weka.md](01-su-dung-weka.md)), gồm 4,627 giao dịch của một chuỗi siêu thị New Zealand và 217 thuộc tính, trong đó 216 thuộc tính là sản phẩm và một thuộc tính total cho biết giỏ hàng thuộc nhóm giá trị thấp hay cao. Mỗi giao dịch được biểu diễn dưới dạng nhị phân: với mỗi sản phẩm, ô mang giá trị t nếu sản phẩm có trong giao dịch và để trống nếu không.
 
 Mục tiêu: khai phá các luật kết hợp từ dữ liệu giỏ hàng, đọc được các chỉ số Support, Confidence, Lift và Conviction mà WEKA in ra, sau đó diễn giải kết quả để rút ra nhận định kinh doanh. Mục WEKA Explorer trong [01-su-dung-weka.md](01-su-dung-weka.md) đã mô tả các thành phần của tab Associate; Mục này chỉ bàn phần thao tác và phần đọc kết quả.
 
@@ -10,9 +10,9 @@ Mục tiêu: khai phá các luật kết hợp từ dữ liệu giỏ hàng, đ�
 
 Nhấn vào dòng chữ Apriori trong khung Associator để mở hộp thoại tham số. Năm tham số cần lưu ý:
 
-- lowerBoundMinSupport: ngưỡng Support tối thiểu, mặc định 0,1; hạ ngưỡng này để tìm thêm luật
-- upperBoundMinSupport: ngưỡng Support khởi đầu của quá trình tìm luật, mặc định 1,0
-- minMetric: ngưỡng tối thiểu của chỉ số đã chọn ở metricType, mặc định 0,9
+- lowerBoundMinSupport: ngưỡng Support tối thiểu, mặc định 0.1; hạ ngưỡng này để tìm thêm luật
+- upperBoundMinSupport: ngưỡng Support khởi đầu của quá trình tìm luật, mặc định 1.0
+- minMetric: ngưỡng tối thiểu của chỉ số đã chọn ở metricType, mặc định 0.9
 - numRules: số luật tối đa cần xuất, mặc định 10
 - metricType: chỉ số đo độ mạnh của luật, mặc định Confidence; có thể chọn Lift, Leverage hoặc Conviction (đã trình bày ở Mục 3.3.1 của giáo trình)
 
@@ -22,10 +22,10 @@ Apriori của WEKA không chạy với một ngưỡng Support cố định. Thu
 
 ### Các bước chạy Apriori trên tập dữ liệu Supermarket
 
-- Bước 1. Khởi động WEKA GUI Chooser và chọn Explorer. Trong tab Preprocess, nhấn Open file và chọn tệp supermarket.arff. WEKA hiển thị 4 627 instances và 217 attributes.
+- Bước 1. Khởi động WEKA GUI Chooser và chọn Explorer. Trong tab Preprocess, nhấn Open file và chọn tệp supermarket.arff. WEKA hiển thị 4,627 instances và 217 attributes.
 - Bước 2. Nhấn lần lượt vào các thuộc tính trong khu Attributes để xem mức độ phổ biến của từng sản phẩm. Một số sản phẩm như bread and cake, vegetables, milk xuất hiện trong phần lớn giao dịch, nhiều sản phẩm khác rất hiếm; quan sát này giúp ước lượng một ngưỡng Support hợp lý trước khi chạy.
 - Bước 3. Chuyển sang tab Associate. Apriori đã được chọn sẵn trong khung Associator; nhấn vào dòng chữ Apriori để mở hộp thoại tham số.
-- Bước 4. Đặt lowerBoundMinSupport = 0,1, minMetric = 0,9 và numRules = 20, giữ metricType = Confidence, rồi nhấn OK.
+- Bước 4. Đặt lowerBoundMinSupport = 0.1, minMetric = 0.9 và numRules = 20, giữ metricType = Confidence, rồi nhấn OK.
 - Bước 5. Nhấn Start. Sau vài giây, kết quả xuất hiện trong khung Associator output.
 - Bước 6. Đọc kết quả: phần đầu liệt kê số tập mục phổ biến tìm được ở mỗi cỡ, phần sau là danh sách các luật mạnh kèm chỉ số. Nhấn chuột phải vào mục tương ứng trong khung Result list và chọn Save result buffer để lưu kết quả cho lần đối chiếu sau.
 
@@ -59,9 +59,9 @@ Best rules found:
    <conf:(0.92)> lift:(1.27) lev:(0.03) conv:(3.28)
 ```
 
-Dòng Minimum support: 0,15 (694 instances) cho biết thuật toán đã hạ ngưỡng xuống 0,15 sau 17 lần tìm, tức 694 trong 4 627 giao dịch. Với luật thứ nhất, 788 giao dịch thỏa vế trái và 723 trong số đó chứa bread and cake, nên Confidence = 723/788 ≈ 0,9175, được WEKA làm tròn thành 0,92; Support của cả luật là 723/4 627 ≈ 0,1563. Lift = 1,27 cho biết tần suất của vế phải trong nhóm thỏa vế trái cao hơn khoảng 27% so với tần suất nền. Chỉ số này cho thấy liên hệ thuận trong dữ liệu, không tự chứng minh ý nghĩa thống kê hay quan hệ nhân quả.
+Dòng Minimum support: 0.15 (694 instances) cho biết thuật toán đã hạ ngưỡng xuống 0.15 sau 17 lần tìm, tức 694 trong 4,627 giao dịch. Với luật thứ nhất, 788 giao dịch thỏa vế trái và 723 trong số đó chứa bread and cake, nên Confidence = 723/788 ≈ 0.9175, được WEKA làm tròn thành 0.92; Support của cả luật là 723/4,627 ≈ 0.1563. Lift = 1.27 cho biết tần suất của vế phải trong nhóm thỏa vế trái cao hơn khoảng 27% so với tần suất nền. Chỉ số này cho thấy liên hệ thuận trong dữ liệu, không tự chứng minh ý nghĩa thống kê hay quan hệ nhân quả.
 
-Khi đối chiếu khối kết quả này với kết quả mlxtend ở Mục 3.4.2 của giáo trình, bốn chỉ số Support, Confidence, Lift và Leverage trùng khít tới từng chữ số; riêng Conviction thì không. WEKA in conv:(3,35) và conv:(3,28) cho hai luật trên, còn mlxtend cho 3,40 và 3,33, vì hai công cụ dùng quy ước tính Conviction khác nhau. Đây là chênh lệch về cách tính, không phải lỗi của một trong hai công cụ.
+Khi đối chiếu khối kết quả này với kết quả mlxtend ở Mục 3.4.2 của giáo trình, bốn chỉ số Support, Confidence, Lift và Leverage trùng khít tới từng chữ số; riêng Conviction thì không. WEKA in conv:(3.35) và conv:(3.28) cho hai luật trên, còn mlxtend cho 3.40 và 3.33, vì hai công cụ dùng quy ước tính Conviction khác nhau. Đây là chênh lệch về cách tính, không phải lỗi của một trong hai công cụ.
 
 **Lưu ý vận hành**
 
@@ -69,7 +69,7 @@ Nếu nhiều luật có vế phải là mặt hàng phổ biến, đổi metric
 
 ### Chạy lại bằng FPGrowth
 
-Sau Apriori, nên lặp lại bài thực hành với FPGrowth: trong khung Associator nhấn Choose, chọn FPGrowth, đặt các tham số tương đương rồi nhấn Start. Tập mục phổ biến và các luật mạnh thường giống nhau giữa hai thuật toán; khác biệt nằm ở tốc độ. Trên Supermarket với khoảng 4 600 giao dịch, chênh lệch thời gian không nhiều, nhưng với hàng trăm nghìn giao dịch thì rõ rệt. Tên và giá trị mặc định của tham số FPGrowth khác Apriori, cần chỉnh đúng để so sánh công bằng.
+Sau Apriori, nên lặp lại bài thực hành với FPGrowth: trong khung Associator nhấn Choose, chọn FPGrowth, đặt các tham số tương đương rồi nhấn Start. Tập mục phổ biến và các luật mạnh thường giống nhau giữa hai thuật toán; khác biệt nằm ở tốc độ. Trên Supermarket với khoảng 4,600 giao dịch, chênh lệch thời gian không nhiều, nhưng với hàng trăm nghìn giao dịch thì rõ rệt. Tên và giá trị mặc định của tham số FPGrowth khác Apriori, cần chỉnh đúng để so sánh công bằng.
 
 ### Dữ liệu định lượng với FilteredAssociator
 
@@ -87,7 +87,7 @@ Một lựa chọn thay thế là rời rạc hóa trước ngay trong tab Prepr
 mục Lỗi thường gặp và cách khắc phục trong [01-su-dung-weka.md](01-su-dung-weka.md) đã nêu các lỗi chung của WEKA, trong đó Lỗi 2 chính là trường hợp Apriori không sinh được luật nào vì dữ liệu còn ở dạng số. Ba tình huống dưới đây là lỗi riêng của khai phá luật kết hợp.
 
 - Đặt ngưỡng Support quá thấp khiến Apriori chạy rất lâu hoặc tràn bộ nhớ: tăng ngưỡng, dùng FPGrowth thay Apriori, hoặc thử trước trên một tập dữ liệu nhỏ hơn
-- metricType = Confidence nhưng minMetric quá cao (ví dụ 0,95) khiến không luật nào đạt ngưỡng: hạ minMetric xuống dần
+- metricType = Confidence nhưng minMetric quá cao (ví dụ 0.95) khiến không luật nào đạt ngưỡng: hạ minMetric xuống dần
 - Hầu hết luật tìm được có vế phải là mặt hàng phổ biến: đổi metricType sang Lift, điều chỉnh minMetric theo thước đo mới và kiểm tra số giao dịch hỗ trợ; không giảm upperBoundMinSupport với mục đích loại mặt hàng
 Nộp: khối Associator output đã lưu bằng Save result buffer cho Apriori và cho FPGrowth, kèm một trang nhận xét về năm luật mạnh nhất và về chỉ số đã chọn ở metricType.
 

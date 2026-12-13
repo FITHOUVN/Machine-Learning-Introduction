@@ -25,10 +25,10 @@ B2. Bệnh viện có dữ liệu 5000 bệnh nhân tiểu đường với 12 ch
 - (b) Có nhược điểm gì cần lưu ý?
 B3. Một hệ thống phát hiện gian lận giao dịch ngân hàng cần phát hiện các giao dịch bất thường mà không có sẵn nhãn 'gian lận / hợp lệ'. Số lượng giao dịch hợp lệ chiếm > 99%, gian lận rất hiếm. Thuật toán nào phù hợp và làm sao xác định gian lận từ kết quả phân cụm?
 
-B4. Một thư viện trực tuyến có 50 000 sách. Muốn phân loại theo chủ đề tự động dựa trên nội dung. Mỗi sách được biểu diễn bằng vectơ TF-IDF 5000 chiều (rất thưa)
+B4. Một thư viện trực tuyến có 50,000 sách. Muốn phân loại theo chủ đề tự động dựa trên nội dung. Mỗi sách được biểu diễn bằng vectơ TF-IDF 5000 chiều (rất thưa)
 
 - (a) Khoảng cách nào phù hợp? Vì sao?
-- (b) Thuật toán phân cụm nào nên chọn? Vì sao? B5. Giả sử áp dụng K-means k = 3 cho tập dữ liệu và được Silhouette = 0,15. Người khác chạy DBSCAN trên cùng tập dữ liệu được 5 cụm và 30 điểm nhiễu, Silhouette = 0,75 (chỉ tính trên các điểm trong cụm). Hãy diễn giải kết quả này
+- (b) Thuật toán phân cụm nào nên chọn? Vì sao? B5. Giả sử áp dụng K-means k = 3 cho tập dữ liệu và được Silhouette = 0.15. Người khác chạy DBSCAN trên cùng tập dữ liệu được 5 cụm và 30 điểm nhiễu, Silhouette = 0.75 (chỉ tính trên các điểm trong cụm). Hãy diễn giải kết quả này
 
 **Tính toán thủ công trên tập dữ liệu nhỏ**
 

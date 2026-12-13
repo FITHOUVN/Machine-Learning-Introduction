@@ -130,7 +130,7 @@ Hình 2. Tab Classify chạy J48 trên Iris*
 
 Tab Cluster dùng cho bài toán phân cụm, chủ đề của Chương 5 của giáo trình. Phần thực hành ở Mục 5.4 của giáo trình được viết bằng Python, nên tab này chỉ dùng để thử nhanh và đối chiếu:
 
-Choose: chọn thuật toán (SimpleKMeans, EM, HierarchicalClusterer, v.v.; DBSCAN/OPTICS trong WEKA 3,8 cần cài package optics_dbScan qua Tools > Package Manager).
+Choose: chọn thuật toán (SimpleKMeans, EM, HierarchicalClusterer, v.v.; DBSCAN/OPTICS trong WEKA 3.8 cần cài package optics_dbScan qua Tools > Package Manager).
 
 - Cluster mode: cách đánh giá kết quả
 - Ignore attributes: bỏ qua thuộc tính không tham gia phân cụm
@@ -174,7 +174,7 @@ Tab Visualize vẽ ma trận biểu đồ phân tán (scatter plot matrix) giữ
 
 ## Quy trình thực hành tổng quát
 
-Khi dùng cross-validation để đánh giá phân lớp, đặt bộ lọc cần học tham số từ dữ liệu trong FilteredClassifier để fit riêng ở mỗi fold. Không chuẩn hóa, điền thiếu hoặc chọn đặc trưng trên toàn bộ dữ liệu rồi mới đánh giá CV.
+Khi dùng kiểm chứng chéo để đánh giá phân lớp, đặt bộ lọc cần học tham số từ dữ liệu trong FilteredClassifier để fit riêng ở mỗi fold. Không chuẩn hóa, điền thiếu hoặc chọn đặc trưng trên toàn bộ dữ liệu rồi mới đánh giá CV.
 
 Khi đối mặt với một bài toán mới trong WEKA, người học có thể tuân theo quy trình 5 bước sau:
 
@@ -201,7 +201,7 @@ Classifier output có cấu trúc cố định; cần biết đọc từng phầ
 - Phần 1 - Run information: các tham số đã dùng (thuật toán, tập dữ liệu, số mẫu, cách đánh giá)
 - Phần 2 - Classifier model (full training set): mô tả mô hình đã học (cấu trúc cây, hệ số hồi quy, trọng số mạng nơ-ron)
 - Phần 3 - Time taken: thời gian xây dựng và kiểm thử mô hình
-- Phần 4 - Stratified cross-validation summary: Correctly/Incorrectly Classified Instances, Kappa statistic, Mean absolute error, v.v
+- Phần 4 - Stratified kiểm chứng chéo summary: Correctly/Incorrectly Classified Instances, Kappa statistic, Mean absolute error, v.v
 - Phần 5 - Detailed Accuracy By Class: TP Rate, FP Rate, Precision, Recall, F1, MCC, ROC Area cho từng lớp và trung bình
 - Phần 6 - Confusion Matrix: ma trận nhầm lẫn N x N
 
@@ -223,7 +223,7 @@ petalwidth <= 0.6: Iris-setosa (50.0)
 petalwidth > 0.6
 |   ...
 
-=== Stratified cross-validation ===
+=== Stratified kiểm chứng chéo ===
 Correctly Classified Instances     144   96 %
 Incorrectly Classified Instances     6    4 %
 
@@ -243,9 +243,9 @@ Weighted Avg.     0.96  0.02  0.960  0.960   0.960  0.968
 
 **Cách đọc**
 
-- Kiểm tra Test mode để biết kết quả từ đâu (cross-validation đáng tin hơn training set)
+- Kiểm tra Test mode để biết kết quả từ đâu (kiểm chứng chéo đáng tin hơn training set)
 - Đọc Accuracy chung: 96% là rất tốt
-- Đọc Detailed Accuracy By Class: Iris-setosa có Precision 1,000 nhưng TP Rate chỉ 0,980 nên vẫn còn một mẫu bị xếp sai; hai lớp kia nhầm lẫn nhiều hơn
+- Đọc Detailed Accuracy By Class: Iris-setosa có Precision 1.000 nhưng TP Rate chỉ 0.980 nên vẫn còn một mẫu bị xếp sai; hai lớp kia nhầm lẫn nhiều hơn
 - Đọc Confusion Matrix để biết nhầm lẫn ở đâu: Versicolor và Virginica nhầm lẫn qua lại 5 mẫu (3 + 2), một mẫu Setosa bị xếp vào Versicolor
 - Đọc ROC Area để biết khả năng phân biệt của mô hình
 - Ghi nhớ hai quy ước của WEKA: cột TP Rate chính là Recall nên hai cột này luôn có cùng giá trị, và Recall ở dòng Weighted Avg. luôn bằng Accuracy chung
@@ -358,7 +358,7 @@ Kết quả in ra terminal, giống output trong GUI nhưng không có biểu đ
 |---|---|
 | -t <file> | File huấn luyện |
 | -T <file> | File kiểm tra riêng |
-| -x <K> | K-fold cross-validation |
+| -x <K> | K-fold kiểm chứng chéo |
 | -c <N> | Cột nhãn (mặc định cột cuối) |
 | -d <file> | Lưu mô hình ra tệp |
 | -l <file> | Nạp mô hình từ tệp |

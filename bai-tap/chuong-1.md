@@ -32,7 +32,7 @@ Cho năm tình huống thực tế sau đây:
 
 **Bài B.2. Phân tích thách thức trong một bài toán thực tế**
 
-Một công ty bán lẻ trực tuyến muốn xây dựng hệ thống gợi ý sản phẩm tự động cho khách hàng dựa trên lịch sử mua hàng. Công ty có khoảng 200 000 khách hàng đăng ký, hơn 50 000 sản phẩm, và lịch sử mua hàng được lưu trữ trong ba năm qua. Hãy phân tích các vấn đề sau:
+Một công ty bán lẻ trực tuyến muốn xây dựng hệ thống gợi ý sản phẩm tự động cho khách hàng dựa trên lịch sử mua hàng. Công ty có khoảng 200,000 khách hàng đăng ký, hơn 50,000 sản phẩm, và lịch sử mua hàng được lưu trữ trong ba năm qua. Hãy phân tích các vấn đề sau:
 
 (a) Các nguồn dữ liệu cần thu thập là gì? Dạng dữ liệu chính là có cấu trúc, bán cấu trúc hay không cấu trúc?
 

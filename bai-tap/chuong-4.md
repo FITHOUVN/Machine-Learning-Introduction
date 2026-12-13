@@ -21,7 +21,7 @@ Cho một tập dữ liệu 14 ngày với đặc trưng “thời tiết” (N�
 - (a) Tính entropy của tập gốc
 - (b) Tính entropy của mỗi nhóm con sau khi chia theo thời tiết
 - (c) Tính information gain của đặc trưng “thời tiết”
-- (d) Nếu có thêm đặc trưng “gió” (mạnh/yếu) với gain = 0,048, đặc trưng nào sẽ được chọn để chia trước? Vì sao?
+- (d) Nếu có thêm đặc trưng “gió” (mạnh/yếu) với gain = 0.048, đặc trưng nào sẽ được chọn để chia trước? Vì sao?
 Bảng B.1 dưới đây là dữ liệu đầy đủ của 14 ngày. Bài B.1 chỉ cần cột “thời tiết” và cột nhãn; Bài B.2 cần cả bốn đặc trưng để chạy tiếp các bước đệ quy của ID3.
 
 *Bảng B.1. Dữ liệu 14 ngày dùng cho Bài B.1 và Bài B.2 (trong giáo trình cũ là Bảng 4.14)*
@@ -82,37 +82,37 @@ SV8: đi học=Không, bài tập=Không → đạt=Không (a) Tính P(đạt = 
 
 Cho tập dữ liệu 6 khách hàng của một ngân hàng với hai đặc trưng (tuổi tính bằng năm, dư nợ thẻ tín dụng tính bằng nghìn đồng) và nhãn rủi ro tín dụng (Cao hoặc Thấp):
 
-KH1: tuổi=58, dư nợ=29 500 → rủi ro=Thấp
+KH1: tuổi=58, dư nợ=29,500 → rủi ro=Thấp
 
-KH2: tuổi=50, dư nợ=31 000 → rủi ro=Thấp
+KH2: tuổi=50, dư nợ=31,000 → rủi ro=Thấp
 
-KH3: tuổi=20, dư nợ=32 500 → rủi ro=Thấp
+KH3: tuổi=20, dư nợ=32,500 → rủi ro=Thấp
 
-KH4: tuổi=29, dư nợ=45 000 → rủi ro=Cao
+KH4: tuổi=29, dư nợ=45,000 → rủi ro=Cao
 
-KH5: tuổi=31, dư nợ=50 000 → rủi ro=Cao
+KH5: tuổi=31, dư nợ=50,000 → rủi ro=Cao
 
-KH6: tuổi=36, dư nợ=150 000 → rủi ro=Cao
+KH6: tuổi=36, dư nợ=150,000 → rủi ro=Cao
 
-(a) Cho khách hàng mới X có tuổi 30 và dư nợ 30 000. Tính khoảng cách Euclidean từ X đến từng khách hàng đã có, trên dữ liệu chưa chuẩn hóa. Với mỗi khách hàng, cho biết đặc trưng tuổi góp bao nhiêu phần trăm vào bình phương khoảng cách.
+(a) Cho khách hàng mới X có tuổi 30 và dư nợ 30,000. Tính khoảng cách Euclidean từ X đến từng khách hàng đã có, trên dữ liệu chưa chuẩn hóa. Với mỗi khách hàng, cho biết đặc trưng tuổi góp bao nhiêu phần trăm vào bình phương khoảng cách.
 
 (b) Với k = 3, phân lớp X. Ba láng giềng gần nhất là những khách hàng nào? Việc không chuẩn hóa dữ liệu gây ra vấn đề gì?
 
 (c) Chuẩn hóa Min-Max về [0, 1] cho cả hai đặc trưng, lấy giá trị nhỏ nhất và lớn nhất trên sáu khách hàng đã có rồi áp dụng cùng phép biến đổi đó cho X. Tính lại sáu khoảng cách và phân lớp X với k = 3.
 
 - (d) So sánh kết quả ở (b) và (c): ba láng giềng gần nhất có đổi không, nhãn dự đoán có đổi không? Đặc trưng nào lấn át khoảng cách trước khi chuẩn hóa, và vì sao chỉ cần xem biên độ của hai cột là đã dự đoán được điều đó?
-- Gợi ý: biên độ của tuổi là 38 năm còn biên độ của dư nợ là 120 500 nghìn đồng, chênh nhau khoảng 3 171 lần. Ba láng giềng gần nhất và nhãn dự đoán của X trước khi chuẩn hóa đều khác với sau khi chuẩn hóa; nếu hai lần tính cho cùng một kết quả thì phép tính đã sai ở đâu đó. Có thể đối chiếu bằng KNeighborsClassifier và MinMaxScaler của scikit-learn.
+- Gợi ý: biên độ của tuổi là 38 năm còn biên độ của dư nợ là 120,500 nghìn đồng, chênh nhau khoảng 3,171 lần. Ba láng giềng gần nhất và nhãn dự đoán của X trước khi chuẩn hóa đều khác với sau khi chuẩn hóa; nếu hai lần tính cho cùng một kết quả thì phép tính đã sai ở đâu đó. Có thể đối chiếu bằng KNeighborsClassifier và MinMaxScaler của scikit-learn.
 
 **Bài B.5. Random Forest biểu quyết**
 
 Một Random Forest có 5 cây quyết định, đang phân lớp một mẫu mới. Kết quả dự đoán từng cây:
 
-- Cây 1: Lớp A (xác suất 0,8)
-- Cây 2: Lớp B (xác suất 0,6)
-- Cây 3: Lớp A (xác suất 0,7)
-- Cây 4: Lớp A (xác suất 0,55)
-- Cây 5: Lớp B (xác suất 0,9)
-- Quy ước: xác suất ghi kèm mỗi cây là xác suất của chính lớp mà cây đó dự đoán; vì bài toán chỉ có hai lớp, xác suất của lớp còn lại bằng 1 trừ giá trị đó. Ví dụ Cây 2 dự đoán Lớp B với xác suất 0,6 nghĩa là P(Lớp A) = 0,4.
+- Cây 1: Lớp A (xác suất 0.8)
+- Cây 2: Lớp B (xác suất 0.6)
+- Cây 3: Lớp A (xác suất 0.7)
+- Cây 4: Lớp A (xác suất 0.55)
+- Cây 5: Lớp B (xác suất 0.9)
+- Quy ước: xác suất ghi kèm mỗi cây là xác suất của chính lớp mà cây đó dự đoán; vì bài toán chỉ có hai lớp, xác suất của lớp còn lại bằng 1 trừ giá trị đó. Ví dụ Cây 2 dự đoán Lớp B với xác suất 0.6 nghĩa là P(Lớp A) = 0.4.
 - (a) Theo biểu quyết đa số đơn thuần, mẫu được phân vào lớp nào?
 - (b) Theo biểu quyết trung bình xác suất (lấy trung bình các xác suất Lớp A và Lớp B), mẫu được phân vào lớp nào?
 - (c) Hai cách biểu quyết có cho cùng kết quả không trong ví dụ này? Phân tích sự khác biệt
@@ -149,6 +149,6 @@ Yêu cầu thực hiện:
 1. Tải dữ liệu và chia 70% train, 30% test với stratify=y, random_state=42. Giữ riêng test; đặt StandardScaler và KNN trong Pipeline để bộ chuẩn hóa chỉ học từ train của từng fold.
 
 - 2. Trên tập train, dùng StratifiedKFold 5 folds (shuffle=True, random_state=42) để thử k = 1, 3, 5, 7, 9, 15, 25, 50. Ghi Accuracy trung bình và độ lệch chuẩn trên các fold validation.
-- 3. Vẽ Accuracy cross-validation theo k, kèm độ lệch chuẩn.
-- 4. Chọn k theo kết quả cross-validation, fit lại Pipeline trên toàn bộ train và đánh giá một lần trên test. Không chọn k bằng Accuracy của test.
+- 3. Vẽ Accuracy kiểm chứng chéo theo k, kèm độ lệch chuẩn.
+- 4. Chọn k theo kết quả kiểm chứng chéo, fit lại Pipeline trên toàn bộ train và đánh giá một lần trên test. Không chọn k bằng Accuracy của test.
 - 5. Phân tích: k nhỏ quá cho hiệu năng thế nào? k lớn quá thì sao? Có gì liên hệ với trường hợp đúng/sai khi chọn k đã trình bày ở Mục 4.2.1 của giáo trình?

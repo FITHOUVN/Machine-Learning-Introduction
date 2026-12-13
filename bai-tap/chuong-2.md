@@ -32,19 +32,19 @@ Một bệnh viện chuyên về tim mạch cung cấp bảng sau với dữ li�
 
 Cho năm tình huống xử lý dữ liệu sau:
 
-- (a) Một cột “loại sản phẩm” trên sàn TMĐT có 5 000 giá trị duy nhất, được dùng làm đầu vào cho mô hình dự đoán doanh số
+- (a) Một cột “loại sản phẩm” trên sàn TMĐT có 5,000 giá trị duy nhất, được dùng làm đầu vào cho mô hình dự đoán doanh số
 - (b) Cột “mức độ hài lòng” trong khảo sát: Rất kém, Kém, Bình thường, Tốt, Rất tốt
 - (c) Dữ liệu thu nhập tháng của khách hàng (đơn vị triệu đồng) có một số giá trị thiếu, phân phối lệch phải với một số ngoại lai cực đoan
-- (d) Dữ liệu nhịp tim ghi nhận liên tục từ đồng hồ thông minh, có khoảng 0,5% giá trị thiếu phân bố ngẫu nhiên (do mất kết nối)
-- (e) Tập ảnh chụp X-quang phổi có 4 000 ảnh, mỗi ảnh có khoảng 100 000 điểm ảnh. Với mỗi tình huống, hãy chọn kỹ thuật tiền xử lý phù hợp nhất từ các kỹ thuật đã học trong Chương 2, và giải thích lý do
+- (d) Dữ liệu nhịp tim ghi nhận liên tục từ đồng hồ thông minh, có khoảng 0.5% giá trị thiếu phân bố ngẫu nhiên (do mất kết nối)
+- (e) Tập ảnh chụp X-quang phổi có 4,000 ảnh, mỗi ảnh có khoảng 100,000 điểm ảnh. Với mỗi tình huống, hãy chọn kỹ thuật tiền xử lý phù hợp nhất từ các kỹ thuật đã học trong Chương 2, và giải thích lý do
 
 **Bài B.3. Phát hiện vấn đề trong quy trình**
 
 Một nhóm sinh viên báo cáo quy trình tiền xử lý dữ liệu chấm điểm tín dụng như sau:
 
-- Bước 1. Tải toàn bộ dữ liệu (10 000 bản ghi) từ tệp CSV
-- Bước 2. Xóa tất cả các bản ghi có ít nhất một giá trị thiếu, còn lại 8 500 bản ghi
-- Bước 3. Tính trung bình và độ lệch chuẩn của các cột số trên 8 500 bản ghi
+- Bước 1. Tải toàn bộ dữ liệu (10,000 bản ghi) từ tệp CSV
+- Bước 2. Xóa tất cả các bản ghi có ít nhất một giá trị thiếu, còn lại 8,500 bản ghi
+- Bước 3. Tính trung bình và độ lệch chuẩn của các cột số trên 8,500 bản ghi
 - Bước 4. Áp dụng Standardization với các tham số vừa tính
 - Bước 5. Áp dụng SMOTE để cân bằng tỷ lệ nhãn (từ 5% nợ xấu lên 50%)
 - Bước 6. Chia dữ liệu thành 70% tập huấn luyện và 30% tập kiểm tra
@@ -61,7 +61,7 @@ Cho 10 giá trị doanh thu (đơn vị triệu đồng) của 10 cửa hàng tr
 - (c) Áp dụng Min-Max Scaling cho từng giá trị (với xmin và xmax của 10 giá trị gốc). Tính từng bước cho ba giá trị đầu tiên
 - (d) Áp dụng Standardization (Z-score normalization) cho ba giá trị đầu tiên. Cho biết các giá trị này nằm ở phía dương hay âm của trung bình
 - (e) Áp dụng capping: thay giá trị 500 bằng giá trị tại cận trên (từ câu b). Tính lại Min-Max Scaling sau khi cap.
-- Gợi ý: Với câu (a): chú ý rằng ngoại lai làm tăng chính độ lệch chuẩn. Theo quy ước độ lệch chuẩn tổng thể dùng thống nhất trong cả chương (Mục 2.3.2 của giáo trình), với n = 10 thì |z| không thể vượt cận trên là căn bậc hai của (n − 1), bằng 3,00; trên dãy số của bài này, z của giá trị 500 chỉ đạt khoảng 2,996 nên không giá trị nào vượt ngưỡng 3. Hãy đối chiếu kết luận này với kết quả của phương pháp IQR ở câu (b) để thấy hạn chế che lấp của Z-score
+- Gợi ý: Với câu (a): chú ý rằng ngoại lai làm tăng chính độ lệch chuẩn. Theo quy ước độ lệch chuẩn tổng thể dùng thống nhất trong cả chương (Mục 2.3.2 của giáo trình), với n = 10 thì |z| không thể vượt cận trên là căn bậc hai của (n − 1), bằng 3.00; trên dãy số của bài này, z của giá trị 500 chỉ đạt khoảng 2.996 nên không giá trị nào vượt ngưỡng 3. Hãy đối chiếu kết luận này với kết quả của phương pháp IQR ở câu (b) để thấy hạn chế che lấp của Z-score
 
 ## C. Bài tập trên máy
 
