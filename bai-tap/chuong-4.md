@@ -72,7 +72,9 @@ SV6: đi học=Không, bài tập=Không → đạt=Không
 
 SV7: đi học=Không, bài tập=Không → đạt=Không
 
-SV8: đi học=Không, bài tập=Không → đạt=Không (a) Tính P(đạt = Có) và P(đạt = Không).
+SV8: đi học=Không, bài tập=Không → đạt=Không
+
+- (a) Tính P(đạt = Có) và P(đạt = Không).
 
 - (b) Tính P(đi học=Có | đạt=Có), P(đi học=Có | đạt=Không), tương tự cho bài tập
 - (c) Phân lớp sinh viên mới có đi học=Có, bài tập=Không. Trình bày Bước 3 đầy đủ và cho biết lớp dự đoán
@@ -148,9 +150,9 @@ Tập dữ liệu: Wine (load_wine trong scikit-learn) với 13 đặc trưng v�
 
 Yêu cầu thực hiện:
 
-1. Tải dữ liệu và chia 70% train, 30% test với stratify=y, random_state=42. Giữ riêng test; đặt StandardScaler và KNN trong Pipeline để bộ chuẩn hóa chỉ học từ train của từng fold.
+1. Tải dữ liệu và chia 70% tập huấn luyện, 30% tập kiểm tra với stratify=y, random_state=42. Giữ riêng tập kiểm tra; đặt StandardScaler và KNN trong Pipeline để bộ chuẩn hóa chỉ học từ train của từng fold.
 
-- 2. Trên tập train, dùng StratifiedKFold 5 folds (shuffle=True, random_state=42) để thử k = 1, 3, 5, 7, 9, 15, 25, 50. Ghi Accuracy trung bình và độ lệch chuẩn trên các fold validation.
+- 2. Trên tập huấn luyện, dùng StratifiedKFold 5 folds (shuffle=True, random_state=42) để thử k = 1, 3, 5, 7, 9, 15, 25, 50. Ghi Accuracy trung bình và độ lệch chuẩn trên các fold validation.
 - 3. Vẽ Accuracy kiểm chứng chéo theo k, kèm độ lệch chuẩn.
-- 4. Chọn k theo kết quả kiểm chứng chéo, fit lại Pipeline trên toàn bộ train và đánh giá một lần trên test. Không chọn k bằng Accuracy của test.
+- 4. Chọn k theo kết quả kiểm chứng chéo, fit lại Pipeline trên toàn bộ tập huấn luyện và đánh giá một lần trên tập kiểm tra. Không chọn k bằng Accuracy của tập kiểm tra.
 - 5. Phân tích: k nhỏ quá cho hiệu năng thế nào? k lớn quá thì sao? Có gì liên hệ với trường hợp đúng/sai khi chọn k đã trình bày ở Mục 4.2.1 của giáo trình?

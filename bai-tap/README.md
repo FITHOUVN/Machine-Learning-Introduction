@@ -71,8 +71,8 @@ Chạy một tệp:
 python bai-tap/ma/thuc-hanh-chuong-1.py
 ```
 
-Các con số trong tệp này được đo bằng scikit-learn 1.9.0, pandas 3.0.3,
-numpy 2.4.6, mlxtend 0.25.0 và imbalanced-learn 0.14.2. Đổi phiên bản thư
+Các con số trong tệp này được đo bằng scikit-learn 1.9.0, pandas 2.2.3 trở lên,
+NumPy 2.3.5 trở lên, mlxtend 0.25.0 và imbalanced-learn 0.14.2. Đổi phiên bản thư
 viện có thể làm lệch vài chữ số thập phân cuối.
 
 Thư mục `bai-tap/ma` **không** chứa lời giải của các bài trong thư mục này.

@@ -157,7 +157,7 @@ Incorrectly Classified Instances        7               4.6667 %
 
 Accuracy = 95.33%, bằng Random Forest. DecisionStump chỉ là cây một tầng nên mỗi mô hình thành phần rất yếu; AdaBoost bù lại bằng cách gộp nhiều mô hình yếu.
 
-**Stacking**
+**Mở rộng: Stacking**
 
 - Bước 1. Choose > meta > Stacking.
 - Bước 2. Nhấn vào dòng cấu hình, thêm J48, IBk và NaiveBayes vào classifiers làm các bộ học cơ sở.

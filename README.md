@@ -34,7 +34,7 @@ bai-tap/   Sách bài tập: kho bài tập cuối chương (xem bai-tap/README.
 
 | Tệp | Dùng ở | Kích thước |
 |---|---|---|
-| `dmml_sinhvien.csv` | Mục 2.7 (toàn bộ Phần A–E), Mục 2.4, Phụ lục B | 200 × 8 |
+| `dmml_sinhvien.csv` | Mục 2.7 (toàn bộ Phần A–E), Mục 2.4, Mục 3.4.4, bài thực hành Chương 4, Phụ lục B | 200 × 8 |
 | `dmml_hoatdong_sinhvien.csv` | Dự án sáu chặng, từ Chương 1 đến Chương 6 | 800 × 8 |
 | `ung_thu_vu_wdbc.csv` | bản dự phòng khi không có mạng | 569 × 31 |
 
@@ -226,7 +226,7 @@ Một số bộ dữ liệu trong giáo trình **không nằm ở kho này**:
 ## Môi trường
 
 Các con số đối chiếu in trong giáo trình được kiểm lại với Python 3.11,
-scikit-learn 1.9.0, imbalanced-learn 0.14.2, pandas 2.2.3 trở lên, NumPy 2.3.5 trở lên. Cài
+scikit-learn 1.9.0, imbalanced-learn 0.14.2, pandas 2.2.3 trở lên, NumPy 2.3.5 trở lên, mlxtend 0.25.0 và Optuna 4.9.0. Cài
 thư viện trong một môi trường ảo và lưu danh sách phiên bản thực tế bằng
 `python -m pip freeze > requirements-lock.txt` để tái lập kết quả.
 

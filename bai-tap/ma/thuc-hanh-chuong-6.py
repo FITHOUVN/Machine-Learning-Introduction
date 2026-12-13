@@ -3,7 +3,7 @@
 can bang.
 
 Phan dau la doan ma tao tap du lieu ma de bai nhac den: muoi lop chu so cua
-tap Digits duoc gop thanh ba lop roi lay mau de phan bo con 1265, 174 va 60.
+tap Digits duoc gop thanh ba lop roi lay mau de phan bo con 1264, 174 va 60.
 Cau (f) can thu vien imbalanced-learn.
 Chay: python thuc-hanh-chuong-6.py
 """
@@ -16,12 +16,12 @@ from sklearn.tree import DecisionTreeClassifier
 
 # --- tao tap du lieu
 X_goc, y_goc = load_digits(return_X_y=True)
-nhom = {0: range(0, 7), 1: [8], 2: [9]}   # gop 10 lop thanh 3 lop
+nhom = {0: range(0, 7), 1: [8], 2: [9]}   # 9 chu so thanh 3 lop
 y_moi = np.full(len(y_goc), -1)
 for lop, chu_so in nhom.items():
     for c in chu_so:
         y_moi[y_goc == c] = lop
-so_mau = {0: 1265, 1: 174, 2: 60}         # lay mau de mat can bang
+so_mau = {0: 1264, 1: 174, 2: 60}         # lay mau de mat can bang
 rng = np.random.RandomState(42)
 chon = []
 for lop, n in so_mau.items():

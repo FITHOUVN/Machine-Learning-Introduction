@@ -6,6 +6,7 @@ Chay: python thuc-hanh-chuong-4.py
 """
 import os
 
+
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -19,6 +20,8 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
+
+np.set_printoptions(legacy='1.25')   # in mang goc gon nhu ban 1.25
 
 GOC = os.path.dirname(os.path.abspath(__file__))
 TEP = os.path.join(GOC, '..', '..', 'datasets', 'raw', 'dmml_sinhvien.csv')
@@ -61,4 +64,3 @@ for ten, mh in MO_HINH:
              sens, spec))
     print('    tim duoc %d trong %d sinh vien khong dat'
           % (tp, int(y.sum())))
-np.set_printoptions(legacy='1.25')

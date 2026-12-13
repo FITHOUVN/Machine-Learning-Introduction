@@ -2,7 +2,7 @@
 
 Mục này trình bày trọn vẹn bài thực hành khai phá luật kết hợp trên WEKA Explorer, tương ứng với phần thực hành của Chương 3 của giáo trình. Thân chương thực hiện bài này bằng Python với thư viện mlxtend (Mục 3.4 của giáo trình); Mục này là bản làm bằng giao diện đồ họa, đọc được độc lập và không cần đọc trước Mục 3.4 của giáo trình.
 
-Dữ liệu: tệp supermarket.arff có sẵn trong thư mục data của WEKA (bảng các tập dữ liệu có sẵn trong [01-su-dung-weka.md](01-su-dung-weka.md)), gồm 4,627 giao dịch của một chuỗi siêu thị New Zealand và 217 thuộc tính, trong đó 216 thuộc tính là sản phẩm và một thuộc tính total cho biết giỏ hàng thuộc nhóm giá trị thấp hay cao. Mỗi giao dịch được biểu diễn dưới dạng nhị phân: với mỗi sản phẩm, ô mang giá trị t nếu sản phẩm có trong giao dịch và để trống nếu không.
+Dữ liệu: tệp supermarket.arff có sẵn trong thư mục data của WEKA (bảng các tập dữ liệu có sẵn trong [01-su-dung-weka.md](01-su-dung-weka.md)), gồm 4,627 giao dịch của một chuỗi siêu thị New Zealand và 217 thuộc tính, trong đó 216 thuộc tính là sản phẩm và một thuộc tính total cho biết giỏ hàng thuộc nhóm giá trị thấp hay cao. Mỗi giao dịch được biểu diễn dưới dạng nhị phân: với mỗi sản phẩm, ô mang giá trị t nếu sản phẩm có trong giao dịch và ? nếu không. Đây là quy ước của tệp gốc: dấu ? ở đây mang nghĩa "không mua", không phải "không biết".
 
 Mục tiêu: khai phá các luật kết hợp từ dữ liệu giỏ hàng, đọc được các chỉ số Support, Confidence, Lift và Conviction mà WEKA in ra, sau đó diễn giải kết quả để rút ra nhận định kinh doanh. Mục WEKA Explorer trong [01-su-dung-weka.md](01-su-dung-weka.md) đã mô tả các thành phần của tab Associate; Mục này chỉ bàn phần thao tác và phần đọc kết quả.
 
@@ -23,7 +23,7 @@ Apriori của WEKA không chạy với một ngưỡng Support cố định. Thu
 ### Các bước chạy Apriori trên tập dữ liệu Supermarket
 
 - Bước 1. Khởi động WEKA GUI Chooser và chọn Explorer. Trong tab Preprocess, nhấn Open file và chọn tệp supermarket.arff. WEKA hiển thị 4,627 instances và 217 attributes.
-- Bước 2. Nhấn lần lượt vào các thuộc tính trong khu Attributes để xem mức độ phổ biến của từng sản phẩm. Một số sản phẩm như bread and cake, vegetables, milk xuất hiện trong phần lớn giao dịch, nhiều sản phẩm khác rất hiếm; quan sát này giúp ước lượng một ngưỡng Support hợp lý trước khi chạy.
+- Bước 2. Nhấn lần lượt vào các thuộc tính trong khu Attributes để xem mức độ phổ biến của từng sản phẩm. Một số sản phẩm như bread and cake, vegetables, milk-cream xuất hiện trong phần lớn giao dịch, nhiều sản phẩm khác rất hiếm; quan sát này giúp ước lượng một ngưỡng Support hợp lý trước khi chạy.
 - Bước 3. Chuyển sang tab Associate. Apriori đã được chọn sẵn trong khung Associator; nhấn vào dòng chữ Apriori để mở hộp thoại tham số.
 - Bước 4. Đặt lowerBoundMinSupport = 0.1, minMetric = 0.9 và numRules = 20, giữ metricType = Confidence, rồi nhấn OK.
 - Bước 5. Nhấn Start. Sau vài giây, kết quả xuất hiện trong khung Associator output.

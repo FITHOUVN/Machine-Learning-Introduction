@@ -29,7 +29,7 @@ dẫn dữ liệu trong notebook đều tính từ đó:
 ```bash
 git clone https://github.com/FITHOUVN/Machine-Learning-Introduction.git
 cd Machine-Learning-Introduction
-python -m pip install -r requirements.txt   # nếu có, hoặc xem Phụ lục B
+python -m pip install "scikit-learn==1.9.0" "imbalanced-learn==0.14.2" "mlxtend==0.25.0" "pandas>=2.2.3" "numpy>=2.3.5"   # xem thêm Phụ lục B
 jupyter notebook ma/
 ```
 
@@ -49,5 +49,5 @@ bản thư viện, không phải lỗi mã — xem phần Môi trường ở
 ## Lưu ý về bài tập
 
 Thư mục này **chỉ chứa mã của các mục thực hành trong thân sách**. Mã lời
-giải cho các bài ở mục "Câu hỏi ôn tập" của từng chương không đặt ở đây, vì
+giải cho các bài ở mục "Luyện tập" của từng chương không đặt ở đây, vì
 đó là phần người học phải tự viết.

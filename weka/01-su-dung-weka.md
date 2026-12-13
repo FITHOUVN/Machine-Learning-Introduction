@@ -68,7 +68,7 @@ java -cp weka.jar weka.core.converters.CSVLoader \
     input.csv > output.arff
 ```
 
-> ⚠  Lưu ý khi chuyển CSV sang arff
+> **Lưu ý khi chuyển CSV sang ARFF**
 > •   Tên cột trong header không được có dấu cách hoặc ký tự đặc biệt
 > •  Kiểm tra kiểu dữ liệu sau khi chuyển vì WEKA có thể đoán nhầm (nominal thành numeric hoặc ngược lại)
 > •   Giá trị thiếu trong CSV (ô trống, “NA”) cần chuyển thành “?”
@@ -93,7 +93,6 @@ Tab Preprocess là tab đầu tiên và được dùng trong mọi bài thực h
 - Khu Selected attribute (phải): chi tiết thuộc tính được chọn (kiểu, số giá trị duy nhất, missing values, histogram)
 ![](hinh/weka-01.png)
 
-* 1 1 2 2 3 3 4 4 5 5*
 
 * Hình 1. Tab Preprocess với tập dữ liệu Iris*
 
@@ -201,7 +200,7 @@ Classifier output có cấu trúc cố định; cần biết đọc từng phầ
 - Phần 1 - Run information: các tham số đã dùng (thuật toán, tập dữ liệu, số mẫu, cách đánh giá)
 - Phần 2 - Classifier model (full training set): mô tả mô hình đã học (cấu trúc cây, hệ số hồi quy, trọng số mạng nơ-ron)
 - Phần 3 - Time taken: thời gian xây dựng và kiểm thử mô hình
-- Phần 4 - Stratified kiểm chứng chéo summary: Correctly/Incorrectly Classified Instances, Kappa statistic, Mean absolute error, v.v
+- Phần 4 - Stratified cross-validation summary: Correctly/Incorrectly Classified Instances, Kappa statistic, Mean absolute error, v.v
 - Phần 5 - Detailed Accuracy By Class: TP Rate, FP Rate, Precision, Recall, F1, MCC, ROC Area cho từng lớp và trung bình
 - Phần 6 - Confusion Matrix: ma trận nhầm lẫn N x N
 
@@ -223,7 +222,7 @@ petalwidth <= 0.6: Iris-setosa (50.0)
 petalwidth > 0.6
 |   ...
 
-=== Stratified kiểm chứng chéo ===
+=== Stratified cross-validation ===
 Correctly Classified Instances     144   96 %
 Incorrectly Classified Instances     6    4 %
 

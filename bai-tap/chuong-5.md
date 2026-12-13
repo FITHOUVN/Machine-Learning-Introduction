@@ -60,7 +60,7 @@ Cho dữ liệu 5 điểm: P1(0, 0), P2(0, 1), P3(1, 0), P4(3, 3), P5(3, 4). Tí
 
 **Bài B.9. So sánh Complete linkage với Average linkage**
 
-Lặp lại Bài B8 với Complete linkage và Average linkage. So sánh dendrogram. Phương pháp nào cho cụm chặt hơn?
+Lặp lại Bài B.8 với Complete linkage và Average linkage. So sánh dendrogram. Phương pháp nào cho cụm chặt hơn?
 
 **Bài B.10. Tính Silhouette và Davies-Bouldin bằng tay**
 
@@ -75,4 +75,4 @@ Cho kết quả phân cụm: Cụm 1 = {(1, 1), (2, 1), (1, 2)}, Cụm 2 = {(8, 
 
 Bài thực hành trên máy của chương đánh số nối tiếp dãy "Thực hành x.y" của giáo trình, tính cả các bài đã in trong sách.
 
-Bài thực hành trên máy của Chương 5 là Thực hành 5.1, in đầy đủ trong giáo trình (Mục 5.4). Sách bài tập không có thêm bài nào.
+Bài thực hành trên máy của Chương 5 in đầy đủ trong giáo trình (mục Luyện tập, phần B. Thực hành). Sách bài tập không có thêm bài nào.

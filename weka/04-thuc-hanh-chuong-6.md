@@ -1,12 +1,12 @@
 ## Bài thực hành Chương 6 trên WEKA: đánh giá mô hình và chống quá khớp
 
-Mục này trình bày trọn vẹn bài thực hành đánh giá mô hình và chống quá khớp trên WEKA Explorer, tương ứng với các Phần 6.4.A của giáo trình đến 6.4.E của Chương 6 của giáo trình. Thân chương thực hiện bài này bằng Python với scikit-learn; Mục này là bản làm bằng giao diện đồ họa và đọc được độc lập.
+Mục này trình bày trọn vẹn bài thực hành đánh giá mô hình và chống quá khớp trên WEKA Explorer, tương ứng với các Phần 6.4.A đến 6.4.E của Chương 6 của giáo trình. Thân chương thực hiện bài này bằng Python với scikit-learn; Mục này là bản làm bằng giao diện đồ họa và đọc được độc lập.
 
 Dữ liệu: tệp breast-cancer.arff trong thư mục data của WEKA (bảng các tập dữ liệu có sẵn trong [01-su-dung-weka.md](01-su-dung-weka.md)). Đây là bộ Ljubljana, gồm 286 mẫu và 9 thuộc tính danh mục dùng để dự đoán, cùng thuộc tính nhãn class với hai giá trị no-recurrence-events (201 mẫu) và recurrence-events (85 mẫu); lớp cần phát hiện chỉ chiếm 29.7% dữ liệu.
 
 Mục tiêu: đánh giá đầy đủ một mô hình trên bài toán phân lớp nhị phân mất cân bằng, phát hiện quá khớp bằng cách so sánh kết quả trên tập huấn luyện với kết quả kiểm chứng chéo, giảm quá khớp bằng cắt tỉa cây, áp dụng chính quy hóa cho hồi quy logistic và tối ưu siêu tham số.
 
-Lưu ý khi đối chiếu: không so sánh trực tiếp các con số trong mục này với các con số Python in ở Chương 6 của giáo trình. J48 là cài đặt của C4.5 và cắt tỉa sẵn, còn DecisionTreeClassifier là cài đặt của CART và không cắt tỉa sẵn; hai công cụ cũng chia mười phần theo hai cách khác nhau; và từ Phần 6.4.D của giáo trình trở đi Chương 6 của giáo trình chuyển sang bộ Wisconsin Diagnostic thay vì bộ Ljubljana. Khoảng chênh giữa tập huấn luyện và kiểm chứng chéo là ví dụ rõ nhất: J48 ở cấu hình mặc định chênh 0.35 điểm phần trăm vì đã cắt tỉa sẵn, còn DecisionTreeClassifier ở cấu hình mặc định chênh 33.07 điểm phần trăm vì không cắt tỉa. Hai con số khác nhau vì hai cấu hình khác nhau, không phải vì một bên chạy sai.
+Lưu ý khi đối chiếu: không so sánh trực tiếp các con số trong mục này với các con số Python in ở Chương 6 của giáo trình. J48 là cài đặt của C4.5 và cắt tỉa sẵn, còn DecisionTreeClassifier là cài đặt của CART và không cắt tỉa sẵn; hai công cụ cũng chia mười phần theo hai cách khác nhau; và từ Phần 6.4.D trở đi, Chương 6 của giáo trình chuyển sang bộ Wisconsin Diagnostic thay vì bộ Ljubljana. Khoảng chênh giữa tập huấn luyện và kiểm chứng chéo là ví dụ rõ nhất: J48 ở cấu hình mặc định chênh 0.35 điểm phần trăm vì đã cắt tỉa sẵn, còn DecisionTreeClassifier ở cấu hình mặc định chênh 33.07 điểm phần trăm vì không cắt tỉa. Hai con số khác nhau vì hai cấu hình khác nhau, không phải vì một bên chạy sai.
 
 ### Đánh giá đầy đủ một mô hình (đối chiếu Phần 6.4.A của giáo trình)
 
