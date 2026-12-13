@@ -27,22 +27,24 @@ sách, rồi mở tệp chương tương ứng ở đây để luyện thêm.
 | [chuong-1.md](chuong-1.md) | 1. Tổng quan về khai phá dữ liệu và máy học | B.1 – B.4 | — |
 | [chuong-2.md](chuong-2.md) | 2. Tiền xử lý dữ liệu | B.1 – B.4 | Thực hành 2.1 |
 | [chuong-3.md](chuong-3.md) | 3. Khai phá luật kết hợp | B.1 – B.4 | Thực hành 3.2 |
-| [chuong-4.md](chuong-4.md) | 4. Phân lớp dữ liệu | B.1 – B.5 | C.2, C.3 |
-| [chuong-5.md](chuong-5.md) | 5. Phân cụm dữ liệu | B1 – B10 | — |
-| [chuong-6.md](chuong-6.md) | 6. Đánh giá và xây dựng mô hình | b1 – b3 | C.2, C.3, C.4 |
+| [chuong-4.md](chuong-4.md) | 4. Phân lớp dữ liệu | B.1 – B.5 | Thực hành 4.3, 4.4 |
+| [chuong-5.md](chuong-5.md) | 5. Phân cụm dữ liệu | B.1 – B.10 | — |
+| [chuong-6.md](chuong-6.md) | 6. Đánh giá và xây dựng mô hình | B.1 – B.3 | Thực hành 6.2, 6.3, 6.4 |
 
 Tổng cộng 37 bài: 30 bài tính tay và 7 bài trên máy.
 
 ## Cách đánh số
 
-Số hiệu bài **giữ nguyên như trong giáo trình trước khi rút gọn**, nên không
-cần bảng đối chiếu số cũ với số mới. Hai điểm cần biết:
+Hai dãy số, mỗi dãy một mục:
 
-- Mỗi chương từ 1 đến 6 đều có một bài trên máy mang số **C.1** vẫn ở lại
-  trong sách in, tại mục B. Thực hành. Vì vậy các tệp ở đây bắt đầu từ C.2.
-- Bảng dữ liệu 14 ngày của Bài B.1 và Bài B.2 Chương 4 trong sách in là
-  Bảng 4.14; ở đây nó được gọi là Bảng B.1, vì số hiệu bảng của sách không
-  còn ý nghĩa ngoài sách.
+- **Bài tính tay** đánh số `B.1`, `B.2`, … trong từng chương. Giáo trình dẫn
+  thẳng tới số hiệu này, ví dụ "Bài B.4 trong Sách bài tập" ở Chương 2.
+- **Bài trên máy** nối tiếp dãy `Thực hành x.y` của giáo trình: Chương 4 in
+  Thực hành 4.1 và 4.2 nên ở đây là 4.3 và 4.4; Chương 6 in Thực hành 6.1 nên
+  ở đây là 6.2 đến 6.4. Chương 1 và Chương 5 không có thêm bài nào.
+
+Bảng dữ liệu 14 ngày của Bài B.1 và Bài B.2 Chương 4 được gọi là Bảng B.1
+trong tệp này, vì số hiệu bảng của sách không còn ý nghĩa ngoài sách.
 
 ## Quan hệ với thư mục `ma`
 

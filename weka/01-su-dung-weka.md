@@ -261,7 +261,7 @@ Thư mục data/ trong thư mục cài đặt WEKA chứa nhiều tập dữ li�
 | iris.arff | Phân lớp hoa Iris | 150 | 4 | 3 |
 | weather.nominal.arff | Dự đoán có chơi tennis | 14 | 4 | 2 |
 | weather.numeric.arff | Như trên, dạng số | 14 | 4 | 2 |
-| supermarket.arff | Luật kết hợp siêu thị | 4627 | 217 | - |
+| supermarket.arff | Luật kết hợp siêu thị | 4,627 | 217 | - |
 | breast-cancer.arff | Tái phát ung thư vú | 286 | 9 | 2 |
 | diabetes.arff | Bệnh tiểu đường | 768 | 8 | 2 |
 | segment-test.arff | Phân lớp ảnh phân đoạn | 810 | 19 | 7 |

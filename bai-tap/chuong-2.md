@@ -65,15 +65,27 @@ Cho 10 giá trị doanh thu (đơn vị triệu đồng) của 10 cửa hàng tr
 
 ## C. Bài tập trên máy
 
+Bài thực hành trên máy của chương đánh số nối tiếp dãy "Thực hành x.y" của giáo trình, tính cả các bài đã in trong sách.
+
 Nộp cho mọi bài trong mục C: một tệp Jupyter Notebook chạy lại được từ đầu đến cuối, ghi rõ phiên bản Python và các thư viện đã dùng; các hình đã xuất thành tệp ảnh; và một ghi chú 300 đến 500 từ nêu kết quả chính kèm nhận xét. Mỗi bài trình bày thành một phần riêng, đánh số câu trả lời theo đúng các mục (a), (b), (c) của đề. Nếu bài có bước chuẩn hóa hoặc điền giá trị thiếu, phải ghi rõ bước đó được khớp trên tập nào (Mục 2.1.4 của giáo trình).
 
-> ⚒  Thực hành 2.1. Tiền xử lý tập dữ liệu Wine · 90 phút · Notebook và ghi chú 300 đến 500 từ
-> Yêu cầu: Tải tập dữ liệu Wine từ Scikit-learn (sklearn.datasets.load_wine). Tập dữ liệu gồm 178 mẫu rượu vang với 13 đặc trưng số và 1 nhãn phân loại (3 loại rượu).
-> Thực hiện các bước sau bằng Python:
-> (a) Tải dữ liệu và xem thông tin tổng quan: số mẫu, số đặc trưng, phân bố nhãn.
-> (b) Kiểm tra dữ liệu thiếu (Wine vốn không có giá trị thiếu, nhưng cần kiểm tra để hình thành thói quen).
-> (c) Tính trung bình, độ lệch chuẩn, min, max cho từng đặc trưng. Có những đặc trưng nào có thang đo rất khác biệt?
-> (d) Phát hiện ngoại lai bằng IQR cho cột proline, đặc trưng thứ 13 (chỉ số 12 trong Python). Có bao nhiêu ngoại lai?
-> (e) Áp dụng StandardScaler cho toàn bộ ma trận đặc trưng. Kiểm tra sau khi chuẩn hóa, các đặc trưng có trung bình xấp xỉ 0 và độ lệch chuẩn xấp xỉ 1 không.
-> (f) Áp dụng PCA giảm từ 13 chiều xuống 2 chiều. Hai thành phần chính giữ lại bao nhiêu phần trăm phương sai?
-> Nộp: một tệp Jupyter Notebook chạy lại được, trong đó mỗi câu từ (a) đến (f) là một phần riêng có mã nguồn và kết quả in ra; kèm bảng trung bình, độ lệch chuẩn, min và max của 13 đặc trưng; kèm ghi chú 300 đến 500 từ nhận xét về chênh lệch thang đo giữa các đặc trưng và về tỷ lệ phương sai mà hai thành phần chính giữ lại.
+**Thực hành 2.1. Tiền xử lý tập dữ liệu Wine** · 90 phút · Notebook và ghi chú 300 đến 500 từ
+
+Yêu cầu: Tải tập dữ liệu Wine từ Scikit-learn (sklearn.datasets.load_wine). Tập dữ liệu gồm 178 mẫu rượu vang với 13 đặc trưng số và 1 nhãn phân loại (3 loại rượu).
+
+Thực hiện các bước sau bằng Python:
+
+(a) Tải dữ liệu và xem thông tin tổng quan: số mẫu, số đặc trưng, phân bố nhãn.
+
+(b) Kiểm tra dữ liệu thiếu (Wine vốn không có giá trị thiếu, nhưng cần kiểm tra để hình thành thói quen).
+
+(c) Tính trung bình, độ lệch chuẩn, min, max cho từng đặc trưng. Có những đặc trưng nào có thang đo rất khác biệt?
+
+(d) Phát hiện ngoại lai bằng IQR cho cột proline, đặc trưng thứ 13 (chỉ số 12 trong Python). Có bao nhiêu ngoại lai?
+
+(e) Áp dụng StandardScaler cho toàn bộ ma trận đặc trưng. Kiểm tra sau khi chuẩn hóa, các đặc trưng có trung bình xấp xỉ 0 và độ lệch chuẩn xấp xỉ 1 không.
+
+(f) Áp dụng PCA giảm từ 13 chiều xuống 2 chiều. Hai thành phần chính giữ lại bao nhiêu phần trăm phương sai?
+
+Nộp: một tệp Jupyter Notebook chạy lại được, trong đó mỗi câu từ (a) đến (f) là một phần riêng có mã nguồn và kết quả in ra; kèm bảng trung bình, độ lệch chuẩn, min và max của 13 đặc trưng; kèm ghi chú 300 đến 500 từ nhận xét về chênh lệch thang đo giữa các đặc trưng và về tỷ lệ phương sai mà hai thành phần chính giữ lại.
+

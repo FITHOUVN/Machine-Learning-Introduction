@@ -11,9 +11,9 @@ Làm bằng giấy và bút. Trình bày từng bước tính toán. Có thể d
 cầm tay hoặc Python để kiểm lại kết quả, nhưng phần trình bày phải cho thấy
 cách tính.
 
-**Bài b1**
+**Bài B.1. Lọc spam email**
 
-Lọc spam email: Một công ty triển khai bộ lọc spam và quan sát kết quả trên 10,000 email trong tháng:
+Một công ty triển khai bộ lọc spam và quan sát kết quả trên 10,000 email trong tháng:
 
 - 9,000 email hợp lệ, 1,000 email spam thực sự
 - Mô hình bắt được 850 spam (đúng), bỏ sót 150 spam
@@ -23,9 +23,9 @@ Lọc spam email: Một công ty triển khai bộ lọc spam và quan sát kế
 - (c) Đề xuất cách điều chỉnh ngưỡng để tăng phép đo quan trọng nhất. Chấp nhận đánh đổi gì?
 - (d) Nếu các email công việc bị chặn nhầm gây thiệt hại 500,000 VND mỗi email và mỗi spam lọt qua tốn 10,000 VND, tính tổng thiệt hại của mô hình hiện tại
 
-**Bài b2**
+**Bài B.2. Chẩn đoán quá khớp**
 
-Chẩn đoán quá khớp: Sinh viên A huấn luyện 3 mô hình cây quyết định trên tập dữ liệu 500 mẫu, được kết quả:
+Sinh viên A huấn luyện 3 mô hình cây quyết định trên tập dữ liệu 500 mẫu, được kết quả:
 
 - Mô hình 1: Accuracy train 75%, Accuracy test 73%, độ sâu 3
 - Mô hình 2: Accuracy train 92%, Accuracy test 89%, độ sâu 7
@@ -35,24 +35,27 @@ Chẩn đoán quá khớp: Sinh viên A huấn luyện 3 mô hình cây quyết 
 - (c) Nếu phải chọn một mô hình để triển khai, nên chọn mô hình nào? Vì sao?
 - (d) Vẽ phác learning curve dự đoán cho mỗi mô hình
 
-**Bài b3**
+**Bài B.3. Chọn ngưỡng cho mô hình sàng lọc**
 
-Chọn ngưỡng cho mô hình sàng lọc: Một mô hình sàng lọc ung thư phổi trả về xác suất bệnh cho mỗi bệnh nhân. Tại các ngưỡng khác nhau:
+Một mô hình sàng lọc ung thư phổi trả về xác suất bệnh cho mỗi bệnh nhân. Tại các ngưỡng khác nhau:
 
 - Ngưỡng 0.3: Sensitivity = 0.95, Specificity = 0.60
 - Ngưỡng 0.5: Sensitivity = 0.85, Specificity = 0.80
-- Ngưỡng 0.7: Sensitivity = 0.70, Specificity = 0.95 (a) Vẽ tay 3 điểm trên hệ trục ROC.
+- Ngưỡng 0.7: Sensitivity = 0.70, Specificity = 0.95
+- (a) Vẽ tay 3 điểm trên hệ trục ROC.
 - (b) Trong bối cảnh sàng lọc (kiểm tra dân số rộng), nên chọn ngưỡng nào? Vì sao?
 - (c) Trong bối cảnh chẩn đoán xác nhận (đã có triệu chứng), nên chọn ngưỡng nào?
 - (d) Nếu chi phí xét nghiệm xác nhận cao và bệnh viện ngân sách hạn chế, chọn ngưỡng nào?
 
 ## C. Bài tập trên máy
 
+Bài thực hành trên máy của chương đánh số nối tiếp dãy "Thực hành x.y" của giáo trình, tính cả các bài đã in trong sách.
+
 Nộp cho mọi bài trong mục C: một tệp Jupyter Notebook chạy lại được từ đầu đến cuối, ghi rõ phiên bản Python và các thư viện đã dùng; các hình đã xuất thành tệp ảnh; và một ghi chú 300 đến 500 từ nêu kết quả chính kèm nhận xét. Mỗi bài trình bày thành một phần riêng, đánh số câu trả lời theo đúng các mục (a), (b), (c) của đề. Nêu rõ tập kiểm tra chỉ được dùng một lần sau khi đã khóa cấu hình và ngưỡng.
 
-**Bài C.2**
+**Thực hành 6.2. Tối ưu siêu tham số với Grid Search và Random Search**
 
-Tối ưu siêu tham số với Grid Search và Random Search: Yêu cầu: dùng tập dữ liệu Breast Cancer Wisconsin của scikit-learn (load_breast_cancer), chia tập huấn luyện 70% và tập kiểm tra 30% với stratify = y và random_state = 42.
+Yêu cầu: dùng tập dữ liệu Breast Cancer Wisconsin của scikit-learn (load_breast_cancer), chia tập huấn luyện 70% và tập kiểm tra 30% với stratify = y và random_state = 42.
 
 - (a) Tạo Pipeline gồm StandardScaler và một thuật toán phân lớp đã học (Cây quyết định, KNN hoặc hồi quy Logistic)
 - (b) Định nghĩa lưới siêu tham số gồm 2 đến 3 siêu tham số, mỗi siêu tham số 4 đến 5 giá trị
@@ -62,9 +65,9 @@ Chỉ dùng tập huấn luyện vừa chia để tìm kiếm siêu tham số. D
 
 - (e) Vẽ heatmap kết quả Grid Search (nếu có đúng 2 siêu tham số). Heatmap giúp hiểu thêm điều gì so với chỉ biết tổ hợp tốt nhất?
 
-**Bài C.3**
+**Thực hành 6.3. Triển khai mô hình thành REST API**
 
-Triển khai mô hình thành REST API: Yêu cầu: triển khai mô hình tối ưu từ Bài C.2 ở trên.
+Yêu cầu: triển khai mô hình tối ưu từ Thực hành 6.2 ở trên.
 
 - (a) Lưu pipeline tốt nhất ra tệp bằng joblib. Đặt tên tệp phù hợp với quy ước version
 - (b) Viết tệp Flask app.py với endpoint /predict nhận dữ liệu JSON và trả về dự đoán cùng xác suất
@@ -72,7 +75,7 @@ Triển khai mô hình thành REST API: Yêu cầu: triển khai mô hình tối
 - (d) Viết test case kiểm tra: khi gửi dữ liệu hợp lệ và khi gửi dữ liệu thiếu/sai định dạng
 - (e) Cải tiến: thêm endpoint /health trả về trạng thái server và phiên bản mô hình
 
-**Bài C.4. Chính quy hóa L1, L2 và tìm siêu tham số bằng Optuna**
+**Thực hành 6.4. Chính quy hóa L1, L2 và tìm siêu tham số bằng Optuna**
 
 Mục tiêu: nhìn thấy khác biệt thật giữa chính quy hóa L1 và L2 qua số đặc trưng còn lại, rồi so một lần tìm kiếm tự động với lưới giá trị làm tay.
 

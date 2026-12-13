@@ -38,7 +38,7 @@ Một công ty bán lẻ trực tuyến muốn xây dựng hệ thống gợi ý
 
 (b) Dữ liệu có mất cân bằng không? Nếu có, hãy xác định các nhóm có số lượng mẫu chênh lệch.
 
-(c) Tính giải thích được của mô hình có quan trọng trong bài toán này không? Vì sao?
+(c) Tính diễn giải của mô hình có quan trọng trong bài toán này không? Vì sao?
 
 (d) Quyền riêng tư của khách hàng cần được đảm bảo như thế nào?
 
@@ -71,3 +71,9 @@ Một siêu thị thu thập dữ liệu của bốn khách hàng thân thiết,
 (d) Tính giá trị trung bình của mỗi đặc trưng (trung bình theo cột) trên cả bốn khách hàng. Khách hàng nào (KH-1, KH-2, KH-3 hay KH-4) gần nhất với “khách hàng trung bình” này theo khoảng cách Euclidean?
 
 - (e) Gợi ý mở rộng: nếu các đặc trưng có thang đo khác nhau (số lần mua, triệu đồng, số sản phẩm), điều này có thể ảnh hưởng đến kết quả tính khoảng cách như thế nào? Tham khảo lại Mục 1.4.4 của giáo trình về vấn đề lấn át
+
+## C. Bài tập trên máy
+
+Bài thực hành trên máy của chương đánh số nối tiếp dãy "Thực hành x.y" của giáo trình, tính cả các bài đã in trong sách.
+
+Bài thực hành trên máy của Chương 1 in đầy đủ trong giáo trình (Mục 1.7, phần B). Sách bài tập không có thêm bài nào.

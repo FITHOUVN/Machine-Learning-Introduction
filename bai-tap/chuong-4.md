@@ -24,7 +24,7 @@ Cho một tập dữ liệu 14 ngày với đặc trưng “thời tiết” (N�
 - (d) Nếu có thêm đặc trưng “gió” (mạnh/yếu) với gain = 0.048, đặc trưng nào sẽ được chọn để chia trước? Vì sao?
 Bảng B.1 dưới đây là dữ liệu đầy đủ của 14 ngày. Bài B.1 chỉ cần cột “thời tiết” và cột nhãn; Bài B.2 cần cả bốn đặc trưng để chạy tiếp các bước đệ quy của ID3.
 
-*Bảng B.1. Dữ liệu 14 ngày dùng cho Bài B.1 và Bài B.2 (trong giáo trình cũ là Bảng 4.14)*
+*Bảng B.1. Dữ liệu 14 ngày dùng cho Bài B.1 và Bài B.2*
 
 | Ngày | Thời tiết | Nhiệt độ | Độ ẩm | Gió | Chơi tennis |
 |---|---|---|---|---|---|
@@ -120,9 +120,11 @@ Một Random Forest có 5 cây quyết định, đang phân lớp một mẫu m�
 
 ## C. Bài tập trên máy
 
+Bài thực hành trên máy của chương đánh số nối tiếp dãy "Thực hành x.y" của giáo trình, tính cả các bài đã in trong sách.
+
 Nộp cho mọi bài trong mục C: một tệp Jupyter Notebook chạy lại được từ đầu đến cuối, ghi rõ phiên bản Python và các thư viện đã dùng; các hình đã xuất thành tệp ảnh; và một ghi chú 300 đến 500 từ nêu kết quả chính kèm nhận xét. Mỗi bài trình bày thành một phần riêng, đánh số câu trả lời theo đúng các mục (a), (b), (c) của đề. Kèm bảng chỉ số của từng thuật toán và ma trận nhầm lẫn, dùng cùng một cách chia dữ liệu cho mọi thuật toán.
 
-**Bài C.2. Random Forest và tầm quan trọng đặc trưng**
+**Thực hành 4.3. Random Forest và tầm quan trọng đặc trưng**
 
 Mục tiêu: dùng Random Forest để hiểu đặc trưng nào quan trọng nhất trong một bài toán
 
@@ -138,7 +140,7 @@ Yêu cầu thực hiện:
 - 5. Diễn giải kết quả: các đặc trưng top 5 có liên quan đến đặc tính sinh học của ung thư vú không?
 - 6. Thử các giá trị max_features khác nhau (1, 5, 'sqrt', 30) và so sánh Accuracy. Lý giải kết quả
 
-**Bài C.3. Ảnh hưởng của k trong KNN**
+**Thực hành 4.4. Ảnh hưởng của k trong KNN**
 
 Mục tiêu: quan sát ảnh hưởng của siêu tham số k trong KNN
 
