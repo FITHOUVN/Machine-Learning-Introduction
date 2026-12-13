@@ -44,7 +44,7 @@ Weighted Avg.   0.953  0.023  0.953  0.953  0.953  0.930  0.995  0.989
    0   4  46 |  c = Iris-virginica
 ```
 
-Accuracy = 95,33%. Iris-setosa được phân lớp hoàn hảo (50 trên 50). Hai lớp Iris-versicolor và Iris-virginica nhầm lẫn qua lại 7 mẫu (3 cộng 4), đúng ở phần chồng lấn giữa hai loài này.
+Accuracy = 95.33%. Iris-setosa được phân lớp hoàn hảo (50 trên 50). Hai lớp Iris-versicolor và Iris-virginica nhầm lẫn qua lại 7 mẫu (3 cộng 4), đúng ở phần chồng lấn giữa hai loài này.
 
 ### Naive Bayes
 
@@ -73,22 +73,22 @@ Weighted Avg.   0.960  0.020  0.960  0.960  0.960  0.940  0.994  0.989
    0   4  46 |  c = Iris-virginica
 ```
 
-Accuracy = 96,00%. Kết quả rất tốt dù giả định độc lập giữa các đặc trưng không thỏa: bốn đặc trưng petal và sepal có tương quan với nhau.
+Accuracy = 96.00%. Kết quả rất tốt dù giả định độc lập giữa các đặc trưng không thỏa: bốn đặc trưng petal và sepal có tương quan với nhau.
 
 ### Cây quyết định J48
 
 - Bước 1. Choose > trees > J48, là cài đặt của thuật toán C4.5.
-- Bước 2. Giữ cấu hình mặc định (confidenceFactor = 0,25, minNumObj = 2) rồi nhấn Start.
+- Bước 2. Giữ cấu hình mặc định (confidenceFactor = 0.25, minNumObj = 2) rồi nhấn Start.
 - Bước 3. Nhấn chuột phải vào mục kết quả trong Result list và chọn Visualize tree để xem cây đầy đủ.
 - Bước 4. Chạy lại với minNumObj = 6 để quan sát mức giảm độ phức tạp của cây.
-Khối Classifier output của lần chạy mặc định chính là khối đã dùng làm ví dụ ở mục Đọc kết quả output trong [01-su-dung-weka.md](01-su-dung-weka.md) nên không in lại ở đây; Accuracy = 96,00%, bằng NaiveBayes.
+Khối Classifier output của lần chạy mặc định chính là khối đã dùng làm ví dụ ở mục Đọc kết quả output trong [01-su-dung-weka.md](01-su-dung-weka.md) nên không in lại ở đây; Accuracy = 96.00%, bằng NaiveBayes.
 
 Cây chỉ dùng hai đặc trưng là petalwidth và petallength, trong đó riêng petalwidth đã tách trọn vẹn Iris-setosa ngay ở nhánh đầu tiên. Hai lá cuối cùng chỉ giữ ba mẫu mỗi lá: đó là phần cây cố gắng phân tách hai loài chồng lấn, và cũng là chỗ cây dễ quá khớp nhất. Với minNumObj = 6, WEKA cắt bỏ nhánh này, cây chỉ còn ba lá mà Accuracy gần như không đổi.
 
 ### Mạng nơ-ron với MultilayerPerceptron
 
 - Bước 1. Choose > functions > MultilayerPerceptron.
-- Bước 2. Nhấn vào dòng cấu hình và đặt hiddenLayers = a (giá trị mặc định, bằng tổng số đặc trưng và số lớp chia 2), learningRate = 0,3, trainingTime = 500.
+- Bước 2. Nhấn vào dòng cấu hình và đặt hiddenLayers = a (giá trị mặc định, bằng tổng số đặc trưng và số lớp chia 2), learningRate = 0.3, trainingTime = 500.
 - Bước 3. Nhấn Start và chờ; mạng nơ-ron chạy lâu hơn các thuật toán khác.
 ```
 Correctly Classified Instances        146              97.3333 %
@@ -112,7 +112,7 @@ Weighted Avg.   0.973  0.013  0.973  0.973  0.973  0.960  0.998  0.995
    0   2  48 |  c = Iris-virginica
 ```
 
-Accuracy = 97,33%, cao nhất trong sáu thuật toán. MultilayerPerceptron của WEKA dùng nơ-ron sigmoid và huấn luyện bằng lan truyền ngược với tốc độ học 0,3 cùng momentum 0,2, trong khi MLPClassifier ở Mục 4.2.4 của giáo trình dùng ReLU ở tầng ẩn và thuật toán tối ưu Adam. Hai công cụ vì vậy không buộc phải cho cùng một con số.
+Accuracy = 97.33%, cao nhất trong sáu thuật toán. MultilayerPerceptron của WEKA dùng nơ-ron sigmoid và huấn luyện bằng lan truyền ngược với tốc độ học 0.3 cùng momentum 0.2, trong khi MLPClassifier ở Mục 4.2.4 của giáo trình dùng ReLU ở tầng ẩn và thuật toán tối ưu Adam. Hai công cụ vì vậy không buộc phải cho cùng một con số.
 
 ### Các phương pháp kết hợp
 
@@ -143,7 +143,7 @@ Weighted Avg.   0.953  0.023  0.953  0.953  0.953  0.930  0.994  0.989
    0   4  46 |  c = Iris-virginica
 ```
 
-Accuracy = 95,33%. Trên một tập dữ liệu nhỏ và dễ như Iris, việc gộp 100 cây không mang lại lợi thế so với một cây J48 duy nhất (96,00%); sức mạnh của Random Forest chỉ bộc lộ trên dữ liệu nhiều nhiễu và nhiều đặc trưng hơn.
+Accuracy = 95.33%. Trên một tập dữ liệu nhỏ và dễ như Iris, việc gộp 100 cây không mang lại lợi thế so với một cây J48 duy nhất (96.00%); sức mạnh của Random Forest chỉ bộc lộ trên dữ liệu nhiều nhiễu và nhiều đặc trưng hơn.
 
 **AdaBoost**
 
@@ -155,7 +155,7 @@ Correctly Classified Instances        143              95.3333 %
 Incorrectly Classified Instances        7               4.6667 %
 ```
 
-Accuracy = 95,33%, bằng Random Forest. DecisionStump chỉ là cây một tầng nên mỗi mô hình thành phần rất yếu; AdaBoost bù lại bằng cách gộp nhiều mô hình yếu.
+Accuracy = 95.33%, bằng Random Forest. DecisionStump chỉ là cây một tầng nên mỗi mô hình thành phần rất yếu; AdaBoost bù lại bằng cách gộp nhiều mô hình yếu.
 
 **Stacking**
 
@@ -171,12 +171,12 @@ Bảng 1 tổng hợp Accuracy của sáu thuật toán trên cùng tập dữ l
 
 | Thuật toán | Accuracy | Số mẫu phân lớp sai |
 |---|---|---|
-| IBk (k = 5) | 95,33% | 7 |
-| NaiveBayes | 96,00% | 6 |
-| J48 | 96,00% | 6 |
-| MultilayerPerceptron | 97,33% | 4 |
-| RandomForest (100 cây) | 95,33% | 7 |
-| AdaBoostM1 (DecisionStump, 50 vòng) | 95,33% | 7 |
+| IBk (k = 5) | 95.33% | 7 |
+| NaiveBayes | 96.00% | 6 |
+| J48 | 96.00% | 6 |
+| MultilayerPerceptron | 97.33% | 4 |
+| RandomForest (100 cây) | 95.33% | 7 |
+| AdaBoostM1 (DecisionStump, 50 vòng) | 95.33% | 7 |
 
 Khoảng cách giữa các thuật toán rất nhỏ, chỉ từ 4 đến 7 mẫu sai trên 150: Iris là tập dữ liệu dễ nên nó không phân biệt được các thuật toán. Mục 4.4 của giáo trình bàn đầy đủ các nguyên nhân khiến cùng một tên thuật toán cho con số khác nhau giữa WEKA và scikit-learn.
 

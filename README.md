@@ -48,7 +48,7 @@ lỗi nhập liệu, và nhãn mất cân bằng.
 |---|---|---|---|
 | `MaSV` | định danh | SV001–SV200 | không đưa vào ma trận đặc trưng |
 | `Tuoi` | số thực | 5–150 | **12 giá trị thiếu**; ba ngoại lai 5, 99, 150 |
-| `DiemTB_HK1` | số thực | 1,52–4,00 | thang điểm 4 |
+| `DiemTB_HK1` | số thực | 1.52–4.00 | thang điểm 4 |
 | `SoTinChi` | số nguyên | 12, 15, 18, 21, 24 | |
 | `SoBuoiVangMat` | số nguyên | 0–7 | |
 | `NganhHoc` | phân loại | CNTT, HTTT, ATTT | |
@@ -72,8 +72,8 @@ học mở, nơi phần lớn người học vừa đi làm vừa đi học.
 | `SoGioLamThem` | số nguyên | 0–480 | số giờ làm thêm mỗi tháng; **24 giá trị thiếu**, có ngoại lai |
 | `DiemChuyenCan` | số thực | 14–100 | điểm chuyên cần |
 | `SoLanNopBai` | số nguyên | 2–95 | số lần nộp bài mỗi tháng; có ngoại lai |
-| `TyLeHocTrucTuyen` | số thực | 0,264–1,000 | tỷ lệ hoạt động học trực tuyến; **20 giá trị thiếu** |
-| `TyLeNopMuon` | số thực | 0,000–0,540 | tỷ lệ bài nộp muộn |
+| `TyLeHocTrucTuyen` | số thực | 0.264–1.000 | tỷ lệ hoạt động học trực tuyến; **20 giá trị thiếu** |
+| `TyLeNopMuon` | số thực | 0.000–0.540 | tỷ lệ bài nộp muộn |
 | `MienCuTru` | phân loại | Bac, Trung, Nam | miền cư trú |
 
 Các giá trị tuổi 3 và 118, số giờ làm thêm 390–480 và số lần nộp bài 95 là lỗi
@@ -81,7 +81,7 @@ nhập liệu cố ý, phục vụ Chặng 2 (so sánh Z-score với IQR). Z-sco
 số ngoại lai khác nhau — đó là nội dung cần giải thích, không phải lỗi dữ liệu.
 
 Nhãn `NguyCo` của Chặng 4 không có sẵn trong tệp: người học tự tạo theo quy tắc
-`DiemChuyenCan < 50` như đề bài nêu. Khi đó nhóm nguy cơ cao chiếm khoảng 27,6%.
+`DiemChuyenCan < 50` như đề bài nêu. Khi đó nhóm nguy cơ cao chiếm khoảng 27.6%.
 
 ### `ung_thu_vu_wdbc.csv` — Breast Cancer Wisconsin
 
@@ -141,7 +141,7 @@ trong giáo trình không hỏng nếu kho gốc đổi địa chỉ.
 |---|---|---|---|---|
 | `iris.arff` | Chương 4, Chương 5, `weka/` | 150 | 4 | 3 |
 | `weather.nominal.arff` | `weka/` | 14 | 4 | 2 |
-| `supermarket.arff` | Mục 3.4 | 4 627 | 217 | – |
+| `supermarket.arff` | Mục 3.4 | 4,627 | 217 | – |
 | `breast-cancer.arff` | Mục 6.4, `weka/` | 286 | 9 | 2 |
 | `diabetes.arff` | `weka/`, bài tập | 768 | 8 | 2 |
 | `vote.arff` | `weka/` | 435 | 16 | 2 |
@@ -162,9 +162,9 @@ WEKA và chép lại nguyên trạng từ đó.
 ### Hai điều cần biết khi đọc bằng Python
 
 **Thứ nhất — ngưỡng Support của WEKA không phải là tỷ lệ.** WEKA hiển thị
-`Minimum support: 0.15 (694 instances)`: nó nhân 0,15 × 4 627 = 694,05 rồi
+`Minimum support: 0.15 (694 instances)`: nó nhân 0.15 × 4,627 = 694.05 rồi
 **làm tròn xuống** 694 và lọc theo số đếm đó. `mlxtend` lại lọc theo tỷ lệ,
-tức đòi số đếm từ 694,05 trở lên, nghĩa là từ 695. Muốn ra đúng kết quả WEKA
+tức đòi số đếm từ 694.05 trở lên, nghĩa là từ 695. Muốn ra đúng kết quả WEKA
 thì phải viết:
 
 ```python
@@ -175,7 +175,7 @@ fi = apriori(X, min_support=nguong, use_colnames=True, max_len=6)
 Dùng đúng ngưỡng này, `mlxtend` cho lại y hệt WEKA: L(1)=44, L(2)=380,
 L(3)=910, L(4)=633, L(5)=105, L(6)=1, và luật mạnh nhất
 `biscuits + frozen foods + fruit + total=high` ⇒ `bread and cake` với
-788 ⇒ 723, Confidence 0,9175, Lift 1,27.
+788 ⇒ 723, Confidence 0.9175, Lift 1.27.
 
 **Thứ hai — `soybean.arff` không nạp được bằng `scipy.io.arff`.** Dòng khai
 báo nhãn của thuộc tính `crop-hist` có một dấu cách thừa trước giá trị cuối
@@ -226,11 +226,11 @@ Một số bộ dữ liệu trong giáo trình **không nằm ở kho này**:
 ## Môi trường
 
 Các con số đối chiếu in trong giáo trình được kiểm lại với Python 3.11,
-scikit-learn 1.8 và 1.9, pandas 2 và 3, NumPy 2, imbalanced-learn 0.14. Cài
+scikit-learn 1.9.0, imbalanced-learn 0.14.2, pandas 2.2.3 trở lên, NumPy 2.3.5 trở lên. Cài
 thư viện trong một môi trường ảo và lưu danh sách phiên bản thực tế bằng
 `python -m pip freeze > requirements-lock.txt` để tái lập kết quả.
 
-Lưu ý: cần scikit-learn **1.8 trở lên**, vì các ví dụ phạt L1 ở Chương 6 dùng
+Lưu ý: cần scikit-learn **1.9.0**, vì các ví dụ phạt L1 ở Chương 6 dùng
 `LogisticRegression(l1_ratio=1.0, solver='saga')`; với bản cũ hơn, tham số này
 bị bỏ qua và mô hình âm thầm quay về phạt L2.
 

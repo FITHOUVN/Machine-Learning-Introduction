@@ -59,7 +59,7 @@ print('    theo co:', tp['co'].value_counts().sort_index().to_dict())
 
 # (c) hai luat cai san
 luat = association_rules(tp, metric='confidence', min_threshold=0.6)
-print('\n(c) so luat o min_confidence = 0,6:', len(luat))
+print('\n(c) so luat o min_confidence = 0.6:', len(luat))
 for truoc, sau, muc_tieu in ((['banh ngot'], ['ca phe'], 0.90),
                              (['salad', 'nuoc ep'], ['sua chua'], 0.85)):
     h = tim_luat(luat, truoc, sau)
