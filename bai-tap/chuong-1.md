@@ -1,79 +1,62 @@
-# Chương 1 — Tổng quan về khai phá dữ liệu và máy học
+# Chương 1: Tổng quan về khai phá dữ liệu và máy học
 
-> Tệp này thuộc **Sách bài tập** của học phần. Nội dung dưới đây được chuyển
-> nguyên văn từ phần luyện tập cuối Chương 1 của giáo trình, khi phần đó được
-> rút gọn để sách in còn đúng ba phần: câu hỏi ôn tập lý thuyết, một bài thực
-> hành, và một chặng của dự án. Mọi câu dẫn "Mục x.y" đều trỏ về giáo trình.
+> Tệp này thuộc Sách bài tập của học phần *Nhập môn Khai phá dữ liệu và Máy học*. Các dẫn chiếu dạng "Mục x.y" đều trỏ về mục tương ứng trong giáo trình.
 
-## B. Bài tập tính tay
+## B. Bài tập tự luận và tính toán thủ công
 
-Làm bằng giấy và bút. Trình bày từng bước tính toán. Có thể dùng máy tính
-cầm tay hoặc Python để kiểm lại kết quả, nhưng phần trình bày phải cho thấy
-cách tính.
+Trình bày rõ từng bước lập luận và tính toán. Người học có thể dùng máy tính cầm tay hoặc Python để kiểm tra lại đáp số cuối.
 
 **Bài B.1. Nhận diện loại bài toán**
 
-Cho năm tình huống thực tế sau đây:
+Cho năm tình huống thực tế sau:
 
-(a) Dự đoán giá thuê nhà tại Hà Nội dựa trên diện tích, vị trí, số phòng ngủ và năm xây
+- (a) Dự đoán giá thuê căn hộ tại Hà Nội dựa trên diện tích, vị trí, số phòng ngủ và năm xây dựng.
+- (b) Chia khách hàng của một sàn thương mại điện tử thành các nhóm có hành vi mua sắm giống nhau để gửi khuyến mãi phù hợp.
+- (c) Tìm các cặp sản phẩm thường được mua cùng nhau trên một trang bán lẻ trực tuyến.
+- (d) Phát hiện các giao dịch chuyển khoản bất thường trong hệ thống ngân hàng.
+- (e) Dự đoán một sinh viên có hoàn thành học kỳ hay không dựa trên dữ liệu học tập trong sáu tuần đầu.
 
-(b) Nhóm các khách hàng của một sàn thương mại điện tử thành các phân khúc có hành vi mua sắm tương tự, để gửi khuyến mãi phù hợp với từng phân khúc
-
-(c) Tìm ra các cặp sản phẩm thường được mua cùng nhau trên một sàn bán lẻ trực tuyến
-
-(d) Phát hiện các giao dịch chuyển khoản bất thường trong hệ thống ngân hàng
-
-(e) Dự đoán một sinh viên có hoàn thành học kỳ hay không, dựa trên dữ liệu học tập trong sáu tuần đầu. Với mỗi tình huống, hãy trả lời:
+Với mỗi tình huống trên, hãy trả lời:
 
 - Bài toán thuộc nhóm nào trong năm nhóm đã học (phân lớp, hồi quy, phân cụm, khai phá luật kết hợp, phát hiện bất thường)?
-- Đây là bài toán mô tả hay dự đoán?
-- Sử dụng học có giám sát hay học không giám sát?
+- Đây là bài toán mô tả hay dự đoán? Bài toán dùng học có giám sát hay học không giám sát?
 - Đầu vào và đầu ra cụ thể là gì?
 
-**Bài B.2. Phân tích thách thức trong một bài toán thực tế**
+**Bài B.2. Phân tích thách thức trong bài toán thực tế**
 
-Một công ty bán lẻ trực tuyến muốn xây dựng hệ thống gợi ý sản phẩm tự động cho khách hàng dựa trên lịch sử mua hàng. Công ty có khoảng 200,000 khách hàng đăng ký, hơn 50,000 sản phẩm, và lịch sử mua hàng được lưu trữ trong ba năm qua. Hãy phân tích các vấn đề sau:
+Một công ty bán lẻ trực tuyến muốn xây dựng hệ thống gợi ý sản phẩm dựa trên lịch sử mua hàng. Hệ thống hiện có khoảng `200,000` khách hàng đăng ký, hơn `50,000` sản phẩm và dữ liệu giao dịch lưu trong ba năm gần đây. Hãy phân tích các vấn đề sau:
 
-(a) Các nguồn dữ liệu cần thu thập là gì? Dạng dữ liệu chính là có cấu trúc, bán cấu trúc hay không cấu trúc?
+- (a) Cần thu thập những nguồn dữ liệu nào? Dữ liệu chính thuộc dạng có cấu trúc, bán cấu trúc hay phi cấu trúc?
+- (b) Dữ liệu tương tác mua hàng có bị mất cân bằng không? Nếu có, sự chênh lệch số mẫu nằm ở những nhóm nào?
+- (c) Khả năng giải thích kết quả của mô hình có quan trọng trong bài toán gợi ý này không? Vì sao?
+- (d) Cần áp dụng những biện pháp nào để bảo vệ quyền riêng tư của khách hàng?
+- (e) Mô hình sau khi đưa vào sử dụng có cần cập nhật định kỳ không? Hãy giải thích dựa trên hiện tượng trôi dữ liệu (*data drift*) và trôi khái niệm (*concept drift*).
 
-(b) Dữ liệu có mất cân bằng không? Nếu có, hãy xác định các nhóm có số lượng mẫu chênh lệch.
+**Bài B.3. Tính entropy và áp dụng định lý Bayes**
 
-(c) Tính diễn giải của mô hình có quan trọng trong bài toán này không? Vì sao?
+Một lớp của Khoa Công nghệ thông tin có `100` sinh viên, gồm `65` sinh viên hoàn thành môn học và `35` sinh viên không hoàn thành. Khi xét thêm đặc trưng *"đăng nhập hệ thống học trực tuyến dưới 5 lần mỗi tuần trong nửa kỳ đầu"*, người ta đếm được `28` trong số `35` sinh viên không hoàn thành có đặc trưng này. Ở nhóm `65` sinh viên hoàn thành, có `13` người mang đặc trưng này.
 
-(d) Quyền riêng tư của khách hàng cần được đảm bảo như thế nào?
-
-(e) Mô hình triển khai có cần được cập nhật theo thời gian không? Giải thích lý do liên quan đến hiện tượng dữ liệu trôi hoặc khái niệm trôi
-
-**Bài B.3. Áp dụng tính toán**
-
-Trong một lớp 100 sinh viên Khoa Công nghệ Thông tin, 65 sinh viên đã hoàn thành môn học và 35 sinh viên không hoàn thành. Sau đó, người ta quan sát thêm đặc trưng “số lần đăng nhập hệ thống học tập trực tuyến dưới 5 lần mỗi tuần trong nửa kỳ đầu”. Trong số 35 sinh viên không hoàn thành, 28 người có đặc trưng này. Trong số 65 sinh viên hoàn thành, 13 người có đặc trưng này.
-
-(a) Tính entropy của tập 100 sinh viên theo trạng thái hoàn thành môn học, trình bày từng bước
-
-(b) Một sinh viên có đặc trưng vừa nêu. Hãy dùng định lý Bayes để tính xác suất sinh viên đó không hoàn thành môn học, trình bày từng bước (tính P(B) qua công thức xác suất toàn phần, sau đó áp dụng Bayes)
-
-(c) So sánh xác suất hậu nghiệm vừa tính với xác suất tiên nghiệm (tỷ lệ không hoàn thành chung). Việc quan sát đặc trưng này làm thay đổi niềm tin theo hướng nào và mức nào?
+- (a) Tính entropy của tập `100` sinh viên theo trạng thái hoàn thành môn học. Trình bày từng bước tính.
+- (b) Xét một sinh viên có tần suất đăng nhập dưới 5 lần mỗi tuần như trên. Hãy tính xác suất toàn phần rồi áp dụng định lý Bayes để tìm xác suất sinh viên đó không hoàn thành môn học.
+- (c) So sánh xác suất hậu nghiệm vừa tính với xác suất tiên nghiệm (tỷ lệ không hoàn thành chung của cả lớp). Thông tin về tần suất đăng nhập đã làm thay đổi mức ước lượng rủi ro theo hướng nào?
 
 **Bài B.4. Làm việc với ma trận và khoảng cách**
 
-Một siêu thị thu thập dữ liệu của bốn khách hàng thân thiết, mỗi khách hàng được mô tả bằng ba đặc trưng: số lần mua trong một tháng (cột 1), tổng chi tiêu trong tháng tính theo triệu đồng (cột 2), và số sản phẩm khác nhau đã mua (cột 3). Dữ liệu cụ thể:
+Một siêu thị khảo sát bốn khách hàng thân thiết theo ba cột đặc trưng. Cột 1 là số lần mua hàng trong tháng, cột 2 là tổng chi tiêu trong tháng (triệu đồng) và cột 3 là số mặt hàng khác nhau đã mua:
 
-- KH-1: (8, 5, 12)
-- KH-2: (3, 2, 6)
-- KH-3: (10, 7, 15)
-- KH-4: (2, 1, 4)
-(a) Biểu diễn dữ liệu này dưới dạng ma trận X và ghi rõ kích thước của ma trận. Ý nghĩa của hàng và cột trong ma trận là gì?
+- `KH-1`: `(8, 5, 12)`
+- `KH-2`: `(3, 2, 6)`
+- `KH-3`: `(10, 7, 15)`
+- `KH-4`: `(2, 1, 4)`
 
-(b) Tính khoảng cách Euclidean giữa KH-1 và mỗi khách hàng còn lại, trình bày từng bước cho từng cặp. Sắp xếp các khách hàng còn lại theo độ gần với KH-1, từ gần nhất đến xa nhất
+Hãy thực hiện các yêu cầu sau:
 
-(c) Tính khoảng cách Manhattan giữa KH-1 và mỗi khách hàng còn lại theo từng bước. So sánh thứ tự sắp xếp với kết quả ở câu (b)
+- (a) Viết bộ dữ liệu dưới dạng ma trận $X$ và ghi rõ kích thước của ma trận. Nêu ý nghĩa của từng hàng và từng cột.
+- (b) Tính khoảng cách Euclidean từ `KH-1` đến từng khách hàng còn lại. Sắp xếp ba khách hàng này theo thứ tự từ gần `KH-1` nhất đến xa nhất.
+- (c) Tính khoảng cách Manhattan từ `KH-1` đến từng khách hàng còn lại, rồi so sánh thứ tự sắp xếp với câu (b).
+- (d) Tính giá trị trung bình của từng cột trên cả bốn khách hàng. Theo khoảng cách Euclidean, khách hàng nào gần với điểm trung bình này nhất?
+- (e) Ba cột trên có đơn vị đo khác nhau (số lần mua, triệu đồng, số mặt hàng). Sự khác nhau về thang đo này ảnh hưởng thế nào đến phép tính khoảng cách? Tham khảo lại Mục 1.4.4 của giáo trình.
 
-(d) Tính giá trị trung bình của mỗi đặc trưng (trung bình theo cột) trên cả bốn khách hàng. Khách hàng nào (KH-1, KH-2, KH-3 hay KH-4) gần nhất với “khách hàng trung bình” này theo khoảng cách Euclidean?
+## C. Bài thực hành trên máy
 
-- (e) Gợi ý mở rộng: nếu các đặc trưng có thang đo khác nhau (số lần mua, triệu đồng, số sản phẩm), điều này có thể ảnh hưởng đến kết quả tính khoảng cách như thế nào? Tham khảo lại Mục 1.4.4 của giáo trình về vấn đề lấn át
-
-## C. Bài tập trên máy
-
-Bài thực hành trên máy của chương đánh số nối tiếp dãy "Thực hành x.y" của giáo trình, tính cả các bài đã in trong sách.
-
-Bài thực hành trên máy của Chương 1 in đầy đủ trong giáo trình (Mục 1.7, phần B). Sách bài tập không có thêm bài nào.
+Bài thực hành trên máy của Chương 1 đã được in đầy đủ tại **Mục 1.7 (phần B. Thực hành)** của giáo trình (mã đối chiếu tại [`ma/thuc-hanh-chuong-1.py`](ma/thuc-hanh-chuong-1.py)). Sách bài tập không có thêm bài trên máy cho chương này.

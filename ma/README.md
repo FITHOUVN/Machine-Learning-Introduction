@@ -1,30 +1,22 @@
 # Mã nguồn các mục thực hành
 
-Năm tệp Jupyter Notebook dưới đây là **bản đầy đủ, chạy được từ đầu đến
-cuối** của năm mục thực hành trong giáo trình **Nhập môn Khai phá dữ liệu và
-Máy học** (Khoa Công nghệ Thông tin, Trường Đại học Mở Hà Nội, mã học phần
-7E1015.22).
+Thư mục này chứa 5 tệp Jupyter Notebook đi kèm năm mục thực hành của giáo trình *Nhập môn Khai phá dữ liệu và Máy học*. Học phần mang mã `7E1015.22`, giảng dạy tại Khoa Công nghệ thông tin, Trường Đại học Mở Hà Nội.
 
-Sách in giữ lại những đoạn mã ngắn mang ý chính — thứ để đọc và hiểu. Những
-khối dài hơn hai mươi lăm dòng, gồm phần nhập thư viện, vẽ biểu đồ và định
-dạng kết quả, đặt ở đây — thứ để chạy. Mỗi chỗ như vậy trong sách đều ghi rõ
-tệp tương ứng.
+Trong sách, các đoạn mã được trình bày ngắn gọn để làm rõ ý chính của thuật toán. Năm notebook dưới đây chứa bản mã đầy đủ từ khâu nạp thư viện, xử lý dữ liệu đến vẽ biểu đồ và in kết quả. Mỗi chỗ rút gọn mã trong sách đều ghi rõ tên tệp notebook tương ứng tại đây.
 
-| Tệp | Mục | Nội dung |
+| Tệp | Mục | Nội dung chính |
 |---|---|---|
 | [muc-2-7-tien-xu-ly.ipynb](muc-2-7-tien-xu-ly.ipynb) | 2.7 | Làm sạch, tích hợp, biến đổi, rút gọn chiều, chia tập và cân bằng nhãn |
-| [muc-3-4-luat-ket-hop.ipynb](muc-3-4-luat-ket-hop.ipynb) | 3.4 | Apriori và FP-Growth trên tập `supermarket.arff`, rời rạc hóa dữ liệu số |
+| [muc-3-4-luat-ket-hop.ipynb](muc-3-4-luat-ket-hop.ipynb) | 3.4 | Apriori và FP-Growth trên `supermarket.arff`, rời rạc hóa dữ liệu số |
 | [muc-4-4-phan-lop.ipynb](muc-4-4-phan-lop.ipynb) | 4.4 | Sáu thuật toán phân lớp trên tập Iris, kiểm chứng chéo 10 phần |
 | [muc-5-4-phan-cum.ipynb](muc-5-4-phan-cum.ipynb) | 5.4 | K-means, Agglomerative, GMM, DBSCAN; chọn số cụm bằng Silhouette và DBI |
-| [muc-6-4-danh-gia.ipynb](muc-6-4-danh-gia.ipynb) | 6.4 | Đánh giá mô hình, phát hiện quá khớp, chính quy hóa, tối ưu siêu tham số, đóng gói |
+| [muc-6-4-danh-gia.ipynb](muc-6-4-danh-gia.ipynb) | 6.4 | Đánh giá mô hình, phát hiện quá khớp, cắt tỉa, chính quy hóa, tối ưu tham số và đóng gói API |
 
 ## Cách chạy
 
-Mỗi notebook chạy **tuần tự từ trên xuống**: ô sau dùng lại biến của ô
-trước. Chạy lẻ một ô ở giữa sẽ báo lỗi thiếu biến.
+Các ô mã trong mỗi notebook cần chạy lần lượt từ trên xuống dưới vì ô sau dùng lại biến của ô trước. Nếu chạy lẻ một ô ở giữa, chương trình sẽ báo lỗi thiếu biến.
 
-Mở terminal **tại thư mục gốc của kho** rồi khởi động Jupyter, vì mọi đường
-dẫn dữ liệu trong notebook đều tính từ đó:
+Mọi đường dẫn dữ liệu trong notebook đều tính từ thư mục gốc của kho. Vì vậy, cần mở cửa sổ dòng lệnh tại thư mục gốc rồi mới khởi động Jupyter:
 
 ```bash
 git clone https://github.com/FITHOUVN/Machine-Learning-Introduction.git
@@ -33,21 +25,12 @@ python -m pip install "scikit-learn==1.9.0" "imbalanced-learn==0.14.2" "mlxtend=
 jupyter notebook ma/
 ```
 
-Hai ô cuối của `muc-6-4-danh-gia.ipynb` dựng một máy chủ Flask rồi gọi thử
-nó. Hai ô đó phải chạy ở **hai tiến trình riêng**: chạy ô máy chủ trong một
-cửa sổ terminal, rồi gọi thử từ cửa sổ khác. Chạy nối tiếp trong cùng một
-notebook sẽ bị treo, vì máy chủ không tự trả quyền điều khiển.
+Riêng hai ô mã cuối của `muc-6-4-danh-gia.ipynb` dùng để mở máy chủ Flask và gửi yêu cầu gọi thử. Hai đoạn mã này cần chạy trên hai cửa sổ dòng lệnh riêng. Nếu chạy trực tiếp ô máy chủ ngay trong notebook, phiên làm việc sẽ đứng chờ và không chạy tiếp sang ô sau.
 
 ## Đối chiếu kết quả
 
-Mỗi notebook giữ nguyên các khối **Kết quả đối chiếu** của sách, đặt ngay
-dưới ô mã sinh ra chúng. Con số in trong sách và trong notebook là cùng một
-lần chạy; nếu máy của người học cho số khác thì nguyên nhân thường là phiên
-bản thư viện, không phải lỗi mã — xem phần Môi trường ở
-[README của kho](../README.md).
+Ngay dưới mỗi ô mã trong notebook đều có phần **Đối chiếu kết quả** khớp với giáo trình. Nếu máy cá nhân cho số hơi khác ở chữ số thập phân cuối, nguyên nhân thường do khác phiên bản thư viện (xem mục *Môi trường phần mềm* tại [`README.md`](../README.md)).
 
 ## Lưu ý về bài tập
 
-Thư mục này **chỉ chứa mã của các mục thực hành trong thân sách**. Mã lời
-giải cho các bài ở mục "Luyện tập" của từng chương không đặt ở đây, vì
-đó là phần người học phải tự viết.
+Thư mục này chỉ chứa mã của năm mục thực hành trong thân chương. Lời giải cho phần *Luyện tập* cuối chương và trong Sách bài tập không đặt tại đây để người học tự thực hiện.

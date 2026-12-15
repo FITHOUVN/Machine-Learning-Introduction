@@ -1,24 +1,22 @@
+# Hướng dẫn sử dụng WEKA
+
 ## Định dạng dữ liệu ARFF
 
-ARFF (Attribute-Relation File Format) là định dạng tệp gốc của WEKA; WEKA cũng đọc được CSV và một số định dạng khác, nhưng ARFF đầy đủ thông tin nhất.
+ARFF (*Attribute-Relation File Format*) là định dạng tệp mặc định của WEKA. Phần mềm này cũng đọc được tệp CSV và một số định dạng bảng khác, nhưng tệp ARFF khai báo rõ kiểu dữ liệu của từng thuộc tính nhất.
 
 ### Cấu trúc tệp ARFF
 
-Một tệp ARFF có ba phần chính:
+Một tệp ARFF gồm ba phần xếp theo thứ tự từ trên xuống:
 
-**Ba phần của tệp arff**
+- Phần 1. Khai báo quan hệ (`@relation`): đặt tên cho tập dữ liệu ở đầu tệp.
+- Phần 2. Khai báo thuộc tính (`@attribute`): liệt kê từng cột kèm tên và kiểu dữ liệu.
+- Phần 3. Dữ liệu (`@data`): chứa các dòng mẫu thực tế, các giá trị trên mỗi dòng phân cách bằng dấu phẩy. Các dòng mở đầu bằng dấu `%` là chú thích.
 
-- Phần 1 - Tên quan hệ (Relation): khai báo tên tập dữ liệu, mở đầu bằng @relation
-- Phần 2 - Khai báo thuộc tính (Attributes): các cột dữ liệu, mở đầu bằng @attribute; mỗi thuộc tính có tên và kiểu dữ liệu
-- Phần 3 - Dữ liệu (Data): các mẫu thực tế sau dòng @data, mỗi dòng một mẫu, các giá trị cách nhau bởi dấu phẩy
+### Ví dụ tệp ARFF
 
-### Ví dụ tệp ARFF đầy đủ
+Tệp `weather.nominal.arff` có sẵn trong thư mục `data/` của WEKA (và trong `datasets/weka/` của kho học phần) có nội dung như sau:
 
-**Ví dụ: tập dữ liệu weather**
-
-File weather.nominal.arff có sẵn trong thư mục data của WEKA:
-
-```
+```text
 @relation weather
 
 @attribute outlook {sunny, overcast, rainy}
@@ -40,175 +38,122 @@ overcast,cool,normal,TRUE,yes
 
 ### Các kiểu dữ liệu trong ARFF
 
-*Bảng 1. Các kiểu dữ liệu ARFF*
+*Bảng 1. Bốn kiểu dữ liệu cơ bản trong ARFF*
 
-| Kiểu | Cú pháp | Ví dụ |
+| Kiểu dữ liệu | Cú pháp | Ví dụ |
 |---|---|---|
-| Numeric (số) | @attribute name numeric | @attribute age numeric |
-| Nominal (phân loại) | @attribute name {v1, v2, v3} | @attribute color {red, blue, green} |
-| String (chuỗi) | @attribute name string | @attribute comment string |
-| Date (ngày) | @attribute name date 'yyyy-MM-dd' | @attribute dob date 'yyyy-MM-dd' |
+| `numeric` (số) | `@attribute <tên> numeric` | `@attribute age numeric` |
+| `nominal` (phân loại) | `@attribute <tên> {v1, v2, v3}` | `@attribute color {red, blue, green}` |
+| `string` (chuỗi ký tự) | `@attribute <tên> string` | `@attribute comment string` |
+| `date` (ngày giờ) | `@attribute <tên> date '<định_dạng>'` | `@attribute dob date 'yyyy-MM-dd'` |
 
-**Giá trị thiếu**
+Trong tệp ARFF, giá trị thiếu được ghi bằng dấu chấm hỏi `?`. Chẳng hạn, dòng `sunny, ?, high, FALSE, yes` cho biết mẫu này bị khuyết giá trị ở cột thứ hai (`temperature`).
 
-Trong ARFF, giá trị thiếu được biểu diễn bằng dấu chấm hỏi “?”.
+### Chuyển tệp CSV sang ARFF
 
-     Ví dụ:   sunny, ?, high, FALSE, yes
+Người học có thể chuyển tệp CSV sang ARFF theo hai cách:
 
-Dòng trên có giá trị temperature bị thiếu.
+- Cách 1. Mở trực tiếp tệp CSV bằng nút `Open file...` trong thẻ `Preprocess` để WEKA tự nhận diện kiểu cột, sau đó nhấn `Save...` để lưu thành tệp `.arff`.
+- Cách 2. Chạy công cụ chuyển đổi từ cửa sổ dòng lệnh:
 
-### Chuyển CSV sang ARFF
-
-**Hai cách chuyển**
-
-- Cách 1. WEKA tự đọc CSV - mở tệp CSV bằng “Open file” trong tab Preprocess, WEKA tự nhận diện kiểu dữ liệu và đọc trực tiếp; có thể lưu lại thành ARFF bằng “Save”
-- Cách 2. Dùng công cụ chuyển đổi từ dòng lệnh:
-```
+```bash
 java -cp weka.jar weka.core.converters.CSVLoader \
     input.csv > output.arff
 ```
 
-> **Lưu ý khi chuyển CSV sang ARFF**
-> •   Tên cột trong header không được có dấu cách hoặc ký tự đặc biệt
-> •  Kiểm tra kiểu dữ liệu sau khi chuyển vì WEKA có thể đoán nhầm (nominal thành numeric hoặc ngược lại)
-> •   Giá trị thiếu trong CSV (ô trống, “NA”) cần chuyển thành “?”
-> •   Nên dùng encoding UTF-8 để tránh lỗi với tiếng Việt
+> Lưu ý khi chuyển CSV sang ARFF:
+> - Tên cột ở dòng đầu tiên không nên chứa dấu cách hoặc ký tự đặc biệt.
+> - Cần kiểm tra lại kiểu dữ liệu sau khi mở vì WEKA dễ đoán nhầm cột mã phân loại dạng số thành `numeric` hoặc ngược lại.
+> - Các ô trống hoặc chuỗi báo khuyết như `NA` trong tệp CSV cần đổi thống nhất thành dấu `?`.
+> - Nên lưu tệp theo bảng mã UTF-8 (không có BOM) bằng VS Code hoặc Notepad++ để tránh lỗi hiển thị tiếng Việt.
 
-## WEKA Explorer
+## Giao diện WEKA Explorer
 
-Explorer là ứng dụng chính được dùng trong giáo trình, gồm 6 tab; Mục này mô tả từng tab và các thành phần chính.
+Explorer là giao diện đồ họa chính dùng trong học phần, gồm sáu thẻ chức năng đặt ở thanh ngang phía trên cửa sổ.
 
-### Tab Preprocess
+### Thẻ Preprocess
 
-**Chức năng**
+Đây là thẻ đầu tiên dùng trong mọi bài thực hành. Thẻ này giúp nạp dữ liệu từ máy tính (`Open file...`), từ địa chỉ mạng (`Open URL...`) hoặc từ cơ sở dữ liệu (`Open DB...`). Tại đây, người học cũng xem được thống kê tổng quan, vẽ biểu đồ tần suất của từng cột và áp dụng các bộ lọc tiền xử lý.
 
-Tab Preprocess là tab đầu tiên và được dùng trong mọi bài thực hành. Tab này cho phép đọc dữ liệu bằng Open file (tệp trên máy), Open URL (tệp trên mạng) hoặc Open DB (cơ sở dữ liệu); xem thông tin tổng quan gồm số mẫu, số thuộc tính và kiểu của từng thuộc tính; áp dụng bộ lọc để chuẩn hóa, rời rạc hóa, xử lý giá trị thiếu hoặc lọc bỏ thuộc tính; và vẽ histogram của từng thuộc tính.
+Giao diện thẻ `Preprocess` chia thành năm khu vực:
 
-**Các thành phần chính của tab preprocess**
+- Hàng nút trên cùng gồm `Open file...`, `Open URL...`, `Open DB...`, `Generate...`, `Undo`, `Edit...` và `Save...`.
+- Khung `Filter` có nút `Choose` để chọn bộ lọc và nút `Apply` để thực hiện biến đổi.
+- Khung `Current relation` hiển thị tên tập dữ liệu, số mẫu (*Instances*) và số thuộc tính (*Attributes*).
+- Khung `Attributes` ở bên trái liệt kê danh sách các cột kèm ô đánh dấu để chọn hoặc xóa cột.
+- Khung `Selected attribute` ở bên phải trình bày kiểu dữ liệu, số giá trị phân biệt, số giá trị thiếu và biểu đồ phân bố của cột đang chọn.
 
-- Khu vực trên cùng: nút Open file, Open URL, Open DB, Generate, Undo, Edit, Save
-- Khu Filter: nút Choose để chọn bộ lọc, Apply để áp dụng
-- Khu Current relation: tên tập dữ liệu, số mẫu, số thuộc tính
-- Khu Attributes (giữa): danh sách thuộc tính kèm checkbox để chọn
-- Khu Selected attribute (phải): chi tiết thuộc tính được chọn (kiểu, số giá trị duy nhất, missing values, histogram)
 ![](hinh/weka-01.png)
 
+*Hình 1. Giao diện thẻ Preprocess với tập dữ liệu Iris*
 
-* Hình 1. Tab Preprocess với tập dữ liệu Iris*
+### Thẻ Classify
 
-### Tab Classify
+Thẻ `Classify` phục vụ bài toán phân lớp (Chương 4) và đánh giá mô hình (Chương 6). Các thành phần chính gồm:
 
-**Chức năng**
+- Nút `Choose` trong khung `Classifier` dùng để chọn thuật toán như `IBk` (KNN), `J48`, `NaiveBayes`, `MultilayerPerceptron`, `RandomForest` hoặc `Logistic`. Nhấp trực tiếp vào dòng tên thuật toán để mở hộp thoại chỉnh tham số.
+- Khung `Test options` gồm bốn chế độ đánh giá: tập huấn luyện (`Use training set`), kiểm chứng chéo (`Cross-validation`, mặc định 10 phần), chia theo tỷ lệ (`Percentage split`) và tệp kiểm tra riêng (`Supplied test set`).
+- Nút `More options...` cho phép chỉnh hạt giống ngẫu nhiên và các thông tin cần in thêm.
+- Hộp chọn cột nhãn nằm ngay dưới khung `Test options` (mặc định chọn cột cuối cùng), đi kèm nút `Start` ở phía dưới để bắt đầu chạy.
+- Khung `Result list` lưu danh sách các lượt chạy (nhấp chuột phải vào một dòng để lưu báo cáo hoặc xem đường cong ROC), còn khung `Classifier output` ở bên phải in chi tiết kết quả.
 
-Tab Classify dùng cho bài toán phân lớp (Chương 4 của giáo trình) và một số bài toán khác có nhãn:
-
-Choose: chọn thuật toán (IBk tức KNN, J48, MultilayerPerceptron, NaiveBayes, RandomForest, v.v.).
-
-- Test options: cách đánh giá (Use training set, Cross-validation, Percentage split, Supplied test set)
-- More options: tùy chỉnh đầu ra (ROC curve, confusion matrix, classifier model)
-- Start: chạy thuật toán
-- Result list: các lần chạy (kích chuột phải để xem chi tiết, vẽ ROC, lưu mô hình)
-- Classifier output: kết quả chi tiết
-
-**Cách chạy một thuật toán phân lớp**
-
-- Bước 1. Choose > chọn thuật toán (ví dụ trees > J48)
-- Bước 2. Kích vào dòng cấu hình thuật toán để chỉnh tham số
-- Bước 3. Chọn Test options (mặc định Cross-validation 10 folds)
-- Bước 4. Chọn lớp mục tiêu trong dropdown dưới Test options (mặc định cột cuối)
-- Bước 5. Nhấn Start, đợi vài giây đến vài phút
-- Bước 6. Đọc kết quả trong Classifier output; xem ROC bằng kích chuột phải entry trong Result list > Visualize Threshold Curve
 ![](hinh/weka-02.png)
 
-*
-Hình 2. Tab Classify chạy J48 trên Iris*
+*Hình 2. Giao diện thẻ Classify khi chạy J48 trên tập dữ liệu Iris*
 
-### Tab Cluster
+### Thẻ Cluster
 
-**Chức năng**
+Thẻ `Cluster` dùng cho bài toán phân cụm ở Chương 5. Phần thực hành chính ở Mục 5.4 của giáo trình được viết bằng Python, nên thẻ này chủ yếu dùng để chạy thử nhanh và đối chiếu kết quả.
 
-Tab Cluster dùng cho bài toán phân cụm, chủ đề của Chương 5 của giáo trình. Phần thực hành ở Mục 5.4 của giáo trình được viết bằng Python, nên tab này chỉ dùng để thử nhanh và đối chiếu:
+Trong khung `Clusterer`, nhấn `Choose` để chọn thuật toán như `SimpleKMeans`, `EM` hoặc `HierarchicalClusterer`. Riêng thuật toán `DBSCAN` trên WEKA 3.8 cần cài thêm gói `optics_dbScan` trong mục `Tools > Package manager`. Trước khi nhấn `Start`, có thể dùng nút `Ignore attributes` để loại các cột định danh hoặc cột nhãn ra khỏi phép phân cụm.
 
-Choose: chọn thuật toán (SimpleKMeans, EM, HierarchicalClusterer, v.v.; DBSCAN/OPTICS trong WEKA 3.8 cần cài package optics_dbScan qua Tools > Package Manager).
-
-- Cluster mode: cách đánh giá kết quả
-- Ignore attributes: bỏ qua thuộc tính không tham gia phân cụm
-- Start: chạy thuật toán
-- Cluster output: kết quả chi tiết các cụm
 ![](hinh/weka-03.png)
 
-*Hình 3. Tab Cluster với SimpleKMeans*
+*Hình 3. Giao diện thẻ Cluster với thuật toán SimpleKMeans*
 
-### Tab Associate
+### Thẻ Associate
 
-**Chức năng**
+Thẻ `Associate` dùng để khai phá luật kết hợp ở Chương 3. Người học nhấn `Choose` để chọn thuật toán (trong học phần tập trung vào `Apriori`, `FPGrowth` và `FilteredAssociator`), sau đó nhấp vào dòng cấu hình để đặt ngưỡng `Support`, độ đo lọc luật và số luật cần xuất.
 
-Tab Associate dùng cho khai phá luật kết hợp (Chương 3 của giáo trình):
+Sau khi nhấn `Start`, danh sách luật kèm các chỉ số sẽ hiện trong khung `Associator output`. Có thể nhấp chuột phải vào lượt chạy trong `Result list` và chọn `Save result buffer` để lưu kết quả ra tệp văn bản. Lưu ý rằng thẻ `Associate` chỉ nhận thuộc tính phân loại hoặc nhị phân. Nếu bảng có cột số, cần rời rạc hóa trước ở thẻ `Preprocess` hoặc bọc qua `FilteredAssociator`.
 
-Choose: chọn thuật toán (Apriori, FPGrowth, FilteredAssociator, Tertius; trong khuôn khổ nhập môn chỉ cần làm quen với Apriori và FPGrowth);
+### Thẻ Select attributes
 
-- Khung tham số: hiển thị và cho phép chỉnh các tham số của thuật toán đang chọn, gồm ngưỡng Support, ngưỡng của chỉ số đã chọn và số luật cần xuất
-- Start: chạy và sinh luật
-- Associator output: các luật khai phá được kèm support, confidence, lift
-- Khung Result list (phía dưới): lưu lịch sử các lần chạy; nhấn chuột phải vào một mục để xem lại hoặc lưu kết quả bằng Save result buffer
-- Lưu ý: tab Associate yêu cầu dữ liệu nominal hoặc đã rời rạc hóa; dữ liệu số phải dùng FilteredAssociator hoặc rời rạc hóa trước
+Thẻ này hỗ trợ xếp hạng và chọn các thuộc tính quan trọng (Mục 2.5.2 của giáo trình). Người học cần chọn hai thành phần:
 
-### Tab Select attributes
+- `Attribute Evaluator`: tiêu chí chấm điểm thuộc tính như `InfoGainAttributeEval`, `CfsSubsetEval` hoặc `ChiSquaredAttributeEval`.
+- `Search Method`: chiến lược tìm kiếm như `Ranker` (xếp hạng từng cột), `BestFirst` hoặc `GreedyStepwise` (tìm tập con thuộc tính).
 
-**Chức năng**
+### Thẻ Visualize
 
-Tab Select attributes dùng để chọn các thuộc tính quan trọng nhất:
+Thẻ `Visualize` vẽ ma trận biểu đồ phân tán giữa từng cặp thuộc tính, trong đó màu của điểm biểu thị nhãn lớp. Nhấp vào một ô nhỏ để mở cửa sổ phóng to, giúp quan sát nhanh mối liên hệ giữa hai cột và mức độ tách lớp.
 
-Attribute Evaluator: phương pháp đánh giá thuộc tính (InfoGainAttributeEval, CfsSubsetEval, ChiSquaredAttributeEval, v.v.);
+## Quy trình thực hành 5 bước
 
-Search Method: chiến lược tìm tập con (Ranker, BestFirst, GreedyStepwise, v.v.).
+Khi giải một bài toán mới trên WEKA Explorer, người học làm theo năm bước sau:
 
-Kết quả là danh sách thuộc tính xếp hạng theo mức độ quan trọng, giúp lựa chọn đặc trưng (Mục 2.5.2 của giáo trình) trước khi xây dựng mô hình.
+- Bước 1. Mở tệp `.arff` hoặc `.csv` trong thẻ `Preprocess`, kiểm tra số mẫu, số cột và kiểu dữ liệu.
+- Bước 2. Xem thống kê từng cột và áp dụng bộ lọc tiền xử lý nếu cần.
+- Bước 3. Chuyển sang thẻ tương ứng với bài toán (`Classify`, `Cluster` hoặc `Associate`).
+- Bước 4. Nhấn `Choose` chọn thuật toán, nhấp vào dòng tham số để cấu hình và chọn cách đánh giá (kiểm chứng chéo 10 phần là lựa chọn mặc định an toàn).
+- Bước 5. Nhấn `Start`, đọc báo cáo kết quả, sau đó thử thuật toán hoặc bộ tham số khác để so sánh ngay trên `Result list`.
 
-### Tab Visualize
+Lưu ý chống rò rỉ dữ liệu ở Bước 2: khi đánh giá bằng kiểm chứng chéo, không chạy trước các bộ lọc có học tham số trên toàn bộ bảng dữ liệu. Các bước chuẩn hóa, điền khuyết hoặc chọn đặc trưng phải bọc cùng thuật toán phân lớp vào `FilteredClassifier` ở thẻ `Classify` để khớp riêng trên phần huấn luyện của từng vòng.
 
-**Chức năng**
+## Cách đọc báo cáo Classifier output
 
-Tab Visualize vẽ ma trận biểu đồ phân tán (scatter plot matrix) giữa các cặp thuộc tính; màu sắc biểu thị lớp (nếu có nhãn), kích vào một ô để xem chi tiết. Trực quan hóa giúp khám phá quan hệ giữa các thuộc tính và mức độ phân biệt giữa các lớp.
+Báo cáo trong khung `Classifier output` luôn gồm sáu phần cố định:
 
-## Quy trình thực hành tổng quát
+- Phần 1 (`Run information`): ghi tên thuật toán, tham số, tên tập dữ liệu, số mẫu và chế độ đánh giá.
+- Phần 2 (`Classifier model`): in mô hình học được trên toàn bộ dữ liệu (như cấu trúc cây, bảng xác suất hoặc hệ số hồi quy).
+- Phần 3 (`Time taken`): thời gian huấn luyện và đánh giá mô hình.
+- Phần 4 (`Stratified cross-validation` hoặc chế độ kiểm thử đã chọn): tổng hợp số mẫu đúng, số mẫu sai, hệ số `Kappa` và các sai số trung bình.
+- Phần 5 (`Detailed Accuracy By Class`): bảng chỉ số `TP Rate`, `FP Rate`, `Precision`, `Recall`, `F1`, `MCC`, `ROC Area` cho từng lớp và dòng trung bình có trọng số (`Weighted Avg.`).
+- Phần 6 (`Confusion Matrix`): ma trận nhầm lẫn đối chiếu nhãn thật (theo hàng) với nhãn dự đoán (theo cột).
 
-Khi dùng kiểm chứng chéo để đánh giá phân lớp, đặt bộ lọc cần học tham số từ dữ liệu trong FilteredClassifier để fit riêng ở mỗi fold. Không chuẩn hóa, điền thiếu hoặc chọn đặc trưng trên toàn bộ dữ liệu rồi mới đánh giá CV.
+### Ví dụ đọc kết quả J48 trên tập Iris
 
-Khi đối mặt với một bài toán mới trong WEKA, người học có thể tuân theo quy trình 5 bước sau:
-
-**Quy trình 5 bước**
-
-- Bước 1. Mở dữ liệu trong tab Preprocess (Open file, chọn tệp ARFF hoặc CSV); quan sát số mẫu, số thuộc tính, kiểu dữ liệu
-- Bước 2. Khám phá và tiền xử lý: xem thống kê từng thuộc tính; nếu cần, áp dụng filter (chuẩn hóa, rời rạc hóa, xử lý giá trị thiếu)
-- Bước 3. Chọn tab theo bài toán: phân lớp > Classify; phân cụm > Cluster; luật kết hợp > Associate
-- Bước 4. Nhấn Choose chọn thuật toán phù hợp, kích vào dòng cấu hình để chỉnh tham số, đặt cách đánh giá (Cross-validation 10 folds là mặc định an toàn)
-- Bước 5. Nhấn Start và đọc kết quả trong output; nếu cần, nhấp chuột phải vào mục kết quả trong Result list để xem biểu đồ, lưu mô hình, hoặc so sánh với lần chạy trước
-
-**Vòng lặp cải thiện**
-
-Hiếm khi mô hình đầu tiên là tốt nhất. Sau bước 5, quay lại: thử thuật toán khác hoặc tinh chỉnh tham số (bước 4), thay đổi tiền xử lý (bước 2), chọn lại đặc trưng (tab Select attributes). Mỗi lần chạy tạo một mục kết quả mới trong Result list, cho phép so sánh các phương án.
-
-## Đọc kết quả output
-
-Classifier output có cấu trúc cố định; cần biết đọc từng phần để hiểu hiệu năng mô hình.
-
-### Các phần trong Classifier output
-
-**Cấu trúc chuẩn của output**
-
-- Phần 1 - Run information: các tham số đã dùng (thuật toán, tập dữ liệu, số mẫu, cách đánh giá)
-- Phần 2 - Classifier model (full training set): mô tả mô hình đã học (cấu trúc cây, hệ số hồi quy, trọng số mạng nơ-ron)
-- Phần 3 - Time taken: thời gian xây dựng và kiểm thử mô hình
-- Phần 4 - Stratified cross-validation summary: Correctly/Incorrectly Classified Instances, Kappa statistic, Mean absolute error, v.v
-- Phần 5 - Detailed Accuracy By Class: TP Rate, FP Rate, Precision, Recall, F1, MCC, ROC Area cho từng lớp và trung bình
-- Phần 6 - Confusion Matrix: ma trận nhầm lẫn N x N
-
-### Ví dụ đọc output J48 trên Iris
-
-**Cách đọc kết quả**
-
-```
+```text
 === Run information ===
 Scheme:       weka.classifiers.trees.J48 -C 0.25 -M 2
 Relation:     iris
@@ -240,134 +185,103 @@ Weighted Avg.     0.96  0.02  0.960  0.960   0.960  0.968
   0   2  48 |  c = Iris-virginica
 ```
 
-**Cách đọc**
+Khi đọc khối kết quả trên, người học kiểm tra lần lượt các điểm sau:
 
-- Kiểm tra Test mode để biết kết quả từ đâu (kiểm chứng chéo đáng tin hơn training set)
-- Đọc Accuracy chung: 96% là rất tốt
-- Đọc Detailed Accuracy By Class: Iris-setosa có Precision 1.000 nhưng TP Rate chỉ 0.980 nên vẫn còn một mẫu bị xếp sai; hai lớp kia nhầm lẫn nhiều hơn
-- Đọc Confusion Matrix để biết nhầm lẫn ở đâu: Versicolor và Virginica nhầm lẫn qua lại 5 mẫu (3 + 2), một mẫu Setosa bị xếp vào Versicolor
-- Đọc ROC Area để biết khả năng phân biệt của mô hình
-- Ghi nhớ hai quy ước của WEKA: cột TP Rate chính là Recall nên hai cột này luôn có cùng giá trị, và Recall ở dòng Weighted Avg. luôn bằng Accuracy chung
+- Xem dòng `Test mode` để biết các con số đến từ kiểm chứng chéo 10 phần chứ không phải từ tập huấn luyện.
+- Độ chính xác chung đạt `96%` (144 mẫu đúng, 6 mẫu sai). Ở bảng theo lớp, `Iris-setosa` có `Precision = 1.000` nhưng `Recall` bằng `0.980`, tức vẫn có 1 mẫu bị xếp nhầm sang lớp khác.
+- Ma trận nhầm lẫn chỉ ra đúng chỗ nhầm: 1 mẫu `Iris-setosa` bị gán sang `Iris-versicolor`, còn `Iris-versicolor` và `Iris-virginica` nhầm qua lại 5 mẫu (`3 + 2`).
+- Cần nhớ hai quy ước cố định của WEKA: cột `TP Rate` chính là `Recall`, và giá trị `Recall` ở dòng `Weighted Avg.` luôn bằng `Accuracy` chung.
 
-## Các tập dữ liệu có sẵn trong WEKA
+## Các tập dữ liệu đi kèm WEKA
 
-Thư mục data/ trong thư mục cài đặt WEKA chứa nhiều tập dữ liệu chuẩn, kinh điển trong cộng đồng máy học và được dùng nhiều trong giáo trình.
+Thư mục `data/` trong bộ cài WEKA có sẵn nhiều tập dữ liệu quen thuộc dùng trong giảng dạy máy học.
 
-*Bảng 2. Các tập dữ liệu thường dùng trong WEKA*
+*Bảng 2. Một số tập dữ liệu thường dùng trong WEKA*
 
-| Dataset | Mục đích | Mẫu | Đặc trưng | Lớp |
+| Tập dữ liệu | Bài toán | Số mẫu | Đặc trưng | Số lớp |
 |---|---|---|---|---|
-| iris.arff | Phân lớp hoa Iris | 150 | 4 | 3 |
-| weather.nominal.arff | Dự đoán có chơi tennis | 14 | 4 | 2 |
-| weather.numeric.arff | Như trên, dạng số | 14 | 4 | 2 |
-| supermarket.arff | Luật kết hợp siêu thị | 4,627 | 217 | - |
-| breast-cancer.arff | Tái phát ung thư vú | 286 | 9 | 2 |
-| diabetes.arff | Bệnh tiểu đường | 768 | 8 | 2 |
-| segment-test.arff | Phân lớp ảnh phân đoạn | 810 | 19 | 7 |
-| vote.arff | Bỏ phiếu Quốc hội Mỹ | 435 | 16 | 2 |
-| glass.arff | Phân loại kính | 214 | 9 | 7 |
-| soybean.arff | Chẩn đoán bệnh đậu nành | 683 | 35 | 19 |
+| `iris.arff` | Phân lớp hoa Iris | 150 | 4 | 3 |
+| `weather.nominal.arff` | Dự đoán chơi thể thao (rời rạc) | 14 | 4 | 2 |
+| `weather.numeric.arff` | Dự đoán chơi thể thao (có cột số) | 14 | 4 | 2 |
+| `supermarket.arff` | Luật kết hợp giỏ hàng siêu thị | 4,627 | 217 | – |
+| `breast-cancer.arff` | Dự đoán tái phát ung thư vú (Ljubljana) | 286 | 9 | 2 |
+| `diabetes.arff` | Chẩn đoán bệnh tiểu đường | 768 | 8 | 2 |
+| `segment-test.arff` | Phân lớp vùng ảnh phân đoạn | 810 | 19 | 7 |
+| `vote.arff` | Hồ sơ bỏ phiếu Quốc hội Hoa Kỳ | 435 | 16 | 2 |
+| `glass.arff` | Phân loại mẫu kính | 214 | 9 | 7 |
+| `soybean.arff` | Chẩn đoán bệnh cây đậu nành | 683 | 35 | 19 |
 
-**Vị trí thư mục data**
+Thư mục `data/` thường nằm tại `C:\Program Files\Weka-3-8\data\` trên Windows, `/Applications/weka-3-8/data/` trên macOS hoặc thư mục `data/` bên trong bản giải nén trên Linux.
 
-Vị trí thư mục data theo hệ điều hành - Windows: C:\Program Files\Weka-3-8\data\; macOS: /Applications/weka-3-8/data/; Linux: thư mục giải nén/data/.
+## Bộ lọc tiền xử lý (Filters)
 
-Nút “Open file” trong Explorer mặc định mở đến thư mục này (tên thư mục có thể thay đổi tùy theo phiên bản Weka cài đặt)
+Các bộ lọc trong WEKA chia thành hai nhánh là `unsupervised` (không dùng cột nhãn) và `supervised` (có dùng cột nhãn). Mỗi nhánh lại chia tiếp thành nhóm tác động lên cột (`attribute`) và nhóm tác động lên dòng mẫu (`instance`).
 
-## Bộ lọc (Filters)
+*Bảng 3. Các bộ lọc thường dùng trong WEKA*
 
-Bộ lọc là các phép tiền xử lý áp dụng trong tab Preprocess, chia hai loại: supervised (cần nhãn) và unsupervised (không cần nhãn).
-
-### Các filters thường dùng
-
-*Bảng 3. Các filters quan trọng trong WEKA*
-
-| Filter | Đường dẫn | Chức năng |
+| Tên bộ lọc | Đường dẫn | Chức năng |
 |---|---|---|
-| Normalize | unsupervised > attribute | Chuẩn hóa các thuộc tính số về [0, 1] |
-| Standardize | unsupervised > attribute | Chuẩn hóa zero-mean, unit-variance |
-| Discretize | unsupervised > attribute | Rời rạc hóa thuộc tính số |
-| ReplaceMissingValues | unsupervised > attribute | Điền giá trị thiếu (trung bình/mode) |
-| Remove | unsupervised > attribute | Loại bỏ các thuộc tính theo chỉ số |
-| NominalToBinary | unsupervised > attribute | Chuyển nominal thành binary |
-| SMOTE | supervised > instance | Cân bằng dữ liệu mất cân bằng (cần cài package SMOTE qua Tools > Package Manager) |
-| Resample | supervised > instance | Lấy mẫu lại với tỷ lệ tùy chỉnh |
-| AttributeSelection | supervised > attribute | Chọn thuộc tính quan trọng |
+| `Normalize` | `unsupervised > attribute` | Đưa các cột số về đoạn `[0, 1]` |
+| `Standardize` | `unsupervised > attribute` | Chuẩn hóa về trung bình `0`, độ lệch chuẩn `1` |
+| `Discretize` | `unsupervised > attribute` | Chia khoảng rời rạc cho các cột số |
+| `ReplaceMissingValues` | `unsupervised > attribute` | Điền giá trị thiếu bằng trung bình hoặc yếu vị |
+| `Remove` | `unsupervised > attribute` | Xóa các cột theo vị trí chỉ định |
+| `NominalToBinary` | `unsupervised > attribute` | Chuyển cột phân loại sang các cột nhị phân |
+| `SMOTE` | `supervised > instance` | Sinh mẫu cân bằng lớp thiểu số (cài qua `Package manager`) |
+| `Resample` | `supervised > instance` | Lấy mẫu lại theo tỷ lệ chỉ định |
+| `AttributeSelection` | `supervised > attribute` | Giữ lại các thuộc tính quan trọng |
 
 ![](hinh/weka-04.png)
 
-*Hình 4. Package Manager cài SMOTE*
+*Hình 4. Cửa sổ Package Manager khi cài gói SMOTE*
 
-### Cách áp dụng filter
+### Cách áp dụng và lưu ý
 
-**Các bước**
+Để dùng bộ lọc trong thẻ `Preprocess`, nhấn `Choose` trong khung `Filter`, tìm theo cây thư mục (ví dụ `filters > unsupervised > attribute > Normalize`), chỉnh tham số nếu cần rồi nhấn `Apply`.
 
-- Bước 1. Đọc tập dữ liệu trong tab Preprocess (Open file)
-- Bước 2. Trong khu vực Filter, nhấn Choose
-- Bước 3. Duyệt cây thư mục (filters > unsupervised > attribute > Normalize)
-- Bước 4. Kích vào dòng filter để chỉnh tham số (nếu cần)
-- Bước 5. Nhấn Apply - tập dữ liệu được biến đổi tại chỗ
-- Bước 6. Quan sát kết quả ở Selected attribute và Visualize
 ![](hinh/weka-05.png)
 
-*Hình 5. Hộp thoại chọn Filter*
+*Hình 5. Hộp thoại chọn bộ lọc trong WEKA*
 
-**Chú ý khi áp dụng filters**
+Khi thao tác với bộ lọc, cần lưu ý:
 
-- Thứ tự áp dụng các bộ lọc ảnh hưởng đến kết quả: áp dụng Normalize trước rồi Discretize cho kết quả khác với thứ tự ngược lại
-- Mỗi lần Apply tập dữ liệu bị thay đổi; nhấn Undo để khôi phục
-- FilteredClassifier trong tab Classify chỉ áp dụng filter trong quá trình huấn luyện/kiểm tra, tránh data leakage
-- Lưu tập dữ liệu đã xử lý bằng Save trước khi đóng để không phải làm lại
+- Thứ tự chạy các bộ lọc ảnh hưởng trực tiếp đến kết quả. Chẳng hạn, chạy `Normalize` trước rồi `Discretize` sẽ khác với làm ngược lại.
+- Mỗi lần nhấn `Apply` sẽ sửa trực tiếp bảng dữ liệu đang mở. Có thể nhấn `Undo` để quay lại bước trước hoặc nhấn `Save...` để lưu ra tệp mới.
+- Khi đánh giá mô hình phân lớp, hãy đặt bộ lọc bên trong `FilteredClassifier` ở thẻ `Classify` để tránh rò rỉ dữ liệu.
 
-## Tự động hóa qua Command Line
+## Chạy WEKA từ dòng lệnh
 
-WEKA còn chạy được từ dòng lệnh, hữu ích khi cần tự động hóa, chạy hàng loạt thí nghiệm, hoặc tích hợp vào script lớn hơn.
+Mọi thuật toán của WEKA đều gọi được từ cửa sổ dòng lệnh, thuận tiện khi cần chạy lặp lại nhiều thí nghiệm. Cú pháp chung như sau:
 
-### Cú pháp chung
-
-```
-java -cp weka.jar weka.classifiers.<thuat_toan> \
-    -t <file_dataset.arff> \
-    [cac tham so khac]
+```bash
+java -cp weka.jar weka.classifiers.<nhóm>.<ThuậtToán> \
+    -t <tệp_dữ_liệu.arff> \
+    [các_tham_số]
 ```
 
-### Ví dụ chạy J48 trên Iris
+Ví dụ sau chạy cây quyết định `J48` trên `data/iris.arff` với kiểm chứng chéo 10 phần (`-x 10`):
 
-```
+```bash
 java -cp weka.jar weka.classifiers.trees.J48 \
     -t data/iris.arff \
     -x 10
 ```
 
-**Giải thích tham số**
-
--cp weka.jar: chỉ định classpath, dùng weka.jar.
-
-weka.classifiers.trees.J48: tên đầy đủ của thuật toán.
-
--t data/iris.arff: tập dữ liệu huấn luyện (training). -x 10: dùng 10-fold cross-validation.
-
-Kết quả in ra terminal, giống output trong GUI nhưng không có biểu đồ.
-
-### Các tham số thông dụng
-
-*Bảng 4. Tham số command line phổ biến*
+*Bảng 4. Một số tham số dòng lệnh thông dụng*
 
 | Tham số | Ý nghĩa |
 |---|---|
-| -t <file> | File huấn luyện |
-| -T <file> | File kiểm tra riêng |
-| -x <K> | K-fold kiểm chứng chéo |
-| -c <N> | Cột nhãn (mặc định cột cuối) |
-| -d <file> | Lưu mô hình ra tệp |
-| -l <file> | Nạp mô hình từ tệp |
-| -p <N> | In dự đoán cho từng mẫu |
+| `-t <tệp>` | Tệp dữ liệu huấn luyện |
+| `-T <tệp>` | Tệp dữ liệu kiểm tra riêng |
+| `-x <K>` | Kiểm chứng chéo `K` phần |
+| `-c <N>` | Chỉ số cột nhãn (mặc định là cột cuối) |
+| `-d <tệp>` | Lưu mô hình đã học ra tệp |
+| `-l <tệp>` | Nạp mô hình có sẵn từ tệp |
+| `-p <N>` | In dự đoán cho từng mẫu |
 
-**Chạy hàng loạt bằng script**
+Khi muốn chạy nhiều thuật toán liên tiếp trên cùng một tệp dữ liệu, có thể viết kịch bản shell ngắn:
 
-Có thể viết script bash để chạy nhiều thuật toán trên cùng tập dữ liệu:
-
-```
+```bash
 #!/bin/bash
 for algo in trees.J48 lazy.IBk bayes.NaiveBayes trees.RandomForest; do
     echo "--- $algo ---"
@@ -378,69 +292,45 @@ done
 
 ## Lỗi thường gặp và cách khắc phục
 
-**Lỗi 1: OutOfMemoryError**
+### Lỗi 1: OutOfMemoryError
 
-Hiện tượng: WEKA báo “OutOfMemoryError: Java heap space” khi mở tập dữ liệu lớn hoặc chạy thuật toán phức tạp. Cách khắc phục: tăng bộ nhớ cấp cho WEKA.
+WEKA báo `OutOfMemoryError: Java heap space` khi mở tệp lớn hoặc chạy mô hình nặng. Trên Windows, mở tệp `RunWeka.ini` trong thư mục cài đặt và tăng dòng `maxheap=2048m` lên `4096m` hoặc `8192m`. Trên macOS và Linux, khởi động từ dòng lệnh kèm cờ cấp bộ nhớ `java -Xmx4096m -jar weka.jar`.
 
-Trên Windows, sửa tệp RunWeka.ini trong thư mục cài đặt: maxheap=2048m → 4096m hoặc 8192m.
+### Lỗi 2: Không chọn được thuật toán
 
-Trên Mac/Linux, chạy từ dòng lệnh với tham số -Xmx:
+Tên thuật toán bị mờ hoặc báo `Cannot handle numeric attributes` khi kiểu cột không phù hợp (chẳng hạn `Apriori` chỉ nhận cột phân loại). Cần rời rạc hóa cột số bằng bộ lọc `Discretize` hoặc `NumericToNominal` trước khi chạy.
 
-```
-java -Xmx4096m -jar weka.jar
-```
+### Lỗi 3: Thuật toán dừng vì có giá trị thiếu
 
-**Lỗi 2: không chạy được thuật toán**
+Một số mô hình không tự xử lý được dấu `?`. Hãy áp dụng bộ lọc `ReplaceMissingValues` (đặt trong `FilteredClassifier` khi đánh giá phân lớp) trước khi huấn luyện.
 
-- Hiện tượng: “Cannot handle numeric attributes” hoặc tương tự
-Nguyên nhân: thuật toán không phù hợp với kiểu dữ liệu. Ví dụ Apriori chỉ hỗ trợ thuộc tính định danh (nominal)
+### Lỗi 4: Chạy lại ra số khác nhau
 
-- Cách khắc phục: áp dụng filter Discretize hoặc NumericToNominal trước
+Các thuật toán có bước ngẫu nhiên như `RandomForest`, `MultilayerPerceptron` hoặc `SMOTE` sẽ đổi kết quả nếu đổi hạt giống. Hãy giữ cố định tham số `seed` (ví dụ `1` hoặc `42`) trong cấu hình thuật toán.
 
-**Lỗi 3: không xử lý được giá trị thiếu**
+### Lỗi 5: Mở tệp CSV bị lỗi cột hoặc lỗi phông chữ
 
-Hiện tượng: thuật toán không chạy được vì có giá trị thiếu. Cách khắc phục: áp dụng filter ReplaceMissingValues trước khi chạy thuật toán.
+Cần lưu tệp CSV ở bảng mã UTF-8 không có BOM, dùng dấu phẩy làm dấu tách cột, bỏ ký tự lạ trong tên cột và đổi các ô trống thành dấu `?`.
 
-**Lỗi 4: kết quả không tái lập**
+### Lỗi 6: Tệp lưu mô hình quá nặng
 
-Hiện tượng: chạy 2 lần cùng cấu hình cho ra kết quả khác nhau, do thuật toán có thành phần ngẫu nhiên (Random Forest, MultilayerPerceptron, SMOTE). Cách khắc phục: trong cấu hình thuật toán, đặt tham số seed một giá trị cố định (ví dụ 42).
+Lưu `RandomForest` với hàng trăm cây trên tập dữ liệu lớn sẽ sinh ra tệp dung lượng cao. Có thể giảm số cây hoặc dùng mô hình gọn hơn như `J48` hay `Logistic`.
 
-**Lỗi 5: CSV không đọc được**
+### Lỗi 7: Cửa sổ WEKA không phản hồi sau khi nhấn Start
 
-Hiện tượng: tệp CSV không mở được hoặc đọc sai cột. Cách khắc phục: kiểm tra encoding (nên dùng UTF-8); kiểm tra dấu phân cách (mặc định dấu phẩy, nếu là tab hoặc chấm phẩy phải đổi); loại bỏ ký tự đặc biệt trong tên cột; lưu CSV bằng Notepad++ hoặc VS Code thay vì Excel để tránh BOM.
+Khi chạy mô hình nhiều vòng lặp như `MultilayerPerceptron`, hãy mở *Task Manager* (Windows) hoặc *Activity Monitor* (macOS) để xem tiến trình Java còn dùng CPU hay không. Nếu CPU vẫn hoạt động thì chỉ cần chờ chạy xong. Nếu CPU đứng ở `0%` trong thời gian dài thì chương trình đã treo, cần tắt WEKA và mở lại.
 
-**Lỗi 6: tệp lưu mô hình quá lớn**
+## Tài nguyên đọc thêm và bài tập làm quen
 
-Hiện tượng: lưu Random Forest với 500 cây ra tệp rất lớn; kích thước tệp tăng theo số cây và theo kích thước tập dữ liệu huấn luyện. Cách khắc phục: giảm số cây hoặc dùng thuật toán nhẹ hơn (J48, Logistic).
+### Tài liệu tham khảo thêm
 
-**Lỗi 7: WEKA bị treo (hang) khi chạy**
+- Tài liệu chính thức: WEKA Wiki (https://waikato.github.io/weka-wiki/) và kho hướng dẫn sử dụng theo phiên bản (https://sourceforge.net/projects/weka/files/documentation/).
+- Khóa học trực tuyến miễn phí: *Data Mining with Weka* của GS. Ian Witten tại Đại học Waikato (https://www.futurelearn.com/courses/data-mining-with-weka).
+- Sách giáo khoa đi kèm WEKA: Witten, I. H., Frank, E., Hall, M. A., & Pal, C. J. (2016), *Data Mining: Practical Machine Learning Tools and Techniques* (4th ed.), Morgan Kaufmann.
+- Diễn đàn trao đổi: *WEKA Mailing List* (https://list.waikato.ac.nz/mailman/listinfo/wekalist) và thẻ `weka` trên *Stack Overflow*.
 
-Hiện tượng: nhấn Start nhưng WEKA không phản hồi. Nếu thuật toán vẫn đang chạy (ví dụ MultilayerPerceptron với nhiều epoch) thì đây là hiện tượng bình thường: mở Task Manager trên Windows hoặc Activity Monitor trên macOS để xem tiến trình có dùng CPU hay không. Nếu tiến trình không dùng CPU trong thời gian dài, nhiều khả năng đã xảy ra deadlock; hãy đóng WEKA rồi mở lại.
+### Bài tập tự luyện
 
-## Tài nguyên học sâu hơn
-
-**Tài liệu chính thức**
-
-- WEKA Wiki: https://waikato.github.io/weka-wiki/ - tài liệu đầy đủ về mọi chức năng.
-- WEKA Manual: https://sourceforge.net/projects/weka/files/documentation/
-
-**Khóa học online miễn phí**
-
-“Data Mining with Weka” - Ian Witten (University of Waikato). Khóa MOOC miễn phí trên FutureLearn, do chính tác giả WEKA giảng dạy.
-
-Link: https://www.futurelearn.com/courses/data-mining-with-weka
-
-**Sách kinh điển**
-
-Witten, I. H., Frank, E., Hall, M. A., & Pal, C. J. (2016). Data Mining: Practical Machine Learning Tools and Techniques (4th ed.). Morgan Kaufmann. Sách giáo khoa đi kèm WEKA, do chính nhóm phát triển viết.
-
-**Cộng đồng và hỗ trợ**
-
-- WEKA Mailing List: https://list.waikato.ac.nz/mailman/listinfo/wekalist
-- Stack Overflow: tag “weka”. Research Gate: nhiều nghiên cứu so sánh WEKA với các công cụ khác.
-
-**Bài tập thực hành**
-
-- Bài 1: Khám phá tập dữ liệu Glass Mở glass.arff trong WEKA, áp dụng quy trình 5 bước (mục Quy trình thực hành tổng quát): Quan sát số mẫu, số thuộc tính, các lớp. Chạy J48 với 10-fold CV. Ghi lại Accuracy. Chạy thêm Naive Bayes, KNN, Random Forest. So sánh. Tạo bảng so sánh 4 thuật toán
-- Bài 2: So sánh trước và sau chuẩn hóa Trên tập dữ liệu Diabetes: Chạy KNN (k=5) trên dữ liệu gốc, ghi Accuracy. Áp dụng filter Normalize, chạy lại KNN, ghi Accuracy. Áp dụng filter Standardize, chạy lại, ghi Accuracy. Nhận xét về tác động của chuẩn hóa đến KNN
-- Bài 3: Tự chuyển dữ liệu CSV sang ARFF Tải một tập dữ liệu CSV bất kỳ từ UCI Repository, chuyển sang ARFF, mở trong WEKA. Mô tả các bước đã làm và vấn đề gặp phải nếu có
+- Bài 1. Khám phá tập `glass.arff`: mở tệp trong WEKA Explorer, ghi lại số mẫu, số thuộc tính và số lớp. Lần lượt chạy `J48`, `NaiveBayes`, `IBk` và `RandomForest` với kiểm chứng chéo 10 phần, sau đó lập bảng so sánh `Accuracy` và `Kappa` của bốn mô hình.
+- Bài 2. So sánh trước và sau chuẩn hóa với KNN: mở tệp `diabetes.arff`, chạy `IBk` (`KNN = 5`) trên dữ liệu gốc với kiểm chứng chéo 10 phần và ghi lại `Accuracy`. Sau đó dùng `FilteredClassifier` kết hợp `IBk` lần lượt với bộ lọc `Normalize` và `Standardize`, so sánh kết quả ba lần chạy và giải thích ảnh hưởng của bước chuẩn hóa đến khoảng cách.
+- Bài 3. Tự chuyển tệp CSV sang ARFF: tải một tập dữ liệu dạng CSV từ kho UCI Repository, kiểm tra dòng tiêu đề và giá trị thiếu, chuyển sang tệp `.arff` rồi mở trong WEKA. Ghi lại các bước đã làm và cách xử lý lỗi phát sinh nếu có.

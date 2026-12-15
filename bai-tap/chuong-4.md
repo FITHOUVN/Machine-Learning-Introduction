@@ -1,30 +1,27 @@
-# Chương 4 — Phân lớp dữ liệu
+# Chương 4: Phân lớp dữ liệu
 
-> Tệp này thuộc **Sách bài tập** của học phần. Nội dung dưới đây được chuyển
-> nguyên văn từ phần luyện tập cuối Chương 4 của giáo trình, khi phần đó được
-> rút gọn để sách in còn đúng ba phần: câu hỏi ôn tập lý thuyết, một bài thực
-> hành, và một chặng của dự án. Mọi câu dẫn "Mục x.y" đều trỏ về giáo trình.
+> Tệp này thuộc Sách bài tập của học phần *Nhập môn Khai phá dữ liệu và Máy học*. Các dẫn chiếu dạng "Mục x.y" đều trỏ về mục tương ứng trong giáo trình.
 
-## B. Bài tập tính tay
+## B. Bài tập tự luận và tính toán thủ công
 
-Làm bằng giấy và bút. Trình bày từng bước tính toán. Có thể dùng máy tính
-cầm tay hoặc Python để kiểm lại kết quả, nhưng phần trình bày phải cho thấy
-cách tính.
+Trình bày rõ từng bước lập luận và tính toán. Người học có thể dùng máy tính cầm tay hoặc Python để kiểm tra lại đáp số cuối.
 
-**Bài B.1. Tính entropy và information gain**
+**Bài B.1. Tính entropy và độ lợi thông tin (Information Gain)**
 
-Cho một tập dữ liệu 14 ngày với đặc trưng “thời tiết” (Nắng/Mưa/Râm) và nhãn “chơi tennis” (Có/Không). Phân bố như sau: 9 ngày Có, 5 ngày Không
+Cho tập dữ liệu 14 ngày ở Bảng B.1 với cột nhãn `Chơi tennis` gồm `9` ngày `Có` và `5` ngày `Không`. Khi chia theo thuộc tính `Thời tiết`, số lượng mẫu ở ba nhánh như sau:
 
-- Trong các ngày Nắng (5 ngày): 2 Có, 3 Không
-- Trong các ngày Mưa (5 ngày): 3 Có, 2 Không
-- Trong các ngày Râm (4 ngày): 4 Có, 0 Không - cả bốn ngày đều Có
-- (a) Tính entropy của tập gốc
-- (b) Tính entropy của mỗi nhóm con sau khi chia theo thời tiết
-- (c) Tính information gain của đặc trưng “thời tiết”
-- (d) Nếu có thêm đặc trưng “gió” (mạnh/yếu) với gain = 0.048, đặc trưng nào sẽ được chọn để chia trước? Vì sao?
-Bảng B.1 dưới đây là dữ liệu đầy đủ của 14 ngày. Bài B.1 chỉ cần cột “thời tiết” và cột nhãn; Bài B.2 cần cả bốn đặc trưng để chạy tiếp các bước đệ quy của ID3.
+- Nhánh `Nắng` (`5` ngày): `2` ngày `Có`, `3` ngày `Không`.
+- Nhánh `Mưa` (`5` ngày): `3` ngày `Có`, `2` ngày `Không`.
+- Nhánh `Râm` (`4` ngày): `4` ngày `Có`, `0` ngày `Không` (nhánh thuần nhất).
 
-*Bảng B.1. Dữ liệu 14 ngày dùng cho Bài B.1 và Bài B.2*
+Thực hiện các yêu cầu sau:
+
+- (a) Tính entropy của tập gốc gồm 14 ngày.
+- (b) Tính entropy của từng nhóm con sau khi chia theo `Thời tiết`.
+- (c) Tính độ lợi thông tin (*Information Gain*) của thuộc tính `Thời tiết`.
+- (d) Biết thuộc tính `Gió` (`Mạnh` / `Yếu`) có độ lợi thông tin bằng `0.048`, thuộc tính nào giữa `Thời tiết` và `Gió` sẽ được chọn chia trước? Vì sao?
+
+*Bảng B.1. Dữ liệu thời tiết 14 ngày dùng cho Bài B.1 và Bài B.2*
 
 | Ngày | Thời tiết | Nhiệt độ | Độ ẩm | Gió | Chơi tennis |
 |---|---|---|---|---|---|
@@ -43,116 +40,93 @@ Bảng B.1 dưới đây là dữ liệu đầy đủ của 14 ngày. Bài B.1 c
 | N13 | Râm | Nóng | Vừa | Yếu | Có |
 | N14 | Mưa | Dịu | Cao | Mạnh | Không |
 
-Một chi tiết đáng chú ý khi làm Bài B.2: cả bốn ngày Râm đều “Có”. Nhánh đó là nút thuần nên thuật toán dừng ngay, không chia tiếp - đúng điều kiện dừng ở Bước 7 của thuật toán ID3 (Mục 4.2.3 của giáo trình). Hai nhánh Nắng và Mưa thì còn lẫn cả hai nhãn nên phải lặp lại quy trình trên từng nhánh với ba đặc trưng còn lại.
+**Bài B.2. Xây dựng cây quyết định bằng thuật toán ID3**
 
-**Bài B.2. Áp dụng ID3 xây cây quyết định**
+Dùng cả bốn đặc trưng rời rạc (`Thời tiết`, `Nhiệt độ`, `Độ ẩm`, `Gió`) trong Bảng B.1 để xây dựng cây quyết định:
 
-Tiếp tục tập dữ liệu 14 ngày ở Bài B.1. Giả sử 4 đặc trưng có sẵn là “thời tiết”, “gió”, “nhiệt độ”, “độ ẩm”, mỗi đặc trưng nhận giá trị rời rạc.
+- (a) Thực hiện thuật toán ID3 (Mục 4.2.3) cho đến khi cây dừng. Lưu ý cả 4 ngày ở nhánh `Râm` đều nhận nhãn `Có` nên nhánh này trở thành nút lá ngay, chỉ cần chia tiếp hai nhánh `Nắng` và `Mưa` với ba đặc trưng còn lại.
+- (b) Phác họa sơ đồ cây quyết định hoàn chỉnh.
+- (c) Viết các luật phân lớp dạng `NẾU ... THÌ ...` ứng với từng đường đi từ gốc đến lá.
+- (d) Cây thu được có bao nhiêu tầng? Kết quả của cây này có dễ giải thích cho người không chuyên về máy học không?
 
-- (a) Áp dụng đầy đủ 7 bước của ID3 để xây cây quyết định. Trình bày từng bước với nội dung: đầu vào, hành động, đầu ra, ý nghĩa
-- (b) Vẽ cây hoàn chỉnh sau khi thuật toán dừng
-- (c) Diễn giải các luật khai phá được từ cây (mỗi đường đi từ gốc đến lá là một luật)
-- (d) Đánh giá tính diễn giải của cây: có bao nhiêu cấp? Một bác sĩ thể thao có dễ giải thích cây này cho bệnh nhân không?
+**Bài B.3. Naive Bayes và làm trơn Laplace**
 
-**Bài B.3. Naive Bayes với Laplace smoothing**
+Cho tập dữ liệu 8 sinh viên với hai đặc trưng (`đi học` đầy đủ: `Có`/`Không`; làm `bài tập`: `Có`/`Không`) và nhãn kết quả (`đạt` môn: `Có`/`Không`):
 
-Cho tập dữ liệu 8 sinh viên với 2 đặc trưng (đi học đầy đủ: Có/Không, làm bài tập: Có/Không) và nhãn (đạt môn: Có/Không):
+- `SV1`: `đi học = Có`, `bài tập = Có` → `đạt = Có`
+- `SV2`: `đi học = Có`, `bài tập = Có` → `đạt = Có`
+- `SV3`: `đi học = Có`, `bài tập = Không` → `đạt = Có`
+- `SV4`: `đi học = Không`, `bài tập = Có` → `đạt = Có`
+- `SV5`: `đi học = Có`, `bài tập = Không` → `đạt = Không`
+- `SV6`: `đi học = Không`, `bài tập = Không` → `đạt = Không`
+- `SV7`: `đi học = Không`, `bài tập = Không` → `đạt = Không`
+- `SV8`: `đi học = Không`, `bài tập = Không` → `đạt = Không`
 
-SV1: đi học=Có, bài tập=Có → đạt=Có
+Thực hiện các yêu cầu sau:
 
-SV2: đi học=Có, bài tập=Có → đạt=Có
+- (a) Tính xác suất tiên nghiệm $P(\text{đạt} = \text{Có})$ và $P(\text{đạt} = \text{Không})$.
+- (b) Tính các xác suất có điều kiện $P(\text{đi học} \mid \text{đạt})$ và $P(\text{bài tập} \mid \text{đạt})$ cho cả hai lớp.
+- (c) Phân lớp một sinh viên mới có `đi học = Có`, `bài tập = Không`. Trình bày rõ phép tính và kết luận lớp dự đoán.
+- (d) Trong tập dữ liệu này có xác suất điều kiện nào bằng `0` không? Hãy áp dụng làm trơn Laplace (với số mức giá trị $k = 2$) để tính lại câu (c).
 
-SV3: đi học=Có, bài tập=Không → đạt=Có
+**Bài B.4. Phân lớp KNN và vai trò của chuẩn hóa**
 
-SV4: đi học=Không, bài tập=Có → đạt=Có
+Cho hồ sơ 6 khách hàng của một ngân hàng với hai đặc trưng (`tuổi` tính theo năm, `dư nợ` thẻ tín dụng tính theo nghìn đồng) và nhãn `rủi ro` (`Cao` hoặc `Thấp`):
 
-SV5: đi học=Có, bài tập=Không → đạt=Không
+- `KH1`: `tuổi = 58`, `dư nợ = 29,500` → `rủi ro = Thấp`
+- `KH2`: `tuổi = 50`, `dư nợ = 31,000` → `rủi ro = Thấp`
+- `KH3`: `tuổi = 20`, `dư nợ = 32,500` → `rủi ro = Thấp`
+- `KH4`: `tuổi = 29`, `dư nợ = 45,000` → `rủi ro = Cao`
+- `KH5`: `tuổi = 31`, `dư nợ = 50,000` → `rủi ro = Cao`
+- `KH6`: `tuổi = 36`, `dư nợ = 150,000` → `rủi ro = Cao`
 
-SV6: đi học=Không, bài tập=Không → đạt=Không
+Xét khách hàng mới `X` có `tuổi = 30` và `dư nợ = 30,000`:
 
-SV7: đi học=Không, bài tập=Không → đạt=Không
+- (a) Trên dữ liệu chưa chuẩn hóa, tính khoảng cách Euclidean từ `X` đến từng khách hàng đã có. Ở mỗi cặp, tính tỷ lệ đóng góp (theo phần trăm) của cột `tuổi` trong bình phương khoảng cách.
+- (b) Với `k = 3`, ba láng giềng gần `X` nhất là ai và `X` được gán nhãn nào? Việc không chuẩn hóa gây ra vấn đề gì?
+- (c) Chuẩn hóa Min-Max về đoạn `[0, 1]` dựa trên giá trị nhỏ nhất và lớn nhất của 6 khách hàng đã có, rồi áp dụng cùng phép biến đổi đó cho `X`. Tính lại 6 khoảng cách và phân lớp `X` với `k = 3`.
+- (d) So sánh câu (b) và câu (c): ba láng giềng gần nhất và nhãn dự đoán có thay đổi không? Vì sao chỉ cần nhìn biên độ hai cột là biết trước đặc trưng nào lấn át khoảng cách?
 
-SV8: đi học=Không, bài tập=Không → đạt=Không
+*Gợi ý:* Biên độ cột `tuổi` là `38` năm, còn biên độ cột `dư nợ` là `120,500` nghìn đồng (gấp khoảng `3,171` lần). Cả danh sách ba láng giềng gần nhất lẫn nhãn dự đoán của `X` đều thay đổi sau khi chuẩn hóa. Có thể kiểm tra lại đáp số bằng `MinMaxScaler` và `KNeighborsClassifier` của `scikit-learn`.
 
-- (a) Tính P(đạt = Có) và P(đạt = Không).
+**Bài B.5. Hai cách biểu quyết trong Random Forest**
 
-- (b) Tính P(đi học=Có | đạt=Có), P(đi học=Có | đạt=Không), tương tự cho bài tập
-- (c) Phân lớp sinh viên mới có đi học=Có, bài tập=Không. Trình bày Bước 3 đầy đủ và cho biết lớp dự đoán
-- (d) Có xác suất nào bằng 0 trong tập dữ liệu này không? Áp dụng Laplace smoothing (k=2) và tính lại Bước 3
+Một mô hình Random Forest gồm 5 cây quyết định đang phân lớp nhị phân (`Lớp A` và `Lớp B`) cho một mẫu mới. Kết quả của từng cây như sau:
 
-**Bài B.4. Áp dụng KNN tính thủ công**
+- Cây 1: `Lớp A` (xác suất `0.80`)
+- Cây 2: `Lớp B` (xác suất `0.60`)
+- Cây 3: `Lớp A` (xác suất `0.70`)
+- Cây 4: `Lớp A` (xác suất `0.55`)
+- Cây 5: `Lớp B` (xác suất `0.90`)
 
-Cho tập dữ liệu 6 khách hàng của một ngân hàng với hai đặc trưng (tuổi tính bằng năm, dư nợ thẻ tín dụng tính bằng nghìn đồng) và nhãn rủi ro tín dụng (Cao hoặc Thấp):
+Quy ước: con số đi kèm mỗi cây là xác suất của chính lớp mà cây đó dự đoán. Vì bài toán chỉ có hai lớp nên xác suất của lớp còn lại bằng `1` trừ đi giá trị đó (ví dụ ở Cây 2 thì $P(\text{Lớp A}) = 0.40$).
 
-KH1: tuổi=58, dư nợ=29,500 → rủi ro=Thấp
+- (a) Theo biểu quyết đa số đơn thuần, mẫu mới thuộc lớp nào?
+- (b) Theo biểu quyết trung bình xác suất của cả 5 cây, mẫu mới thuộc lớp nào?
+- (c) Hai cách biểu quyết có cho cùng kết quả trên ví dụ này không? Giải thích nguyên nhân.
+- (d) Nếu tăng số cây từ 5 lên 100 cây, dự đoán của rừng có ổn định hơn không? Vì sao?
 
-KH2: tuổi=50, dư nợ=31,000 → rủi ro=Thấp
+## C. Bài thực hành trên máy
 
-KH3: tuổi=20, dư nợ=32,500 → rủi ro=Thấp
+Hai bài dưới đây đánh số nối tiếp Thực hành 4.1 và 4.2 đã in trong giáo trình (mã đối chiếu của phần Luyện tập cuối Chương 4 đặt tại [`ma/thuc-hanh-chuong-4.py`](ma/thuc-hanh-chuong-4.py)).
 
-KH4: tuổi=29, dư nợ=45,000 → rủi ro=Cao
+**Thực hành 4.3. Random Forest và mức độ quan trọng của đặc trưng**
 
-KH5: tuổi=31, dư nợ=50,000 → rủi ro=Cao
+Sử dụng tập dữ liệu *Breast Cancer Wisconsin* (`sklearn.datasets.load_breast_cancer`, gồm `569` mẫu, `30` đặc trưng số và `2` lớp lành tính / ác tính):
 
-KH6: tuổi=36, dư nợ=150,000 → rủi ro=Cao
+- (a) Nạp dữ liệu và chia `70%` tập huấn luyện, `30%` tập kiểm tra với `stratify=y` và `random_state=42`.
+- (b) Huấn luyện `RandomForestClassifier(n_estimators=100, random_state=42)` trên tập huấn luyện, sau đó in `Accuracy` và ma trận nhầm lẫn trên tập kiểm tra.
+- (c) In và vẽ biểu đồ 5 đặc trưng đứng đầu theo `feature_importances_`. Nhận xét mối liên hệ giữa các đặc trưng này (như kích thước, chu vi, độ lõm tế bào) với bài toán chẩn đoán khối u.
+- (d) Thử thay đổi tham số `max_features` qua các mức `1`, `5`, `'sqrt'` và `30`. So sánh `Accuracy` và giải thích vai trò của việc chọn ngẫu nhiên tập con đặc trưng tại mỗi nút chia.
 
-(a) Cho khách hàng mới X có tuổi 30 và dư nợ 30,000. Tính khoảng cách Euclidean từ X đến từng khách hàng đã có, trên dữ liệu chưa chuẩn hóa. Với mỗi khách hàng, cho biết đặc trưng tuổi góp bao nhiêu phần trăm vào bình phương khoảng cách.
+**Thực hành 4.4. Ảnh hưởng của tham số `k` trong KNN**
 
-(b) Với k = 3, phân lớp X. Ba láng giềng gần nhất là những khách hàng nào? Việc không chuẩn hóa dữ liệu gây ra vấn đề gì?
+Sử dụng tập dữ liệu *Wine* (`sklearn.datasets.load_wine`, gồm `178` mẫu, `13` đặc trưng số và `3` lớp):
 
-(c) Chuẩn hóa Min-Max về [0, 1] cho cả hai đặc trưng, lấy giá trị nhỏ nhất và lớn nhất trên sáu khách hàng đã có rồi áp dụng cùng phép biến đổi đó cho X. Tính lại sáu khoảng cách và phân lớp X với k = 3.
+- (a) Nạp dữ liệu và chia `70%` tập huấn luyện, `30%` tập kiểm tra với `stratify=y`, `random_state=42`. Giữ riêng tập kiểm tra. Đặt `StandardScaler` và `KNeighborsClassifier` vào một `Pipeline` để bộ chuẩn hóa chỉ học tham số trên phần huấn luyện của từng vòng.
+- (b) Trên tập huấn luyện, dùng `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` thử lần lượt `k` trong dãy `1, 3, 5, 7, 9, 15, 25, 50`. Ghi lại `Accuracy` trung bình và độ lệch chuẩn qua 5 phần kiểm định.
+- (c) Vẽ đồ thị `Accuracy` kiểm chứng chéo theo `k` kèm độ lệch chuẩn.
+- (d) Chọn `k` tốt nhất theo điểm kiểm chứng chéo, khớp lại `Pipeline` trên toàn bộ tập huấn luyện và đánh giá một lần trên tập kiểm tra. Không dùng tập kiểm tra để chọn `k`.
+- (e) Nhận xét hiện tượng xảy ra khi `k` quá nhỏ và khi `k` quá lớn, liên hệ với nội dung ở Mục 4.2.1 của giáo trình.
 
-- (d) So sánh kết quả ở (b) và (c): ba láng giềng gần nhất có đổi không, nhãn dự đoán có đổi không? Đặc trưng nào lấn át khoảng cách trước khi chuẩn hóa, và vì sao chỉ cần xem biên độ của hai cột là đã dự đoán được điều đó?
-- Gợi ý: biên độ của tuổi là 38 năm còn biên độ của dư nợ là 120,500 nghìn đồng, chênh nhau khoảng 3,171 lần. Ba láng giềng gần nhất và nhãn dự đoán của X trước khi chuẩn hóa đều khác với sau khi chuẩn hóa; nếu hai lần tính cho cùng một kết quả thì phép tính đã sai ở đâu đó. Có thể đối chiếu bằng KNeighborsClassifier và MinMaxScaler của scikit-learn.
-
-**Bài B.5. Random Forest biểu quyết**
-
-Một Random Forest có 5 cây quyết định, đang phân lớp một mẫu mới. Kết quả dự đoán từng cây:
-
-- Cây 1: Lớp A (xác suất 0.8)
-- Cây 2: Lớp B (xác suất 0.6)
-- Cây 3: Lớp A (xác suất 0.7)
-- Cây 4: Lớp A (xác suất 0.55)
-- Cây 5: Lớp B (xác suất 0.9)
-- Quy ước: xác suất ghi kèm mỗi cây là xác suất của chính lớp mà cây đó dự đoán; vì bài toán chỉ có hai lớp, xác suất của lớp còn lại bằng 1 trừ giá trị đó. Ví dụ Cây 2 dự đoán Lớp B với xác suất 0.6 nghĩa là P(Lớp A) = 0.4.
-- (a) Theo biểu quyết đa số đơn thuần, mẫu được phân vào lớp nào?
-- (b) Theo biểu quyết trung bình xác suất (lấy trung bình các xác suất Lớp A và Lớp B), mẫu được phân vào lớp nào?
-- (c) Hai cách biểu quyết có cho cùng kết quả không trong ví dụ này? Phân tích sự khác biệt
-- (d) Nếu Random Forest có 100 cây thay vì 5 cây, dự đoán có ổn định hơn không? Vì sao?
-
-## C. Bài tập trên máy
-
-Bài thực hành trên máy của chương đánh số nối tiếp dãy "Thực hành x.y" của giáo trình, tính cả các bài đã in trong sách.
-
-Nộp cho mọi bài trong mục C: một tệp Jupyter Notebook chạy lại được từ đầu đến cuối, ghi rõ phiên bản Python và các thư viện đã dùng; các hình đã xuất thành tệp ảnh; và một ghi chú 300 đến 500 từ nêu kết quả chính kèm nhận xét. Mỗi bài trình bày thành một phần riêng, đánh số câu trả lời theo đúng các mục (a), (b), (c) của đề. Kèm bảng chỉ số của từng thuật toán và ma trận nhầm lẫn, dùng cùng một cách chia dữ liệu cho mọi thuật toán.
-
-**Thực hành 4.3. Random Forest và tầm quan trọng đặc trưng**
-
-Mục tiêu: dùng Random Forest để hiểu đặc trưng nào quan trọng nhất trong một bài toán
-
-Tập dữ liệu: Breast Cancer Wisconsin (load_breast_cancer trong scikit-learn) với 30 đặc trưng và 2 lớp (lành tính/ác tính)
-
-Yêu cầu thực hiện:
-
-1. Tải tập dữ liệu và chia 70-30
-
-- 2. Huấn luyện RandomForestClassifier(n_estimators=100, random_state=42)
-- 3. In Accuracy trên tập kiểm tra
-- 4. In top 5 đặc trưng quan trọng nhất theo feature_importances_
-- 5. Diễn giải kết quả: các đặc trưng top 5 có liên quan đến đặc tính sinh học của ung thư vú không?
-- 6. Thử các giá trị max_features khác nhau (1, 5, 'sqrt', 30) và so sánh Accuracy. Lý giải kết quả
-
-**Thực hành 4.4. Ảnh hưởng của k trong KNN**
-
-Mục tiêu: quan sát ảnh hưởng của siêu tham số k trong KNN
-
-Tập dữ liệu: Wine (load_wine trong scikit-learn) với 13 đặc trưng và 3 lớp
-
-Yêu cầu thực hiện:
-
-1. Tải dữ liệu và chia 70% tập huấn luyện, 30% tập kiểm tra với stratify=y, random_state=42. Giữ riêng tập kiểm tra; đặt StandardScaler và KNN trong Pipeline để bộ chuẩn hóa chỉ học từ train của từng fold.
-
-- 2. Trên tập huấn luyện, dùng StratifiedKFold 5 folds (shuffle=True, random_state=42) để thử k = 1, 3, 5, 7, 9, 15, 25, 50. Ghi Accuracy trung bình và độ lệch chuẩn trên các fold validation.
-- 3. Vẽ Accuracy kiểm chứng chéo theo k, kèm độ lệch chuẩn.
-- 4. Chọn k theo kết quả kiểm chứng chéo, fit lại Pipeline trên toàn bộ tập huấn luyện và đánh giá một lần trên tập kiểm tra. Không chọn k bằng Accuracy của tập kiểm tra.
-- 5. Phân tích: k nhỏ quá cho hiệu năng thế nào? k lớn quá thì sao? Có gì liên hệ với trường hợp đúng/sai khi chọn k đã trình bày ở Mục 4.2.1 của giáo trình?
+Sản phẩm nộp cho Mục C gồm một tệp Jupyter Notebook chạy lại được từ đầu đến cuối, có ghi rõ phiên bản Python và các thư viện. Mỗi bài trình bày thành phần riêng theo đúng mục `(a), (b), ...` kèm hình vẽ và ghi chú nhận xét dài `300` đến `500` từ.

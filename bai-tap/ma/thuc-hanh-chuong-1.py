@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Chuong 1, muc B. Thuc hanh -- doc va mo ta du lieu cua du an.
 
-Sinh lai dung cac con so trong bang tu so khop in trong giao trinh.
+Tai lap cac gia tri chuan trong bang ket qua doi chieu cua giao trinh.
 Chay: python thuc-hanh-chuong-1.py
 """
 import os
@@ -32,7 +32,7 @@ print('so ban ghi co it nhat 1 o thieu:', int((so_thieu_moi_dong > 0).sum()))
 print('so ban ghi thieu tu 2 o tro len:',
       int((so_thieu_moi_dong >= 2).sum()))
 
-# cac con so khong the dung
+# cac gia tri ngoai lai can luu y
 print('\nTuoi nho nhat / lon nhat:',
       bang['Tuoi'].min(), '/', bang['Tuoi'].max())
 print('SoGioLamThem lon nhat:', bang['SoGioLamThem'].max())

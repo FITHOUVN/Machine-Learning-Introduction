@@ -1,25 +1,22 @@
-## Bài thực hành Chương 6 trên WEKA: đánh giá mô hình và chống quá khớp
+# Bài thực hành Chương 6 trên WEKA: Đánh giá mô hình và chống quá khớp
 
-Mục này trình bày trọn vẹn bài thực hành đánh giá mô hình và chống quá khớp trên WEKA Explorer, tương ứng với các Phần 6.4.A đến 6.4.E của Chương 6 của giáo trình. Thân chương thực hiện bài này bằng Python với scikit-learn; Mục này là bản làm bằng giao diện đồ họa và đọc được độc lập.
+Tài liệu này hướng dẫn thực hành đánh giá mô hình và kiểm soát quá khớp trên WEKA Explorer, tương ứng với các Phần 6.4.A đến 6.4.E trong giáo trình. Người học có thể làm trọn vẹn bài này trên giao diện đồ họa mà không cần chạy mã Python trước.
 
-Dữ liệu: tệp breast-cancer.arff trong thư mục data của WEKA (bảng các tập dữ liệu có sẵn trong [01-su-dung-weka.md](01-su-dung-weka.md)). Đây là bộ Ljubljana, gồm 286 mẫu và 9 thuộc tính danh mục dùng để dự đoán, cùng thuộc tính nhãn class với hai giá trị no-recurrence-events (201 mẫu) và recurrence-events (85 mẫu); lớp cần phát hiện chỉ chiếm 29.7% dữ liệu.
+Bài thực hành sử dụng tệp `breast-cancer.arff` trong thư mục `data/` của WEKA (hoặc tại `datasets/weka/breast-cancer.arff`, xem Bảng 2 trong [01-su-dung-weka.md](01-su-dung-weka.md)). Đây là bộ dữ liệu *Ljubljana*, gồm `286` bệnh nhân với `9` thuộc tính dự đoán dạng danh mục. Cột nhãn `class` gồm hai lớp là `no-recurrence-events` (`201` mẫu) và `recurrence-events` (`85` mẫu, chiếm `29.7%`).
 
-Mục tiêu: đánh giá đầy đủ một mô hình trên bài toán phân lớp nhị phân mất cân bằng, phát hiện quá khớp bằng cách so sánh kết quả trên tập huấn luyện với kết quả kiểm chứng chéo, giảm quá khớp bằng cắt tỉa cây, áp dụng chính quy hóa cho hồi quy logistic và tối ưu siêu tham số.
+Mục tiêu của bài là đọc đầy đủ các chỉ số trên dữ liệu mất cân bằng và phát hiện quá khớp qua chênh lệch giữa tập huấn luyện với kiểm chứng chéo. Sau đó, người học thực hành cắt tỉa cây, chính quy hóa L2 cho hồi quy logistic và dò siêu tham số tự động.
 
-Lưu ý khi đối chiếu: không so sánh trực tiếp các con số trong mục này với các con số Python in ở Chương 6 của giáo trình. J48 là cài đặt của C4.5 và cắt tỉa sẵn, còn DecisionTreeClassifier là cài đặt của CART và không cắt tỉa sẵn; hai công cụ cũng chia mười phần theo hai cách khác nhau; và từ Phần 6.4.D trở đi, Chương 6 của giáo trình chuyển sang bộ Wisconsin Diagnostic thay vì bộ Ljubljana. Khoảng chênh giữa tập huấn luyện và kiểm chứng chéo là ví dụ rõ nhất: J48 ở cấu hình mặc định chênh 0.35 điểm phần trăm vì đã cắt tỉa sẵn, còn DecisionTreeClassifier ở cấu hình mặc định chênh 33.07 điểm phần trăm vì không cắt tỉa. Hai con số khác nhau vì hai cấu hình khác nhau, không phải vì một bên chạy sai.
+Lưu ý khi đối chiếu với giáo trình: không so trực tiếp các con số dưới đây với kết quả Python ở Chương 6. Cây `J48` của WEKA cài C4.5 có cắt tỉa sẵn nên mặc định chỉ chênh `0.35` điểm phần trăm. Ngược lại, `DecisionTreeClassifier` của `scikit-learn` cài CART không cắt tỉa sẵn nên chênh tới `33.07` điểm phần trăm. Ngoài ra, hai công cụ chia 10 phần theo hai quy tắc khác nhau, và từ Phần 6.4.D trở đi giáo trình chuyển sang bộ dữ liệu *Wisconsin Diagnostic* thay vì *Ljubljana*.
 
-### Đánh giá đầy đủ một mô hình (đối chiếu Phần 6.4.A của giáo trình)
+## 1. Đánh giá đầy đủ một mô hình (đối chiếu Phần 6.4.A)
 
-- Bước 1. Trong tab Preprocess, mở breast-cancer.arff và chọn class làm thuộc tính nhãn.
-- Bước 2. Chuyển sang tab Classify, chọn Test options là Cross-validation với Folds = 10; mở More options và đặt seed = 1.
-- Bước 3. Nhấn Choose và chọn trees > J48; giữ cấu hình mặc định.
-- Bước 4. Nhấn Start và chờ kết quả trong Classifier output.
-- Bước 5. Ghi Precision, Recall, F1 và ROC Area của từng lớp; đối chiếu với số đếm trong Confusion Matrix.
-- Bước 6. Nhấn chuột phải vào mục kết quả trong Result list, chọn Visualize Threshold Curve và chọn lớp recurrence-events để xem đường cong ROC; lưu khối kết quả bằng Save result buffer.
+- Bước 1. Trong thẻ `Preprocess`, mở tệp `breast-cancer.arff` và chọn `class` làm cột nhãn.
+- Bước 2. Chuyển sang thẻ `Classify`, ở khung `Test options` chọn kiểm chứng chéo (`Cross-validation`) với `Folds = 10`. Mở `More options...` và kiểm tra `seed = 1`.
+- Bước 3. Nhấn `Choose`, chọn `trees > J48` ở cấu hình mặc định rồi nhấn `Start`.
+- Bước 4. Ghi lại `Precision`, `Recall`, `F1`, `ROC Area` của từng lớp và đối chiếu với số đếm trong `Confusion Matrix`.
+- Bước 5. Nhấp chuột phải vào dòng kết quả trong `Result list`, chọn `Visualize threshold curve > recurrence-events` để xem đường cong ROC và lưu kết quả bằng `Save result buffer`.
 
-**Kết quả J48 mặc định, kiểm chứng chéo 10 phần**
-
-```
+```text
 Correctly Classified Instances        216              75.5245 %
 Incorrectly Classified Instances       70              24.4755 %
 Kappa statistic                        0.2826
@@ -39,48 +36,47 @@ Weighted Avg.        0.755  0.524  0.752  0.755  0.713  0.339  0.584  0.647
   62  23 |  b = recurrence-events
 ```
 
-Accuracy = 216/286 ≈ 75.52%. Với lớp recurrence-events, Recall = 23/85 ≈ 0.271, nghĩa là mô hình bỏ sót 62 trong 85 ca tái phát; Precision = 23/31 ≈ 0.742 và F1 ≈ 0.397. Kappa 0.2826 và ROC Area 0.584 đều thấp. Đây là minh chứng cho luận điểm của Mục 6.1 của giáo trình: Accuracy 75.52% nghe có vẻ khá nhưng mô hình gần như thất bại ở lớp thiểu số, đúng là lớp mà bài toán cần phát hiện. Mục Đọc kết quả output trong [01-su-dung-weka.md](01-su-dung-weka.md) nêu cách đọc từng phần của khối kết quả này.
+Mô hình đạt `Accuracy = 216 / 286 ≈ 75.52%`. Tuy nhiên, ở lớp tái phát (`recurrence-events`), `Recall` chỉ đạt `23 / 85 ≈ 0.271`, tức bỏ sót `62` trên `85` ca bệnh. Chỉ số `F1` của lớp này chỉ đạt `0.397` dù `Precision` là `23 / 31 ≈ 0.742`. Hai chỉ số `Kappa = 0.2826` và `ROC Area = 0.584` cũng đều thấp. Kết quả này minh họa rõ cảnh báo ở Mục 6.1 của giáo trình: mức `Accuracy` hơn `75%` nghe khá ổn nhưng mô hình lại bỏ lọt phần lớn ca bệnh ở lớp thiểu số.
 
-### Phát hiện quá khớp (đối chiếu Phần 6.4.B của giáo trình)
+## 2. Phát hiện quá khớp (đối chiếu Phần 6.4.B)
 
-Mục tiêu của phần này là so sánh kết quả trên tập huấn luyện với kết quả kiểm chứng chéo để phát hiện quá khớp.
+Phần này so sánh điểm trên tập huấn luyện với điểm kiểm chứng chéo để nhận diện quá khớp:
 
-- Bước 1. Trong tab Classify, chọn Test options là Use training set.
-- Bước 2. Chạy J48 ở cấu hình mặc định và ghi lại Accuracy.
-- Bước 3. Đổi Test options sang Cross-validation với Folds = 10, chạy lại và ghi lại Accuracy.
-- Bước 4. Nhấn vào dòng cấu hình J48, đặt unpruned = True và giữ các tham số khác, rồi chạy lại hai lượt như trên.
-```
+- Bước 1. Trong khung `Test options`, chọn `Use training set`, chạy `J48` mặc định và ghi lại `Accuracy`.
+- Bước 2. Đổi `Test options` về `Cross-validation` (`Folds = 10`) để đối chiếu với mức `75.5245%` vừa chạy ở Phần 1.
+- Bước 3. Nhấp vào dòng cấu hình `J48`, bật `unpruned = True` để tắt cắt tỉa (giữ nguyên các tham số khác), rồi chạy lại hai chế độ `Use training set` và `Cross-validation` (`Folds = 10`).
+
+Kết quả của `J48` mặc định (`confidenceFactor = 0.25`):
+
+```text
 Evaluation on training set:   Accuracy  75.8741 %  (217/286)
 10-fold cross-validation:     Accuracy  75.5245 %  (216/286)
 ```
 
-```
+Kết quả của `J48` không cắt tỉa (`unpruned = True`):
+
+```text
 J48 -U -M 2      Number of Leaves: 152      Size of the tree: 179
 
 Evaluation on training set:   Accuracy  88.1119 %  (252/286)
 10-fold cross-validation:     Accuracy  69.5804 %  (199/286)
 ```
 
-Ở cấu hình mặc định, hai con số chỉ chênh 0.35 điểm phần trăm, vì J48 mặc định đã cắt tỉa với confidenceFactor = 0.25. Khi tắt cắt tỉa, cây có 152 lá trên 286 mẫu, tức trung bình chưa đầy hai mẫu một lá: Accuracy trên tập huấn luyện tăng lên 88.11% nhưng Accuracy kiểm chứng chéo tụt xuống 69.58%, chênh 18.53 điểm phần trăm, đúng dấu hiệu quá khớp mà Mục 6.2.1 của giáo trình mô tả. Accuracy cao trên tập huấn luyện vì vậy không phải căn cứ để chọn mô hình.
+*Bảng 1. Hai cấu hình J48 trên bộ Ljubljana: Accuracy tập huấn luyện và kiểm chứng chéo 10 phần*
 
-Bảng 1 tổng hợp bốn con số Accuracy thu được từ hai cấu hình J48 trên cùng bộ dữ liệu Ljubljana.
-
-*Bảng 1. Hai cấu hình J48 trên bộ Ljubljana: Accuracy trên tập huấn luyện so với Accuracy kiểm chứng chéo*
-
-| Cấu hình J48 | Accuracy trên tập huấn luyện | Accuracy kiểm chứng chéo 10 phần | Chênh lệch |
+| Cấu hình `J48` | Accuracy tập huấn luyện | Accuracy kiểm chứng chéo 10 phần | Chênh lệch |
 |---|---|---|---|
-| Mặc định (confidenceFactor = 0.25) | 75.8741% | 75.5245% | 0.35 điểm |
-| Không cắt tỉa (unpruned = True, 152 lá) | 88.1119% | 69.5804% | 18.53 điểm |
+| Mặc định (`confidenceFactor = 0.25`) | 75.8741% | 75.5245% | 0.35 điểm % |
+| Không cắt tỉa (`unpruned = True`, 152 lá) | 88.1119% | 69.5804% | 18.53 điểm % |
 
-### Xử lý quá khớp bằng cắt tỉa cây (đối chiếu Phần 6.4.C của giáo trình)
+Ở cấu hình mặc định, hai con số chỉ chênh `0.35` điểm phần trăm nhờ cây đã cắt tỉa sẵn. Khi tắt cắt tỉa, cây sinh tới `152` lá trên `286` mẫu, tức trung bình chưa tới hai mẫu một lá. Lúc này `Accuracy` trên tập huấn luyện tăng lên `88.11%` nhưng `Accuracy` kiểm chứng chéo giảm còn `69.58%`, chênh nhau `18.53` điểm phần trăm. Đây là dấu hiệu quá khớp điển hình như Mục 6.2.1 của giáo trình mô tả. Vì vậy, không dùng `Accuracy` trên tập huấn luyện làm căn cứ chọn mô hình.
 
-- Bước 1. Choose > trees > J48.
-- Bước 2. Nhấn vào dòng cấu hình J48, đặt confidenceFactor = 0.1 để tăng mức cắt tỉa (mặc định 0.25) và minNumObj = 10 để yêu cầu ít nhất 10 mẫu mỗi lá (mặc định 2).
-- Bước 3. Chạy lại với Cross-validation 10 phần.
+## 3. Xử lý quá khớp bằng cắt tỉa cây (đối chiếu Phần 6.4.C)
 
-**Kết quả J48 cắt tỉa mạnh, kiểm chứng chéo 10 phần**
+- Bước 1. Mở hộp thoại tham số của `trees > J48` và trả `unpruned = False`. Đặt `confidenceFactor = 0.1` để cắt tỉa mạnh hơn mức `0.25` và đặt `minNumObj = 10` (mỗi lá ít nhất 10 mẫu).
+- Bước 2. Chạy lại với chế độ `Cross-validation` 10 phần.
 
-```
+```text
 Correctly Classified Instances        216              75.5245 %
 Incorrectly Classified Instances       70              24.4755 %
 Kappa statistic                        0.2766
@@ -100,26 +96,28 @@ Weighted Avg.        0.755  0.531  0.756  0.755  0.710  0.339  0.610  0.661
   63  22 |  b = recurrence-events
 ```
 
-So với cây không cắt tỉa, Accuracy kiểm chứng chéo tăng từ 69.58% lên 75.52%, tức 5.94 điểm phần trăm. Nhưng so với cắt tỉa mặc định thì tăng mức cắt tỉa không cải thiện gì: Accuracy kiểm chứng chéo vẫn là 75.52%, Recall của lớp recurrence-events giảm từ 0.271 xuống 0.259 và Kappa giảm từ 0.2826 xuống 0.2766, tương ứng bỏ sót thêm một ca tái phát. ROC Area tăng từ 0.584 lên 0.610, cho thấy khả năng xếp hạng xác suất cải thiện nhẹ dù kết quả tại ngưỡng quyết định mặc định không khá hơn.
+So với cây không cắt tỉa, `Accuracy` kiểm chứng chéo tăng từ `69.58%` lên `75.52%` (`+5.94` điểm phần trăm). Tuy nhiên, so với cấu hình mặc định ở Phần 1 thì cắt tỉa mạnh hơn không cải thiện kết quả. Mức `Accuracy` vẫn là `75.52%`, trong khi `Recall` của lớp tái phát giảm từ `0.271` xuống `0.259` (sót thêm 1 ca bệnh) và `Kappa` giảm từ `0.2826` xuống `0.2766`. Chỉ số `ROC Area` nhích từ `0.584` lên `0.610`, cho thấy thứ tự xếp hạng xác suất khá hơn đôi chút.
 
-Tăng mức cắt tỉa vì vậy không luôn cải thiện mô hình. Với dữ liệu này, confidenceFactor = 0.25 mặc định của J48 đã phù hợp; cắt tỉa thêm có thể làm mô hình quá đơn giản mà không tăng khả năng khái quát hóa. Mức cắt tỉa nên được chọn bằng tìm kiếm tham số có hệ thống, trình bày ở phần cuối mục này. Muốn biết khoảng chênh huấn luyện – kiểm chứng chéo của riêng cấu hình cắt tỉa mạnh thì phải chạy lại Use training set với chính cấu hình đó; không lấy mức chênh 0.35 điểm của cấu hình mặc định để thay thế.
+Như vậy, tăng mức cắt tỉa không phải lúc nào cũng giúp mô hình tốt hơn. Nếu cắt tỉa quá mạnh, cây trở nên quá đơn giản mà khả năng khái quát hóa không tăng thêm. Mức cắt tỉa hợp lý nên được chọn qua bước dò tham số ở Phần 5. Nếu muốn biết khoảng chênh huấn luyện – kiểm chứng chéo của riêng cấu hình cắt tỉa mạnh, cần chạy lại `Use training set` trên chính cấu hình này chứ không lấy mức `0.35` điểm của cấu hình mặc định.
 
-### Chính quy hóa cho hồi quy logistic (đối chiếu Phần 6.4.D của giáo trình)
+## 4. Chính quy hóa cho hồi quy logistic (đối chiếu Phần 6.4.D)
 
-WEKA có sẵn hồi quy logistic kèm chính quy hóa L2.
+WEKA tích hợp sẵn hồi quy logistic kèm chính quy hóa L2:
 
-- Bước 1. Choose > functions > Logistic.
-- Bước 2. Nhấn vào dòng cấu hình và đặt ridge = 1.0 (mặc định 1.0E-8).
-- Bước 3. Chạy với Cross-validation 10 phần, lần lượt với ridge = 0.001, 0.01, 0.1, 1 và 10, ghi lại Accuracy của từng giá trị.
-Khi đối chiếu với Mục 6.2.2 của giáo trình cần chú ý hai quy ước ngược chiều nhau: tham số ridge của WEKA cùng chiều với hệ số chính quy hóa, tăng ridge là tăng mức chính quy hóa; còn tham số C của LogisticRegression trong scikit-learn là nghịch đảo của hệ số đó, tăng C là giảm mức chính quy hóa. Logistic của WEKA chỉ cung cấp chính quy hóa L2; muốn thử L1 hoặc ElasticNet thì phải dùng Python như ở Phần 6.4.D của giáo trình.
+- Bước 1. Nhấn `Choose` và chọn `functions > Logistic`.
+- Bước 2. Mở cấu hình tham số, thử lần lượt `ridge` ở các mức `0.001`, `0.01`, `0.1`, `1` và `10` (mặc định là `1.0E-8`).
+- Bước 3. Chạy kiểm chứng chéo 10 phần cho từng giá trị `ridge` và ghi lại `Accuracy`.
 
-### Tối ưu siêu tham số (đối chiếu Phần 6.4.E của giáo trình)
+Khi đối chiếu với Mục 6.2.2 của giáo trình, cần lưu ý hai tham số ngược chiều nhau. Tham số `ridge` của WEKA cùng chiều với hệ số phạt $\lambda$, tức tăng `ridge` là phạt mạnh hơn. Ngược lại, tham số `C` của `LogisticRegression` trong `scikit-learn` là nghịch đảo của hệ số phạt, tức tăng `C` là phạt nhẹ hơn. Lớp `Logistic` của WEKA chỉ có phạt L2. Muốn thử phạt L1 hoặc ElasticNet, người học làm trên Python theo Phần 6.4.D của giáo trình.
 
-WEKA có bộ điều phối CVParameterSelection để dò siêu tham số bằng kiểm chứng chéo.
+## 5. Tối ưu siêu tham số với CVParameterSelection (đối chiếu Phần 6.4.E)
 
-- Bước 1. Choose > meta > CVParameterSelection.
-- Bước 2. Nhấn vào dòng cấu hình, đặt classifier là J48 và CVParameters là 'C 0.1 0.4 4', tức thử confidenceFactor từ 0.1 đến 0.4 theo 4 bước; đặt numFolds = 10.
-- Bước 3. Nhấn Start và đọc giá trị tối ưu mà WEKA chọn ở phần đầu của Classifier output.
-CVParameterSelection tương ứng với GridSearchCV của scikit-learn (Bảng B.3 của giáo trình). Điểm tốt nhất mà quá trình dò tìm báo về là điểm kiểm chứng chéo dùng để chọn mô hình, chưa phải ước lượng độc lập; sau khi khóa lựa chọn thì phải đánh giá một lần nữa trên tập kiểm tra chưa dùng tới.
+WEKA cung cấp bộ điều phối `CVParameterSelection` để tìm siêu tham số bằng kiểm chứng chéo, tương ứng với `GridSearchCV` của `scikit-learn` (Bảng B.3 của giáo trình):
 
-Nộp: ba khối Classifier output đã lưu, gồm J48 mặc định, J48 không cắt tỉa và J48 cắt tỉa mạnh; một bảng bốn con số Accuracy theo mẫu Bảng 1 do chính người học chạy; và một trang nhận xét vì sao Accuracy trên tập huấn luyện không dùng được để chọn mô hình.
+- Bước 1. Nhấn `Choose` và chọn `meta > CVParameterSelection`.
+- Bước 2. Mở cấu hình, chọn `classifier` là `J48`, đặt `numFolds = 10` và nhập `CVParameters` là `'C 0.1 0.4 4'` (thử `confidenceFactor` từ `0.1` đến `0.4` qua 4 mốc).
+- Bước 3. Nhấn `OK` rồi nhấn `Start`, sau đó đọc giá trị tham số tối ưu ở đầu báo cáo `Classifier output`.
+
+Lưu ý rằng điểm tốt nhất tìm được trong lúc dò tham số đã được dùng để chọn mô hình, nên chưa phải ước lượng độc lập. Sau khi chốt cấu hình, cần đánh giá lại mô hình một lần trên tập kiểm tra chưa từng dùng tới.
+
+Sản phẩm nộp gồm ba tệp *Classifier output* của `J48` (mặc định, không cắt tỉa, cắt tỉa mạnh) và bảng bốn giá trị `Accuracy` theo mẫu Bảng 1. Đính kèm một trang nhận xét giải thích vì sao `Accuracy` trên tập huấn luyện không dùng để chọn mô hình.

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Chuong 4, muc B. Thuc hanh -- so sanh ba thuat toan tren nhan mat can bang.
 
-Sinh lai dung cac con so trong bang tu so khop in trong giao trinh.
+Tai lap cac gia tri chuan trong bang ket qua doi chieu cua giao trinh.
 Chay: python thuc-hanh-chuong-4.py
 """
 import os

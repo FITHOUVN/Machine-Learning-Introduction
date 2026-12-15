@@ -1,124 +1,98 @@
-# Chương 3 — Khai phá luật kết hợp
+# Chương 3: Khai phá luật kết hợp
 
-> Tệp này thuộc **Sách bài tập** của học phần. Nội dung dưới đây được chuyển
-> nguyên văn từ phần luyện tập cuối Chương 3 của giáo trình, khi phần đó được
-> rút gọn để sách in còn đúng ba phần: câu hỏi ôn tập lý thuyết, một bài thực
-> hành, và một chặng của dự án. Mọi câu dẫn "Mục x.y" đều trỏ về giáo trình.
+> Tệp này thuộc Sách bài tập của học phần *Nhập môn Khai phá dữ liệu và Máy học*. Các dẫn chiếu dạng "Mục x.y" đều trỏ về mục tương ứng trong giáo trình.
 
-## B. Bài tập tính tay
+## B. Bài tập tự luận và tính toán thủ công
 
-Làm bằng giấy và bút. Trình bày từng bước tính toán. Có thể dùng máy tính
-cầm tay hoặc Python để kiểm lại kết quả, nhưng phần trình bày phải cho thấy
-cách tính.
+Trình bày rõ từng bước lập luận và tính toán. Người học có thể dùng máy tính cầm tay hoặc Python để kiểm tra lại đáp số cuối.
 
-**Bài B.1. Tính support và confidence**
+**Bài B.1. Tính Support và Confidence**
 
 Cho 8 giao dịch của một cửa hàng bánh ngọt:
 
-T1: {bánh kem, trà sữa};
+- `T1`: `{bánh kem, trà sữa}`
+- `T2`: `{bánh kem, cà phê, kem}`
+- `T3`: `{trà sữa, cà phê}`
+- `T4`: `{bánh kem, trà sữa, kem}`
+- `T5`: `{cà phê}`
+- `T6`: `{bánh kem, trà sữa, cà phê, kem}`
+- `T7`: `{bánh kem, kem}`
+- `T8`: `{trà sữa, kem}`
 
-T2: {bánh kem, cà phê, kem};
+Thực hiện các yêu cầu sau:
 
-T3: {trà sữa, cà phê};
+- (a) Tính `Support` cho từng mục đơn lẻ: `bánh kem`, `trà sữa`, `cà phê`, `kem`.
+- (b) Tính `Support` cho bốn cặp: `{bánh kem, trà sữa}`, `{bánh kem, kem}`, `{trà sữa, kem}`, `{cà phê, kem}`.
+- (c) Tính `Confidence` cho bốn luật: `bánh kem → kem`, `kem → bánh kem`, `trà sữa → bánh kem`, `cà phê → kem`.
+- (d) Với `min_support = 0.4` và `min_confidence = 0.6`, luật nào ở câu (c) là luật mạnh?
 
-T4: {bánh kem, trà sữa, kem};
+**Bài B.2. Thực hiện từng bước thuật toán Apriori**
 
-T5: {cà phê};
+Cho 6 giao dịch sau:
 
-T6: {bánh kem, trà sữa, cà phê, kem};
+- `T1`: `{A, B, D}`
+- `T2`: `{A, C, D}`
+- `T3`: `{A, B, C, D}`
+- `T4`: `{B, C}`
+- `T5`: `{A, B, D, E}`
+- `T6`: `{A, C, D, E}`
 
-T7: {bánh kem, kem};
+Với ngưỡng `min_support = 0.5` (tối thiểu `3` giao dịch):
 
-T8: {trà sữa, kem}.
+- (a) Đếm `Support` để tìm tập mục phổ biến cỡ 1 ($L_1$).
+- (b) Sinh tập ứng viên $C_2$ từ $L_1$, tính `Support` và xác định $L_2$.
+- (c) Sinh $C_3$ từ $L_2$, dùng tính chất Apriori để loại sớm ứng viên trước khi đếm và xác định $L_3$.
+- (d) Sinh các luật kết hợp từ $L_2$ và $L_3$. Với `min_confidence = 0.7`, hãy liệt kê các luật mạnh.
 
-- (a) Tính support cho từng mục riêng lẻ: bánh kem, trà sữa, cà phê, kem
-- (b) Tính support cho các cặp: {bánh kem, trà sữa}, {bánh kem, kem}, {trà sữa, kem}, {cà phê, kem}
-- (c) Tính confidence cho các luật: bánh kem → kem, kem → bánh kem, trà sữa → bánh kem, cà phê → kem
-- (d) Với min_support = 0.4 và min_confidence = 0.6, luật nào trong câu (c) là luật mạnh?
+**Bài B.3. Xây dựng cây FP-Tree**
 
-**Bài B.2. Chạy Apriori thủ công**
+Dùng lại 6 giao dịch và ngưỡng `min_support = 0.5` của Bài B.2:
 
-Cho 6 giao dịch:
+- (a) Lọc các mục phổ biến và sắp xếp theo thứ tự `Support` giảm dần.
+- (b) Viết lại từng giao dịch sau khi đã bỏ mục không phổ biến và sắp thứ tự theo câu (a).
+- (c) Phác họa cây FP-Tree qua từng bước chèn giao dịch, ghi rõ bộ đếm tại mỗi nút.
+- (d) Lập bảng tiêu đề (*header table*) gồm tên mục, tổng `Support` và vị trí các nút tương ứng trên cây.
+- (e) Đối chiếu tập mục phổ biến thu được với Bài B.2 xem hai thuật toán có cho cùng kết quả hay không.
 
-T1: {A, B, D};
+**Bài B.4. Luật kết hợp định lượng**
 
-T2: {A, C, D};
+Cho dữ liệu 7 khách hàng của một cửa hàng xe máy điện:
 
-T3: {A, B, C, D};
+- `KH1`: tuổi `22`, thu nhập `10` triệu đồng, vùng `nông thôn`, mua mẫu `A`
+- `KH2`: tuổi `30`, thu nhập `25` triệu đồng, vùng `thành thị`, mua mẫu `B`
+- `KH3`: tuổi `45`, thu nhập `60` triệu đồng, vùng `thành thị`, mua mẫu `C`
+- `KH4`: tuổi `26`, thu nhập `12` triệu đồng, vùng `nông thôn`, mua mẫu `A`
+- `KH5`: tuổi `32`, thu nhập `28` triệu đồng, vùng `thành thị`, mua mẫu `B`
+- `KH6`: tuổi `50`, thu nhập `70` triệu đồng, vùng `thành thị`, mua mẫu `C`
+- `KH7`: tuổi `24`, thu nhập `11` triệu đồng, vùng `nông thôn`, mua mẫu `A`
 
-T4: {B, C};
+Thực hiện các yêu cầu sau:
 
-T5: {A, B, D, E};
+- (a) Đề xuất cách chia khoảng cho hai cột số (`tuổi`, `thu nhập`) và nêu lý do.
+- (b) Biểu diễn lại mỗi khách hàng thành một giao dịch gồm các mục rời rạc.
+- (c) Với `min_support = 0.3`, tìm tất cả các tập mục phổ biến.
+- (d) Nêu ít nhất 3 luật định lượng có `Confidence` cao và có ý nghĩa tư vấn bán hàng cho cửa hàng.
 
-T6: {A, C, D, E}.
+## C. Bài thực hành trên máy
 
-Với min_support = 0.5 (tương ứng 3 giao dịch):
+Bài dưới đây mở rộng trực tiếp Mục 3.4.2 của giáo trình (mã đối chiếu của bài cuối Chương 3 trong sách đặt tại [`ma/thuc-hanh-chuong-3.py`](ma/thuc-hanh-chuong-3.py)).
 
-- (a) Tìm L1 (tập mục phổ biến cỡ 1) bằng cách đếm support
-- (b) Sinh C2 từ L1, tính support và xác định L2
-- (c) Sinh C3 từ L2, áp dụng tính chất Apriori để cắt nhánh sớm, xác định L3
-- (d) Sinh tất cả các luật từ L2 và L3. Với min_confidence = 0.7, liệt kê các luật mạnh
+**Thực hành 3.2. Khảo sát ngưỡng và độ đo trên tập dữ liệu Supermarket** · *120 phút*
 
-**Bài B.3. Xây dựng FP-Tree**
+Dùng lại ma trận nhị phân `X` cỡ `(4627, 218)` đã tạo ở Bước 3 của Mục 3.4.1 trong giáo trình, giữ nguyên `max_len=6`. Ghi rõ phiên bản `mlxtend` và cấu hình máy tính để phục vụ câu (c).
 
-Sử dụng lại dữ liệu của Bài B.2 với min_support = 0.5:
+- (a) Chạy `apriori` ở bốn mức `min_support`: `0.20`, `694/4627`, `0.10` và `0.05`. Ở mỗi ngưỡng, lập bảng số tập mục phổ biến theo từng cỡ, tổng số tập mục phổ biến và số luật do `association_rules` sinh ra khi lọc `metric='confidence'`, `min_threshold=0.9`. Giải thích vì sao tổng số tập mục phổ biến tăng rất nhanh khi hạ ngưỡng, và vì sao một trong bốn ngưỡng cho bảng luật rỗng (đối chiếu Lỗi 4 ở Mục 3.4.5).
+- (b) Giữ ngưỡng `694/4627` và sinh luật theo hai cách: lần đầu dùng `metric='confidence'` với `min_threshold=0.9`, lần hai dùng `metric='lift'` với `min_threshold=1.2`. Lấy 10 luật dẫn đầu mỗi bảng theo đúng chỉ số đã lọc rồi so sánh xem có bao nhiêu luật trùng nhau. Nhận xét đặc điểm chung ở vế phải của 10 luật dẫn đầu theo `Confidence`. Kết hợp công thức `Lift` ở Mục 3.3.1 với `Support` nền của mặt hàng `bread and cake` (Bước 4, Mục 3.4.2) để giải thích hiện tượng này.
+- (c) Đo thời gian chạy của `apriori` và `fpgrowth` tại ba ngưỡng `0.20`, `0.10` và `0.05`. Mỗi ngưỡng chạy 3 lần và lấy thời gian nhỏ nhất như ở Mục 3.4.3. Lập bảng bốn cột gồm: ngưỡng, thời gian `apriori`, thời gian `fpgrowth` và tỷ số thời gian `fpgrowth / apriori`. Nhận xét xu hướng thay đổi của tỷ số này khi hạ ngưỡng.
+- (d) Viết báo cáo 2 đến 3 trang trình bày ba bảng số liệu của các câu (a) đến (c). Trong báo cáo, chọn 5 luật rõ ý nghĩa thực tế nhất kèm lý do và nêu 3 đề xuất kinh doanh dựa trên các luật đó.
 
-- (a) Đếm support cho từng mục riêng lẻ và sắp xếp giảm dần
-- (b) Sắp xếp lại các mục trong từng giao dịch theo thứ tự ở (a)
-- (c) Vẽ FP-Tree bằng cách chèn từng giao dịch một, ghi rõ số đếm trên mỗi nút
-- (d) Lập bảng tiêu đề (header table) gồm tên mục, tổng support và mô tả vị trí các nút trong cây
-- (e) So sánh với kết quả Bài B.2: hai thuật toán có cho cùng tập mục phổ biến không?
+### Kết quả đối chiếu
 
-**Bài B.4. Luật định lượng**
+Các số liệu dưới đây được kiểm tra với `mlxtend 0.25.0` trên ma trận `(4627, 218)`, `max_len=6`:
 
-Cho bảng dữ liệu khách hàng của một showroom xe máy điện:
+- Câu (a), số tập mục phổ biến: ngưỡng `0.20` cho `640` tập (cỡ 1: `38`; cỡ 2: `225`; cỡ 3: `297`; cỡ 4: `78`; cỡ 5: `2`). Ngưỡng `694/4627` cho `2,073` tập (`44; 380; 910; 633; 105; 1`). Ngưỡng `0.10` cho `10,262` tập (`52; 634; 2,598; 3,950; 2,470; 558`). Ngưỡng `0.05` cho `116,707` tập (`71; 1,121; 7,573; 25,119; 42,786; 40,037`).
+- Câu (a), số luật với `Confidence >= 0.9`: ngưỡng `0.20` cho `0` luật, ngưỡng `694/4627` cho `16` luật, ngưỡng `0.10` cho `438` luật và ngưỡng `0.05` cho `10,959` luật. Ở ngưỡng `0.20`, bảng luật rỗng vì không có tập mục phổ biến nào sinh được luật đạt `Confidence = 0.9`.
+- Câu (b): tại ngưỡng `694/4627`, lọc `Confidence >= 0.9` cho `16` luật, còn lọc `Lift >= 1.2` cho `12,442` luật. Hai danh sách 10 luật đầu không có luật nào trùng nhau. Cả 10 luật đầu theo `Confidence` đều có vế phải là `bread and cake`, đạt `Confidence` từ `0.9051` đến `0.9175` nhưng `Lift` chỉ từ `1.2576` đến `1.2749`. Trong khi đó, 10 luật đầu theo `Lift` có `Lift` từ `1.8827` đến `1.9075` và `Confidence` từ `0.4258` đến `0.6922`. Luật đứng đầu theo `Lift` là `total=high ⇒ biscuits, frozen foods, tissues-paper prd` với `Support = 0.1604`, `Confidence = 0.4419` và `Lift = 1.9075`.
+- Câu (c): thời gian cụ thể phụ thuộc từng máy nhưng xu hướng tỷ số không đổi. Trên máy tham chiếu, tỷ số thời gian `fpgrowth / apriori` giảm từ `13.6` (ngưỡng `0.20`) xuống `4.3` (ngưỡng `0.10`) và còn khoảng `1.0` (ngưỡng `0.05`). Xu hướng này khớp với nhận xét ở Mục 3.4.3 rằng lợi thế nghiêng dần về FP-Growth khi hạ ngưỡng.
 
-KH1: tuổi 22, thu nhập 10tr, vùng nông thôn, mua A.
-
-KH2: tuổi 30, thu nhập 25tr, vùng thành thị, mua B
-
-KH3: tuổi 45, thu nhập 60tr, vùng thành thị, mua C
-
-KH4: tuổi 26, thu nhập 12tr, vùng nông thôn, mua A
-
-KH5: tuổi 32, thu nhập 28tr, vùng thành thị, mua B
-
-KH6: tuổi 50, thu nhập 70tr, vùng thành thị, mua C
-
-KH7: tuổi 24, thu nhập 11tr, vùng nông thôn, mua A
-
-- (a) Đề xuất cách phân khoảng cho hai thuộc tính số. Giải thích lý do.
-- (b) Chuyển mỗi khách hàng thành một “giao dịch”
-- (c) Với min_support = 0.3, tìm tất cả các tập mục phổ biến
-- (d) Liệt kê ít nhất 3 luật định lượng có confidence cao và có ý nghĩa thực tế cho showroom
-
-## C. Bài tập trên máy
-
-Bài thực hành trên máy của chương đánh số nối tiếp dãy "Thực hành x.y" của giáo trình, tính cả các bài đã in trong sách.
-
-Nộp cho mọi bài trong mục C: một tệp Jupyter Notebook chạy lại được từ đầu đến cuối, ghi rõ phiên bản Python và các thư viện đã dùng; các hình đã xuất thành tệp ảnh; và một ghi chú 300 đến 500 từ nêu kết quả chính kèm nhận xét. Mỗi bài trình bày thành một phần riêng, đánh số câu trả lời theo đúng các mục (a), (b), (c) của đề. Kèm bảng số tập mục phổ biến theo cỡ và số luật ở từng ngưỡng để đối chiếu với các con số in trong Mục 3.4 của giáo trình.
-
-**Thực hành 3.2. Khảo sát ngưỡng và độ đo trên tập dữ liệu Supermarket** · 120 phút · Notebook và báo cáo 2 đến 3 trang
-
-Yêu cầu: Bài này tiếp nối Mục 3.4.2 của giáo trình và làm hoàn toàn bằng Python. Dùng lại ma trận nhị phân X cỡ (4627, 218) đã dựng ở Bước 3 của Mục 3.4.1 của giáo trình, giữ nguyên tham số max_len=6 và môi trường thư viện đã khai ở Mục 3.4.1 của giáo trình. Ghi lại phiên bản mlxtend cùng cấu hình máy, vì câu (c) có đo thời gian chạy.
-
-(a) Chạy apriori ở bốn ngưỡng min_support: 0.20, ngưỡng 694/4627 của bài thực hành, 0.10 và 0.05. Với mỗi ngưỡng, lập một bảng gồm số tập mục phổ biến theo từng cỡ, tổng số tập mục phổ biến, và số luật mà association_rules trả về khi lọc theo metric='confidence' với min_threshold=0.9. Giải thích vì sao tổng số tập mục phổ biến tăng rất nhanh khi hạ ngưỡng, và vì sao ở một trong bốn ngưỡng bảng luật lại rỗng; đối chiếu cách giải thích với Lỗi 4 ở Mục 3.4.5 của giáo trình.
-
-(b) Giữ ngưỡng 694/4627 và sinh luật hai lần: lần thứ nhất với metric='confidence' và min_threshold=0.9, lần thứ hai với metric='lift' và min_threshold=1.2. Lấy top 10 của mỗi bảng theo đúng chỉ số đã lọc rồi so hai danh sách: có bao nhiêu luật xuất hiện ở cả hai? Vế phải của top 10 theo Confidence có đặc điểm chung gì? Dùng công thức Lift ở Mục 3.3.1 của giáo trình cùng Support nền của mặt hàng bread and cake (Bước 4, Mục 3.4.2 của giáo trình) để giải thích hiện tượng.
-
-(c) Đo thời gian chạy của apriori và fpgrowth tại ba ngưỡng 0.20, 0.10 và 0.05; mỗi ngưỡng chạy ba lần và lấy giá trị nhỏ nhất, theo cách đã làm ở Mục 3.4.3 của giáo trình. Lập bảng bốn cột: ngưỡng, thời gian apriori, thời gian fpgrowth, tỷ số thời gian fpgrowth chia cho apriori. Tỷ số đó đổi theo ngưỡng như thế nào, và xu hướng có khớp với nhận xét ở Mục 3.4.3 của giáo trình không?
-
-(d) Viết báo cáo 2 đến 3 trang gồm: ba bảng số của các câu (a) đến (c); năm luật mà người học cho là đáng dùng nhất kèm lý do chọn; ba đề xuất ứng dụng kinh doanh cho chuỗi siêu thị, mỗi đề xuất dẫn ra luật làm căn cứ.
-
-Kết quả đối chiếu. Các số dưới đây đo bằng mlxtend 0.25.0 trên ma trận nhị phân (4627, 218) với max_len=6.
-
-Câu (a), số tập mục phổ biến: ngưỡng 0.20 cho 640 tập (cỡ 1: 38; cỡ 2: 225; cỡ 3: 297; cỡ 4: 78; cỡ 5: 2); ngưỡng 694/4627 cho 2,073 tập (44; 380; 910; 633; 105; 1); ngưỡng 0.10 cho 10,262 tập (52; 634; 2,598; 3,950; 2,470; 558); ngưỡng 0.05 cho 116,707 tập (71; 1,121; 7,573; 25,119; 42,786; 40,037).
-
-Câu (a), số luật khi lọc theo metric='confidence' với min_threshold=0.9: ngưỡng 0.20 cho 0 luật, ngưỡng 694/4627 cho 16 luật, ngưỡng 0.10 cho 438 luật, ngưỡng 0.05 cho 10,959 luật. Bảng luật rỗng ở ngưỡng 0.20 vì ở ngưỡng đó không tập mục phổ biến nào sinh được luật đạt Confidence 0.9.
-
-Câu (b): ở ngưỡng 694/4627, metric='confidence' với min_threshold=0.9 cho 16 luật, còn metric='lift' với min_threshold=1.2 cho 12,442 luật; hai danh sách top 10 không có luật nào trùng nhau. Cả mười luật trong top theo Confidence đều có vế phải là bread and cake, Confidence từ 0.9051 đến 0.9175 nhưng Lift chỉ từ 1.2576 đến 1.2749. Top mười theo Lift có Lift từ 1.8827 đến 1.9075 trong khi Confidence chỉ từ 0.4258 đến 0.6922; luật dẫn đầu là total=high ⇒ biscuits, frozen foods, tissues-paper prd với Support 0.1604, Confidence 0.4419 và Lift 1.9075.
-
-Câu (c): thời gian tuyệt đối phụ thuộc máy, chỉ xu hướng là cố định. Trên máy biên soạn, tỷ số thời gian fpgrowth chia cho apriori giảm từ khoảng 13.6 ở ngưỡng 0.20 xuống khoảng 4.3 ở ngưỡng 0.10 và khoảng 1.0 ở ngưỡng 0.05, đúng chiều với nhận xét ở Mục 3.4.3 của giáo trình rằng lợi thế nghiêng dần về FP-Growth khi ngưỡng hạ.
-
-Nộp: một tệp Jupyter Notebook chạy lại được từ đầu đến cuối và báo cáo 2 đến 3 trang theo câu (d).
-
+Sản phẩm nộp: một tệp Jupyter Notebook chạy lại được từ đầu đến cuối và báo cáo 2 đến 3 trang theo yêu cầu câu (d).

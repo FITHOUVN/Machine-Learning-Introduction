@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Chuong 3, muc B. Thuc hanh -- sinh du lieu co luat cai san.
+"""Chuong 3, muc B. Thuc hanh -- khai pha du lieu co luat ket hop cai san.
 
-Phan dau la doan ma sinh du lieu ma de bai nhac den: 600 giao dich cua mot
-quan ca phe voi tam mat hang, hai luat duoc cai san voi Confidence biet truoc.
-Hat giong co dinh nen moi nguoi chay ra cung mot tap du lieu.
+Tai lap cac gia tri chuan trong bang ket qua doi chieu cua giao trinh:
+600 giao dich cua quan ca phe voi 8 mat hang va 2 luat cai san voi Confidence
+muc tieu biet truoc (co dinh hat giong ngau nhien de tai lap ket qua).
 Chay: python thuc-hanh-chuong-3.py
 """
 import numpy as np
@@ -51,10 +51,10 @@ print('Support tam muc don:')
 for m in sorted(X.columns):
     print('   %-10s %.4f' % (m, X[m].mean()))
 
-# (b) tap pho bien
+# (b) tap muc pho bien
 tp = apriori(X, min_support=0.05, use_colnames=True)
 tp['co'] = tp['itemsets'].apply(len)
-print('\n(b) tong tap pho bien o min_support = 0.05:', len(tp))
+print('\n(b) tong tap muc pho bien o min_support = 0.05:', len(tp))
 print('    theo co:', tp['co'].value_counts().sort_index().to_dict())
 
 # (c) hai luat cai san
@@ -94,7 +94,7 @@ for _, h in luat.iterrows():
 tp2 = fpgrowth(X, min_support=0.05, use_colnames=True)
 bang_a = set(frozenset(s) for s in tp['itemsets'])
 bang_f = set(frozenset(s) for s in tp2['itemsets'])
-print('\n(f) apriori va fpgrowth cho cung tap pho bien:', bang_a == bang_f)
+print('\n(f) apriori va fpgrowth cho cung tap muc pho bien:', bang_a == bang_f)
 X7 = sinh(7)
 tp7 = apriori(X7, min_support=0.05, use_colnames=True)
 luat7 = association_rules(tp7, metric='confidence', min_threshold=0.6)

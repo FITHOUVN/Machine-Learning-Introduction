@@ -1,78 +1,71 @@
-# Chương 5 — Phân cụm dữ liệu
+# Chương 5: Phân cụm dữ liệu
 
-> Tệp này thuộc **Sách bài tập** của học phần. Nội dung dưới đây được chuyển
-> nguyên văn từ phần luyện tập cuối Chương 5 của giáo trình, khi phần đó được
-> rút gọn để sách in còn đúng ba phần: câu hỏi ôn tập lý thuyết, một bài thực
-> hành, và một chặng của dự án. Mọi câu dẫn "Mục x.y" đều trỏ về giáo trình.
+> Tệp này thuộc Sách bài tập của học phần *Nhập môn Khai phá dữ liệu và Máy học*. Các dẫn chiếu dạng "Mục x.y" đều trỏ về mục tương ứng trong giáo trình.
 
-## B. Bài tập tính tay
+## B. Bài tập tự luận và tính toán thủ công
 
-Làm bằng giấy và bút. Trình bày từng bước tính toán. Có thể dùng máy tính
-cầm tay hoặc Python để kiểm lại kết quả, nhưng phần trình bày phải cho thấy
-cách tính.
+Trình bày rõ từng bước lập luận và tính toán. Người học có thể dùng máy tính cầm tay hoặc Python để kiểm tra lại đáp số cuối.
 
-**Phân tích tình huống**
+### Nhóm 1: Phân tích tình huống
 
-**Bài B.1. Phân nhóm khách hàng của sàn thương mại điện tử**
+**Bài B.1. Phân nhóm khách hàng trên sàn thương mại điện tử**
 
-Một sàn TMĐT có 1 triệu khách hàng. Cần phân nhóm để có chiến lược tiếp thị khác nhau. Hãy trình bày:
+Một sàn thương mại điện tử có `1,000,000` khách hàng và cần chia nhóm để xây dựng chính sách tiếp thị riêng cho từng nhóm. Hãy trình bày phương án theo các câu hỏi sau:
 
-- (a) Chọn các đặc trưng nào?
-- (b) Tiền xử lý ra sao?
-- (c) Thử thuật toán nào và vì sao? Loại bỏ thuật toán nào và tại sao?
-- (d) Đánh giá kết quả bằng chỉ số nào?
+- (a) Nên chọn những đặc trưng hành vi nào của khách hàng?
+- (b) Cần tiền xử lý và chuẩn hóa dữ liệu ra sao trước khi phân cụm?
+- (c) Thuật toán nào trong Chương 5 chạy được ở quy mô 1 triệu bản ghi, và thuật toán nào không phù hợp? Giải thích lý do.
+- (d) Đánh giá chất lượng các cụm thu được bằng những chỉ số nào?
 
 **Bài B.2. Chọn thuật toán cho dữ liệu bệnh nhân tiểu đường**
 
-Bệnh viện có dữ liệu 5,000 bệnh nhân tiểu đường với 12 chỉ số sinh hóa. Muốn phân nhóm để cá nhân hóa điều trị. Một bác sĩ muốn biết chính xác xác suất mỗi bệnh nhân thuộc nhóm 'nguy cơ cao biến chứng' để quyết định mức can thiệp
+Một bệnh viện có hồ sơ của `5,000` bệnh nhân tiểu đường với `12` chỉ số xét nghiệm sinh hóa. Bác sĩ muốn chia nhóm bệnh nhân để điều chỉnh phác đồ, đồng thời cần biết xác suất mỗi người thuộc nhóm *"nguy cơ biến chứng cao"* để quyết định mức can thiệp.
 
-- (a) Thuật toán nào phù hợp nhất? Vì sao?
-- (b) Có nhược điểm gì cần lưu ý?
+- (a) Thuật toán phân cụm nào trong Chương 5 phù hợp nhất với yêu cầu này? Vì sao?
+- (b) Khi dùng thuật toán đó, cần lưu ý những hạn chế hoặc giả định nào?
 
-**Bài B.3. Phát hiện giao dịch bất thường khi không có nhãn**
+**Bài B.3. Phát hiện giao dịch bất thường không có nhãn**
 
-Một hệ thống phát hiện gian lận giao dịch ngân hàng cần phát hiện các giao dịch bất thường mà không có sẵn nhãn 'gian lận / hợp lệ'. Số lượng giao dịch hợp lệ chiếm > 99%, gian lận rất hiếm. Thuật toán nào phù hợp và làm sao xác định gian lận từ kết quả phân cụm?
+Một hệ thống ngân hàng cần sàng lọc các giao dịch đáng ngờ từ dữ liệu lịch sử chưa có nhãn *"gian lận"* hay *"hợp lệ"*. Các giao dịch hợp lệ chiếm trên `99%`, còn giao dịch gian lận rất ít và nằm rải rác, không tạo thành cụm riêng. Hãy chọn thuật toán phân cụm phù hợp và nêu cách xác định các giao dịch nghi vấn từ kết quả đầu ra.
 
 **Bài B.4. Phân cụm văn bản biểu diễn bằng vectơ TF-IDF**
 
-Một thư viện trực tuyến có 50,000 sách. Muốn phân loại theo chủ đề tự động dựa trên nội dung. Mỗi sách được biểu diễn bằng vectơ TF-IDF 5,000 chiều (rất thưa)
+Một thư viện số có `50,000` cuốn sách cần gom nhóm tự động theo chủ đề. Mỗi cuốn sách được biểu diễn bằng một vectơ TF-IDF `5,000` chiều rất thưa (phần lớn phần tử bằng `0`).
 
-- (a) Khoảng cách nào phù hợp? Vì sao?
-- (b) Thuật toán phân cụm nào nên chọn? Vì sao?
+- (a) Nên chọn độ đo khoảng cách nào cho dạng vectơ nhiều chiều và thưa này? Vì sao?
+- (b) Thuật toán phân cụm nào phù hợp với quy mô `50,000` văn bản trên? Giải thích lý do.
 
-**Bài B.5. Diễn giải Silhouette của hai kết quả phân cụm**
+**Bài B.5. Diễn giải chỉ số Silhouette của hai thuật toán**
 
-Giả sử áp dụng K-means k = 3 cho tập dữ liệu và được Silhouette = 0.15. Người khác chạy DBSCAN trên cùng tập dữ liệu được 5 cụm và 30 điểm nhiễu, Silhouette = 0.75 (chỉ tính trên các điểm trong cụm). Hãy diễn giải kết quả này
+Trên cùng một tập dữ liệu, chạy K-means với `k = 3` thu được `Silhouette = 0.15`. Một người khác chạy DBSCAN trên tập dữ liệu đó thu được `5` cụm cùng `30` điểm nhiễu, với `Silhouette = 0.75` (chỉ tính trên các điểm thuộc cụm). Hãy diễn giải hai con số này và giải thích vì sao chưa thể kết luận ngay rằng DBSCAN tốt hơn K-means.
 
-**Tính toán thủ công trên tập dữ liệu nhỏ**
+### Nhóm 2: Tính toán trên tập dữ liệu nhỏ
 
-**Bài B.6. Chạy K-means bằng tay trên sáu điểm**
+**Bài B.6. Thực hiện từng bước thuật toán K-means**
 
-Cho dữ liệu 6 điểm: A(1, 2), B(2, 1), C(2, 3), D(8, 7), E(9, 8), F(7, 9). Áp dụng K-means với k = 2 và centroid khởi tạo (1, 1) và (8, 8). Thực hiện đầy đủ các vòng lặp đến khi hội tụ. Ghi rõ centroid mỗi vòng.
+Cho 6 điểm dữ liệu trên mặt phẳng: `A(1, 2)`, `B(2, 1)`, `C(2, 3)`, `D(8, 7)`, `E(9, 8)` và `F(7, 9)`. Áp dụng K-means với `k = 2` và hai tâm khởi tạo tại `(1, 1)` và `(8, 8)`. Thực hiện đầy đủ các vòng lặp cho đến khi hội tụ và ghi rõ tọa độ tâm cụm sau mỗi vòng.
 
-**Bài B.7. Chạy K-medoids bằng tay trên cùng dữ liệu**
+**Bài B.7. Thực hiện từng bước thuật toán K-medoids**
 
-Cùng dữ liệu trên, áp dụng K-medoids với medoid khởi tạo là A và D. Thực hiện một vòng lặp đầy đủ (gán cụm, thử thay medoid). Báo cáo medoid sau vòng đó.
+Trên cùng 6 điểm của Bài B.6, áp dụng K-medoids với hai điểm đại diện (*medoid*) ban đầu là `A` và `D`. Thực hiện trọn một vòng lặp gồm bước gán cụm và bước thử thay điểm đại diện, sau đó cho biết cặp *medoid* thu được sau vòng này.
 
-**Bài B.8. Agglomerative với Single linkage**
+**Bài B.8. Phân cụm phân cấp với Single linkage**
 
-Cho dữ liệu 5 điểm: P1(0, 0), P2(0, 1), P3(1, 0), P4(3, 3), P5(3, 4). Tính ma trận khoảng cách Euclidean ban đầu. Áp dụng Agglomerative với Single linkage. Vẽ dendrogram (mô tả) và cho biết phân hoạch khi cắt ở độ cao 2.
+Cho 5 điểm: `P1(0, 0)`, `P2(0, 1)`, `P3(1, 0)`, `P4(3, 3)` và `P5(3, 4)`. Lập ma trận khoảng cách Euclidean ban đầu và thực hiện từng bước gộp cụm với liên kết đơn (*Single linkage*). Phác họa cây phân cấp (*dendrogram*) và cho biết các cụm thu được khi cắt cây ở độ cao bằng `2`.
 
-**Bài B.9. So sánh Complete linkage với Average linkage**
+**Bài B.9. So sánh Complete linkage và Average linkage**
 
-Lặp lại Bài B.8 với Complete linkage và Average linkage. So sánh dendrogram. Phương pháp nào cho cụm chặt hơn?
+Làm lại Bài B.8 lần lượt với liên kết đầy đủ (*Complete linkage*) và liên kết trung bình (*Average linkage*). So sánh ba cây *dendrogram* thu được và cho biết phương pháp nào tạo ra cụm chặt hơn.
 
-**Bài B.10. Tính Silhouette và Davies-Bouldin bằng tay**
+**Bài B.10. Tính chỉ số Silhouette và Davies-Bouldin**
 
-Cho kết quả phân cụm: Cụm 1 = {(1, 1), (2, 1), (1, 2)}, Cụm 2 = {(8, 8), (9, 9)}. Tính:
+Cho kết quả chia 5 điểm thành hai cụm: `Cụm 1 = {(1, 1), (2, 1), (1, 2)}` và `Cụm 2 = {(8, 8), (9, 9)}` theo khoảng cách Euclidean:
 
-- (a) a(điểm (1, 1)) và b(điểm (1, 1)). Từ đó tính s((1, 1))
-- (b) Silhouette toàn cục cho toàn bộ 5 điểm
-- (c) Davies-Bouldin Index cho phân cụm này
-- (d) Phân cụm này tốt hay không? Vì sao?
+- (a) Tính $a(x)$, $b(x)$ và hệ số Silhouette $s(x)$ cho điểm $x = (1, 1)$.
+- (b) Tính Silhouette trung bình toàn cục cho cả 5 điểm.
+- (c) Tính chỉ số Davies-Bouldin (DBI) của kết quả phân cụm này.
+- (d) Dựa vào hai chỉ số vừa tính, nhận xét chất lượng của kết quả phân cụm trên.
 
-## C. Bài tập trên máy
+## C. Bài thực hành trên máy
 
-Bài thực hành trên máy của chương đánh số nối tiếp dãy "Thực hành x.y" của giáo trình, tính cả các bài đã in trong sách.
-
-Bài thực hành trên máy của Chương 5 in đầy đủ trong giáo trình (mục Luyện tập, phần B. Thực hành). Sách bài tập không có thêm bài nào.
+Bài thực hành trên máy của Chương 5 đã được in đầy đủ trong mục **Luyện tập (phần B. Thực hành)** của giáo trình (mã đối chiếu tại [`ma/thuc-hanh-chuong-5.py`](ma/thuc-hanh-chuong-5.py)). Sách bài tập không có thêm bài trên máy cho chương này.

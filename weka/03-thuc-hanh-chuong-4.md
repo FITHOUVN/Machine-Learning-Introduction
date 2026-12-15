@@ -1,28 +1,28 @@
-## Bài thực hành Chương 4 trên WEKA: phân lớp trên tập dữ liệu Iris
+# Bài thực hành Chương 4 trên WEKA: Phân lớp tập dữ liệu Iris
 
-Mục này trình bày trọn vẹn bài thực hành phân lớp trên WEKA Explorer, tương ứng với phần thực hành của Chương 4 của giáo trình. Thân chương chạy sáu thuật toán này bằng Python với scikit-learn (Mục 4.4 của giáo trình); Mục này là bản làm bằng giao diện đồ họa và đọc được độc lập.
+Tài liệu này hướng dẫn thực hành phân lớp trên giao diện WEKA Explorer, tương ứng với bài thực hành Python ở Mục 4.4 của giáo trình. Các bước dưới đây được trình bày độc lập để người học thực hiện trọn vẹn sáu thuật toán ngay trên WEKA.
 
-Dữ liệu: tệp iris.arff trong thư mục data của WEKA (bảng các tập dữ liệu có sẵn trong [01-su-dung-weka.md](01-su-dung-weka.md)), gồm 150 mẫu và 5 thuộc tính, trong đó 4 thuộc tính là đặc trưng và thuộc tính class là nhãn với ba loài. Tệp này theo bản gốc của UCI, còn hai giá trị sai ở mẫu 35 và mẫu 38 so với bản load_iris của scikit-learn đã sửa theo số liệu của Fisher; đối chiếu cho thấy hai mẫu này không làm đổi kết quả của các thuật toán trong mục này.
+Bài thực hành dùng tệp `iris.arff` trong thư mục `data/` của WEKA (hoặc tại `datasets/weka/iris.arff`, xem Bảng 2 trong [01-su-dung-weka.md](01-su-dung-weka.md)). Tập dữ liệu có `150` mẫu hoa thuộc ba loài cân bằng (`50` mẫu mỗi loài), gồm `4` đặc trưng số và cột nhãn `class`. Tệp `.arff` này theo bản UCI cũ nên có hai giá trị khác nhẹ ở mẫu 35 và mẫu 38 so với hàm `load_iris()` của `scikit-learn` (đã sửa theo bài báo gốc của Fisher). Tuy nhiên, kết quả kiểm chứng cho thấy hai mẫu này không làm đổi chỉ số của các mô hình trong bài.
 
-Mục tiêu: chạy sáu thuật toán phân lớp trên cùng một tập dữ liệu với cùng một cách đánh giá, đọc Classifier output của từng thuật toán và so sánh kết quả.
+Mục tiêu của bài là chạy sáu thuật toán phân lớp trên cùng tập dữ liệu và cùng thiết lập đánh giá, đọc báo cáo `Classifier output` của từng mô hình rồi so sánh kết quả.
 
-### Nạp dữ liệu và thiết lập đánh giá chung
+## Nạp dữ liệu và cố định cách đánh giá
 
-- Bước 1. Khởi động WEKA GUI Chooser và chọn Explorer.
-- Bước 2. Trong tab Preprocess, nhấn Open file và mở iris.arff trong thư mục data của WEKA (ảnh tab Preprocess trong [01-su-dung-weka.md](01-su-dung-weka.md)).
-- Bước 3. Kiểm tra 150 mẫu và 5 thuộc tính; chọn class làm thuộc tính nhãn.
-- Bước 4. Chuyển sang tab Classify (ảnh tab Classify trong [01-su-dung-weka.md](01-su-dung-weka.md)).
-- Bước 5. Trong Test options, chọn Cross-validation và đặt Folds = 10. Mở More options và đặt seed = 1.
-Giữ nguyên thiết lập đánh giá này cho cả sáu thuật toán; chỉ như vậy các kết quả mới so sánh được với nhau. Mỗi lần nhấn Start tạo một mục mới trong khung Result list; nhấn chuột phải vào mục đó để lưu kết quả bằng Save result buffer hoặc chọn Visualize Threshold Curve để xem đường cong ROC. Mục Tự động hóa qua Command Line trong [01-su-dung-weka.md](01-su-dung-weka.md) hướng dẫn cách chạy cùng bài này từ dòng lệnh, không qua giao diện.
+- Bước 1. Mở *WEKA GUI Chooser* và chọn `Explorer`.
+- Bước 2. Trong thẻ `Preprocess`, nhấn `Open file...` và mở tệp `iris.arff` (xem Hình 1 trong [01-su-dung-weka.md](01-su-dung-weka.md)).
+- Bước 3. Kiểm tra đúng `150` mẫu, `5` thuộc tính và chọn `class` làm thuộc tính nhãn.
+- Bước 4. Chuyển sang thẻ `Classify` (xem Hình 2 trong [01-su-dung-weka.md](01-su-dung-weka.md)).
+- Bước 5. Trong `Test options`, chọn kiểm chứng chéo (`Cross-validation`) và đặt `Folds = 10`. Nhấn `More options...` và kiểm tra `seed = 1`.
 
-### KNN với IBk, k = 5
+Cần giữ nguyên thiết lập đánh giá này cho cả sáu thuật toán để các con số so sánh được với nhau. Mỗi lần nhấn `Start` sẽ tạo một dòng mới trong `Result list`. Người học nhấp chuột phải vào dòng đó, chọn `Save result buffer` để lưu kết quả hoặc chọn `Visualize threshold curve` để xem đường cong ROC. Cách chạy tự động từ dòng lệnh xem thêm tại [01-su-dung-weka.md](01-su-dung-weka.md).
 
-- Bước 1. Trong tab Classify, nhấn Choose.
-- Bước 2. Chọn weka > classifiers > lazy > IBk.
-- Bước 3. Nhấn vào dòng cấu hình IBk để mở hộp thoại tham số.
-- Bước 4. Đặt KNN = 5 và distanceWeighting = No distance weighting.
-- Bước 5. Nhấn OK rồi Start, sau đó đọc Classifier output.
-```
+## 1. KNN với IBk (`k = 5`)
+
+- Bước 1. Trong thẻ `Classify`, nhấn `Choose` và chọn `weka > classifiers > lazy > IBk`.
+- Bước 2. Nhấp vào dòng cấu hình `IBk`, đặt `KNN = 5` và giữ `distanceWeighting = No distance weighting`.
+- Bước 3. Nhấn `OK` rồi nhấn `Start`, sau đó đọc kết quả trong `Classifier output`.
+
+```text
 Correctly Classified Instances        143              95.3333 %
 Incorrectly Classified Instances        7               4.6667 %
 Kappa statistic                        0.93
@@ -44,14 +44,14 @@ Weighted Avg.   0.953  0.023  0.953  0.953  0.953  0.930  0.995  0.989
    0   4  46 |  c = Iris-virginica
 ```
 
-Accuracy = 95.33%. Iris-setosa được phân lớp hoàn hảo (50 trên 50). Hai lớp Iris-versicolor và Iris-virginica nhầm lẫn qua lại 7 mẫu (3 cộng 4), đúng ở phần chồng lấn giữa hai loài này.
+Mô hình đạt `Accuracy = 95.33%` và `Kappa = 0.93`. Lớp `Iris-setosa` được phân lớp đúng cả `50` mẫu. Toàn bộ `7` mẫu sai nằm ở vùng chồng lấn giữa `Iris-versicolor` và `Iris-virginica` (`3 + 4` mẫu nhầm qua lại).
 
-### Naive Bayes
+## 2. Naive Bayes
 
-- Bước 1. Choose > bayes > NaiveBayes.
-- Bước 2. Giữ cấu hình mặc định (useKernelEstimator = False, useSupervisedDiscretization = False).
-- Bước 3. Nhấn Start.
-```
+- Bước 1. Nhấn `Choose` và chọn `bayes > NaiveBayes`.
+- Bước 2. Giữ cấu hình mặc định (`useKernelEstimator = False`, `useSupervisedDiscretization = False`) rồi nhấn `Start`.
+
+```text
 Correctly Classified Instances        144              96.0000 %
 Incorrectly Classified Instances        6               4.0000 %
 Kappa statistic                        0.94
@@ -73,24 +73,24 @@ Weighted Avg.   0.960  0.020  0.960  0.960  0.960  0.940  0.994  0.989
    0   4  46 |  c = Iris-virginica
 ```
 
-Accuracy = 96.00%. Kết quả rất tốt dù giả định độc lập giữa các đặc trưng không thỏa: bốn đặc trưng petal và sepal có tương quan với nhau.
+Mô hình đạt `Accuracy = 96.00%` (chỉ sai `6` mẫu). Kết quả vẫn rất cao dù bốn kích thước cánh hoa và đài hoa có tương quan chặt với nhau, không thỏa giả định độc lập của Naive Bayes.
 
-### Cây quyết định J48
+## 3. Cây quyết định J48
 
-- Bước 1. Choose > trees > J48, là cài đặt của thuật toán C4.5.
-- Bước 2. Giữ cấu hình mặc định (confidenceFactor = 0.25, minNumObj = 2) rồi nhấn Start.
-- Bước 3. Nhấn chuột phải vào mục kết quả trong Result list và chọn Visualize tree để xem cây đầy đủ.
-- Bước 4. Chạy lại với minNumObj = 6 để quan sát mức giảm độ phức tạp của cây.
-Khối Classifier output của lần chạy mặc định chính là khối đã dùng làm ví dụ ở mục Đọc kết quả output trong [01-su-dung-weka.md](01-su-dung-weka.md) nên không in lại ở đây; Accuracy = 96.00%, bằng NaiveBayes.
+- Bước 1. Nhấn `Choose` và chọn `trees > J48` (bản cài đặt thuật toán C4.5).
+- Bước 2. Giữ cấu hình mặc định (`confidenceFactor = 0.25`, `minNumObj = 2`) rồi nhấn `Start`.
+- Bước 3. Nhấp chuột phải vào dòng kết quả trong `Result list` và chọn `Visualize tree` để xem sơ đồ cây.
+- Bước 4. Mở lại cấu hình `J48`, tăng `minNumObj = 6` và chạy lại để xem cây thu gọn ra sao.
 
-Cây chỉ dùng hai đặc trưng là petalwidth và petallength, trong đó riêng petalwidth đã tách trọn vẹn Iris-setosa ngay ở nhánh đầu tiên. Hai lá cuối cùng chỉ giữ ba mẫu mỗi lá: đó là phần cây cố gắng phân tách hai loài chồng lấn, và cũng là chỗ cây dễ quá khớp nhất. Với minNumObj = 6, WEKA cắt bỏ nhánh này, cây chỉ còn ba lá mà Accuracy gần như không đổi.
+Báo cáo của lần chạy mặc định đã được in làm mẫu ở mục đọc kết quả trong [01-su-dung-weka.md](01-su-dung-weka.md), đạt `Accuracy = 96.00%` (bằng `NaiveBayes`). Cây chỉ dùng hai cột là `petalwidth` và `petallength`, trong đó ngay nhánh đầu tiên theo `petalwidth` đã tách riêng được cả `50` mẫu `Iris-setosa`. Hai lá cuối cùng mỗi lá chỉ chứa `3` mẫu để cố chia vùng chồng lấn giữa hai loài còn lại, nên rất dễ quá khớp. Khi đặt `minNumObj = 6`, WEKA cắt bỏ nhánh nhỏ này, cây chỉ còn ba lá mà `Accuracy` gần như không giảm.
 
-### Mạng nơ-ron với MultilayerPerceptron
+## 4. Mạng nơ-ron với MultilayerPerceptron
 
-- Bước 1. Choose > functions > MultilayerPerceptron.
-- Bước 2. Nhấn vào dòng cấu hình và đặt hiddenLayers = a (giá trị mặc định, bằng tổng số đặc trưng và số lớp chia 2), learningRate = 0.3, trainingTime = 500.
-- Bước 3. Nhấn Start và chờ; mạng nơ-ron chạy lâu hơn các thuật toán khác.
-```
+- Bước 1. Nhấn `Choose` và chọn `functions > MultilayerPerceptron`.
+- Bước 2. Giữ các tham số mặc định `hiddenLayers = a` (bằng trung bình cộng của số đặc trưng và số lớp), `learningRate = 0.3`, `momentum = 0.2` và `trainingTime = 500`.
+- Bước 3. Nhấn `Start` và chờ mô hình huấn luyện xong.
+
+```text
 Correctly Classified Instances        146              97.3333 %
 Incorrectly Classified Instances        4               2.6667 %
 Kappa statistic                        0.96
@@ -112,16 +112,16 @@ Weighted Avg.   0.973  0.013  0.973  0.973  0.973  0.960  0.998  0.995
    0   2  48 |  c = Iris-virginica
 ```
 
-Accuracy = 97.33%, cao nhất trong sáu thuật toán. MultilayerPerceptron của WEKA dùng nơ-ron sigmoid và huấn luyện bằng lan truyền ngược với tốc độ học 0.3 cùng momentum 0.2, trong khi MLPClassifier ở Mục 4.2.4 của giáo trình dùng ReLU ở tầng ẩn và thuật toán tối ưu Adam. Hai công cụ vì vậy không buộc phải cho cùng một con số.
+Mô hình đạt `Accuracy = 97.33%` (sai `4` mẫu), cao nhất trong sáu thuật toán trên WEKA nhưng cũng chạy lâu nhất. Lưu ý `MultilayerPerceptron` của WEKA dùng hàm kích hoạt sigmoid và lan truyền ngược có quán tính (`momentum = 0.2`). Trong khi đó, `MLPClassifier` ở Mục 4.4 của giáo trình dùng hàm ReLU và thuật toán tối ưu Adam. Vì vậy, hai công cụ không nhất thiết cho ra cùng một con số.
 
-### Các phương pháp kết hợp
+## 5. Các phương pháp học kết hợp
 
-**Random Forest**
+### Random Forest
 
-- Bước 1. Choose > trees > RandomForest.
-- Bước 2. Giữ numIterations = 100, tức rừng gồm 100 cây.
-- Bước 3. Nhấn Start.
-```
+- Bước 1. Nhấn `Choose` và chọn `trees > RandomForest`.
+- Bước 2. Giữ `numIterations = 100` (rừng gồm 100 cây) rồi nhấn `Start`.
+
+```text
 Correctly Classified Instances        143              95.3333 %
 Incorrectly Classified Instances        7               4.6667 %
 Kappa statistic                        0.93
@@ -143,45 +143,39 @@ Weighted Avg.   0.953  0.023  0.953  0.953  0.953  0.930  0.994  0.989
    0   4  46 |  c = Iris-virginica
 ```
 
-Accuracy = 95.33%. Trên một tập dữ liệu nhỏ và dễ như Iris, việc gộp 100 cây không mang lại lợi thế so với một cây J48 duy nhất (96.00%); sức mạnh của Random Forest chỉ bộc lộ trên dữ liệu nhiều nhiễu và nhiều đặc trưng hơn.
+Mô hình đạt `Accuracy = 95.33%`. Trên một tập dữ liệu nhỏ và ít nhiễu như Iris, gộp 100 cây chưa tạo lợi thế hơn một cây `J48` đơn lẻ (`96.00%`). Thế mạnh của Random Forest sẽ bộc lộ rõ hơn trên dữ liệu có nhiều đặc trưng và nhiều nhiễu.
 
-**AdaBoost**
+### AdaBoost
 
-- Bước 1. Choose > meta > AdaBoostM1.
-- Bước 2. Nhấn vào dòng cấu hình và chọn classifier là trees > DecisionStump.
-- Bước 3. Giữ numIterations = 50 rồi nhấn Start.
-```
+- Bước 1. Nhấn `Choose` và chọn `meta > AdaBoostM1`.
+- Bước 2. Mở cấu hình, giữ `classifier` là `trees > DecisionStump` (cây một tầng) và `numIterations = 50`, sau đó nhấn `Start`.
+
+```text
 Correctly Classified Instances        143              95.3333 %
 Incorrectly Classified Instances        7               4.6667 %
 ```
 
-Accuracy = 95.33%, bằng Random Forest. DecisionStump chỉ là cây một tầng nên mỗi mô hình thành phần rất yếu; AdaBoost bù lại bằng cách gộp nhiều mô hình yếu.
+Kết quả đạt `95.33%`, ngang với `RandomForest`. Dù mỗi cây một tầng rất yếu, việc kết hợp 50 mô hình yếu có trọng số giúp tổng thể đạt độ chính xác cao.
 
-**Mở rộng: Stacking**
+### Mở rộng: Stacking
 
-- Bước 1. Choose > meta > Stacking.
-- Bước 2. Nhấn vào dòng cấu hình, thêm J48, IBk và NaiveBayes vào classifiers làm các bộ học cơ sở.
-- Bước 3. Đặt metaClassifier là Logistic hoặc giữ mặc định, rồi nhấn Start.
+Người học có thể thử thêm `meta > Stacking`: mở mục `classifiers` để thêm ba mô hình cơ sở gồm `J48`, `IBk` và `NaiveBayes`, chọn `metaClassifier` là `functions > Logistic` rồi nhấn `Start`.
 
-### Tổng hợp kết quả
+## Tổng hợp kết quả và mở rộng
 
-Bảng 1 tổng hợp Accuracy của sáu thuật toán trên cùng tập dữ liệu Iris với cùng thiết lập kiểm chứng chéo 10 phần và seed = 1.
-
-*Bảng 1. Accuracy của sáu thuật toán trên tập dữ liệu Iris trong WEKA, kiểm chứng chéo 10 phần*
+*Bảng 1. Kết quả sáu thuật toán trên tập dữ liệu Iris trong WEKA (kiểm chứng chéo 10 phần, `seed = 1`)*
 
 | Thuật toán | Accuracy | Số mẫu phân lớp sai |
 |---|---|---|
-| IBk (k = 5) | 95.33% | 7 |
-| NaiveBayes | 96.00% | 6 |
-| J48 | 96.00% | 6 |
-| MultilayerPerceptron | 97.33% | 4 |
-| RandomForest (100 cây) | 95.33% | 7 |
-| AdaBoostM1 (DecisionStump, 50 vòng) | 95.33% | 7 |
+| `IBk` (`k = 5`) | 95.33% | 7 |
+| `NaiveBayes` | 96.00% | 6 |
+| `J48` | 96.00% | 6 |
+| `MultilayerPerceptron` | 97.33% | 4 |
+| `RandomForest` (100 cây) | 95.33% | 7 |
+| `AdaBoostM1` (`DecisionStump`, 50 vòng) | 95.33% | 7 |
 
-Khoảng cách giữa các thuật toán rất nhỏ, chỉ từ 4 đến 7 mẫu sai trên 150: Iris là tập dữ liệu dễ nên nó không phân biệt được các thuật toán. Mục 4.4 của giáo trình bàn đầy đủ các nguyên nhân khiến cùng một tên thuật toán cho con số khác nhau giữa WEKA và scikit-learn.
+Khoảng cách giữa các thuật toán chỉ từ `4` đến `7` mẫu sai trên `150` mẫu. Tập dữ liệu Iris khá đơn giản nên chưa thấy rõ sự khác biệt giữa các thuật toán. Cuối Mục 4.4 của giáo trình giải thích chi tiết bốn nguyên nhân làm kết quả giữa WEKA và `scikit-learn` lệch nhau vài mẫu.
 
-### Mở rộng với các tập dữ liệu khác của WEKA
+Để thấy rõ sự khác nhau giữa các mô hình, người học có thể làm lại bài này trên hai tập dữ liệu nhị phân trong thư mục `data/` là `breast-cancer.arff` và `diabetes.arff`. Lưu ý `breast-cancer.arff` của WEKA là bộ dữ liệu *Ljubljana* (`286` mẫu, `9` cột danh mục, dự đoán tái phát bệnh) được dùng tiếp ở [04-thuc-hanh-chuong-6.md](04-thuc-hanh-chuong-6.md). Bộ này khác hẳn bộ *Wisconsin Diagnostic* (`569` mẫu, `30` đặc trưng số, phân biệt u lành và u ác) trong hàm `load_breast_cancer()` của `scikit-learn`, nên không so sánh trực tiếp `Accuracy` giữa hai bộ.
 
-Thư mục data của WEKA còn hai tập dữ liệu phân lớp nhị phân thích hợp để lặp lại bài thực hành này: breast-cancer.arff và diabetes.arff (bảng các tập dữ liệu có sẵn trong [01-su-dung-weka.md](01-su-dung-weka.md)). Lưu ý breast-cancer.arff của WEKA là bộ Ljubljana với 286 mẫu và 9 thuộc tính danh mục, dự đoán tái phát; còn hàm load_breast_cancer của scikit-learn cung cấp bộ Wisconsin Diagnostic với 569 mẫu và 30 đặc trưng số, phân biệt u lành và u ác. Hai bộ cùng chủ đề nhưng khác nguồn, khác đặc trưng và khác nhãn dự đoán, nên không so sánh trực tiếp Accuracy giữa chúng. [04-thuc-hanh-chuong-6.md](04-thuc-hanh-chuong-6.md) dùng chính bộ Ljubljana cho bài thực hành đánh giá mô hình.
-
-Nộp: sáu khối Classifier output đã lưu bằng Save result buffer, một bảng tổng hợp Accuracy theo mẫu Bảng 1 do chính người học chạy, ảnh chụp màn hình Classifier output của thuật toán cho kết quả tốt nhất, và một trang nhận xét về nhầm lẫn giữa Iris-versicolor và Iris-virginica.
+Sản phẩm nộp gồm sáu tệp *Classifier output* lưu bằng `Save result buffer` và bảng tổng hợp theo mẫu Bảng 1 từ số liệu tự chạy. Đính kèm ảnh chụp màn hình của mô hình có độ chính xác cao nhất cùng một trang nhận xét về nhầm lẫn giữa `Iris-versicolor` và `Iris-virginica`.

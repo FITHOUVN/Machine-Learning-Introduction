@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Chuong 5, muc B. Thuc hanh -- chon so cum va doc chan dung nhom tren Wine.
 
-Sinh lai dung cac con so trong bang tu so khop in trong giao trinh.
+Tai lap cac gia tri chuan trong bang ket qua doi chieu cua giao trinh.
 Chay: python thuc-hanh-chuong-5.py
 """
 import numpy as np

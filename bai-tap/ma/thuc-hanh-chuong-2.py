@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Chuong 2, muc B. Thuc hanh -- dien gia tri thieu, ghep bang, can bang nhan.
 
-Sinh lai dung cac con so trong bang tu so khop in trong giao trinh.
+Tai lap cac gia tri chuan trong bang ket qua doi chieu cua giao trinh.
 Cau (d) va (e) can thu vien imbalanced-learn.
 Chay: python thuc-hanh-chuong-2.py
 """
@@ -75,8 +75,8 @@ print('train sau  SMOTE: lop 0 = %d, lop 1 = %d, tong %d (sinh them %d)'
 print('test giu nguyen: lop 0 = %d, lop 1 = %d'
       % (int((y_te == 0).sum()), int((y_te == 1).sum())))
 
-# --- (e) lam sai co kiem soat: SMOTE truoc khi chia
-print('\n--- (e) SMOTE truoc khi chia (sai) ---')
+# --- (e) thu nghiem doi chung: SMOTE truoc khi chia tap (quy trinh sai)
+print('\n--- (e) SMOTE truoc khi chia tap (quy trinh sai) ---')
 X_all, y_all = SMOTE(k_neighbors=5, random_state=42).fit_resample(X, y)
 print('sau SMOTE toan bo: lop 0 = %d, lop 1 = %d, tong %d'
       % (int((y_all == 0).sum()), int((y_all == 1).sum()), len(y_all)))

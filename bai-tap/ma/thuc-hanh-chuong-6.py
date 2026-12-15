@@ -2,8 +2,8 @@
 """Chuong 6, muc B. Thuc hanh -- chi so danh gia cho bai toan da lop mat
 can bang.
 
-Phan dau la doan ma tao tap du lieu ma de bai nhac den: muoi lop chu so cua
-tap Digits duoc gop thanh ba lop roi lay mau de phan bo con 1264, 174 va 60.
+Tai lap cac gia tri chuan trong bang ket qua doi chieu cua giao trinh: 10 lop
+chu so cua tap Digits duoc chon loc va gop thanh 3 lop co phan bo 1264, 174, 60.
 Cau (f) can thu vien imbalanced-learn.
 Chay: python thuc-hanh-chuong-6.py
 """

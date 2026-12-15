@@ -1,63 +1,39 @@
-# Thực hành bằng WEKA
+# Hướng dẫn thực hành bằng WEKA
 
-Thư mục này là phần hướng dẫn chi tiết về WEKA của học phần **Nhập môn Khai
-phá dữ liệu và Máy học** (Khoa Công nghệ Thông tin, Trường Đại học Mở Hà
-Nội, mã học phần 7E1015.22).
+Thư mục này lưu bộ tài liệu hướng dẫn WEKA của học phần *Nhập môn Khai phá dữ liệu và Máy học* (Khoa Công nghệ thông tin, Trường Đại học Mở Hà Nội, mã học phần `7E1015.22`).
 
-Giáo trình in chỉ giữ phần giới thiệu và hướng dẫn cài đặt WEKA ở Phụ lục A.
-Toàn bộ phần thao tác, đọc kết quả và ba bài thực hành đặt ở đây, vì nội
-dung đó bám theo giao diện và phiên bản phần mềm nên cần cập nhật theo từng
-năm học, trong khi sách in giữ nguyên qua nhiều khóa.
+Phụ lục A trong giáo trình chỉ giới thiệu tổng quan và cách cài đặt WEKA. Phần thao tác chi tiết trên giao diện, cách đọc kết quả và ba bài thực hành theo chương được tách ra thư mục này. Cách bố trí này giúp cập nhật thuận tiện khi giao diện phần mềm thay đổi qua các phiên bản.
 
-Thân sách thực hành bằng Python với scikit-learn và mlxtend. Ba bài dưới đây
-là **bản làm bằng giao diện đồ họa của cùng những bài đó**: đọc được độc
-lập, không thay thế phần thực hành bằng Python, và dùng để đối chiếu hai
-công cụ trên cùng một tập dữ liệu.
+Trong thân giáo trình, các mục thực hành được viết bằng Python với `scikit-learn` và `mlxtend`. Ba bài thực hành WEKA dưới đây giải lại chính các bài toán đó bằng giao diện đồ họa, giúp người học làm việc độc lập trên WEKA và so sánh kết quả giữa hai công cụ.
 
-## Nội dung
+## Danh mục tài liệu
 
-| Tệp | Nội dung | Ứng với |
+| Tệp | Nội dung | Tương ứng với |
 |---|---|---|
-| [01-su-dung-weka.md](01-su-dung-weka.md) | Định dạng ARFF · WEKA Explorer · quy trình thực hành · cách đọc Classifier output · các tập dữ liệu có sẵn · bộ lọc · dòng lệnh · lỗi thường gặp · tài nguyên học thêm | Phụ lục A |
+| [01-su-dung-weka.md](01-su-dung-weka.md) | Định dạng ARFF, giao diện Explorer, quy trình 5 bước, cách đọc kết quả, bộ lọc, dòng lệnh và lỗi thường gặp | Phụ lục A |
 | [02-thuc-hanh-chuong-3.md](02-thuc-hanh-chuong-3.md) | Khai phá luật kết hợp trên tập `supermarket.arff` | Mục 3.4 |
-| [03-thuc-hanh-chuong-4.md](03-thuc-hanh-chuong-4.md) | Phân lớp tập Iris với sáu thuật toán | Mục 4.4 |
-| [04-thuc-hanh-chuong-6.md](04-thuc-hanh-chuong-6.md) | Đánh giá mô hình, phát hiện và xử lý quá khớp | Mục 6.4 |
-| `hinh/` | Ảnh chụp màn hình các tab và hộp thoại được nhắc trong tài liệu | |
+| [03-thuc-hanh-chuong-4.md](03-thuc-hanh-chuong-4.md) | Phân lớp tập dữ liệu `iris.arff` với sáu thuật toán | Mục 4.4 |
+| [04-thuc-hanh-chuong-6.md](04-thuc-hanh-chuong-6.md) | Đánh giá mô hình, phát hiện quá khớp, cắt tỉa và dò tham số | Mục 6.4 |
+| `hinh/` | Ảnh chụp màn hình các thẻ và hộp thoại trong WEKA | – |
 
-## Dữ liệu
+## Dữ liệu và chuẩn bị
 
-Các tệp `.arff` dùng trong ba bài thực hành nằm ở
-[`../datasets/weka/`](../datasets/weka). Chúng vốn có sẵn trong thư mục
-`data` của WEKA; bản lưu ở đây để bài thực hành không phụ thuộc vào máy chủ
-của Đại học Waikato.
+Các tệp `.arff` dùng trong ba bài thực hành đều có sẵn trong thư mục `data/` sau khi cài WEKA, đồng thời có bản sao dự phòng tại [`../datasets/weka/`](../datasets/weka).
 
-## Cần có trước
+Trước khi bắt đầu, người học cài đặt WEKA theo hướng dẫn ở **Mục A.2 của giáo trình** và mở sẵn cửa sổ *WEKA GUI Chooser*.
 
-Cài WEKA theo hướng dẫn ở **Mục A.2 của giáo trình**. Tài liệu trong thư mục
-này giả định WEKA đã chạy được và người học đã mở được cửa sổ WEKA GUI
-Chooser.
+## Quy ước đánh số
 
-## Quy ước
-
-Số hiệu bảng và hình trong mỗi tệp là số hiệu riêng của tệp đó, không liên
-quan đến số hiệu trong sách in. Khi tài liệu dẫn "Mục 4.4 của giáo trình"
-thì đó là mục trong sách, không phải tệp trong thư mục này.
+Số hiệu bảng và hình trong mỗi tệp Markdown được đánh riêng trong phạm vi tệp đó. Các dẫn chiếu có dạng *"Mục 4.4 của giáo trình"* hoặc *"Bảng B.3 của giáo trình"* đều trỏ về mục và bảng tương ứng trong sách.
 
 ## Tài liệu tham khảo
 
-[1] Witten, I. H., Frank, E., Hall, M. A., & Pal, C. J. (2016). *Data
-Mining: Practical Machine Learning Tools and Techniques* (4th ed.). Morgan
-Kaufmann.
+[1] Witten, I. H., Frank, E., Hall, M. A., & Pal, C. J. (2016). *Data Mining: Practical Machine Learning Tools and Techniques* (4th ed.). Morgan Kaufmann.
 
-[2] Bouckaert, R. R., Frank, E., Hall, M., Kirkby, R., Reutemann, P.,
-Seewald, A., & Scuse, D. (2018). *WEKA Manual for Version 3-9-3*. University
-of Waikato.
+[2] Bouckaert, R. R., Frank, E., Hall, M., Kirkby, R., Reutemann, P., Seewald, A., & Scuse, D. (2018). *WEKA Manual for Version 3-8-3*. University of Waikato.
 
 [3] WEKA Wiki. https://waikato.github.io/weka-wiki/
 
-[4] Hall, M., Frank, E., Holmes, G., Pfahringer, B., Reutemann, P., &
-Witten, I. H. (2009). The WEKA Data Mining Software: An Update. *ACM SIGKDD
-Explorations*, 11(1), 10–18.
+[4] Hall, M., Frank, E., Holmes, G., Pfahringer, B., Reutemann, P., & Witten, I. H. (2009). The WEKA Data Mining Software: An Update. *ACM SIGKDD Explorations*, 11(1), 10–18.
 
-[5] Witten, I. H. *Data Mining with Weka* MOOC.
-https://www.futurelearn.com/courses/data-mining-with-weka
+[5] Witten, I. H. *Data Mining with Weka* MOOC. https://www.futurelearn.com/courses/data-mining-with-weka
